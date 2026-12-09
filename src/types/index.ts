@@ -115,3 +115,11 @@ export interface Cliente {
   att: number;
   pays: { date: string; concept: string; amount: string }[];
 }
+
+export type AsistenciaEstado = 'Presente' | 'Ausente' | 'Cancelada';
+export interface Asistencia {
+  date: string;
+  title: string;
+  sub: string;
+  status: AsistenciaEstado;
+}
