@@ -1,0 +1,5 @@
+.wrap { display: flex; padding: 4px; border-radius: 14px; background: var(--surface); gap: 4px; overflow-x: auto; max-width: 100%; }
+.onSurface { background: var(--bg); }
+.tab { height: 44px; padding: 0 18px; border-radius: 10px; border: none; background: transparent; font-size: 15px; font-weight: 600; white-space: nowrap; transition: background .2s; }
+.wide { padding: 0 22px; }
+.active { background: var(--red); }

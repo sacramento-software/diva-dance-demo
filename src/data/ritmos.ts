@@ -1,0 +1,43 @@
+import type { Profesora, Ritmo } from '../types';
+
+export const PROFESORAS: Profesora[] = [
+  { id: 'sofia', name: 'Sofía Barbarich', ritmoId: 'ballet', hours: 10 },
+  { id: 'lucia', name: 'Lucía Piñeyro', ritmoId: 'flamenco', hours: 4 },
+  { id: 'romi', name: 'Romi Diana', ritmoId: 'urbana', hours: 6 },
+  { id: 'steph', name: 'Stephanie Salazar', ritmoId: 'modelaje', hours: 8 },
+  { id: 'anto', name: 'Antonela Ramos', ritmoId: 'reggaeton', hours: 6 },
+  { id: 'flor', name: 'Florencia Terragni', ritmoId: 'heels', hours: 6 },
+];
+
+export const RITMOS: Ritmo[] = [
+  { id: 'ballet', name: 'Ballet para adultos', level: 'Todos los niveles', profesoraId: 'sofia',
+    short: 'Técnica clásica, postura y elegancia desde cero, a tu ritmo.',
+    long: 'Nunca es tarde para el ballet. Trabajamos barra, centro y diagonales con foco en postura, fuerza y expresión. Ideal si siempre quisiste hacer ballet o si quieres retomarlo después de años.',
+    bring: ['Malla o ropa ajustada', 'Medias de ballet', 'Zapatillas de media punta', 'Pelo recogido', 'Agua'],
+    img: 'vestidos-rojos.jpg', pos: '18% 55%', duo: false },
+  { id: 'flamenco', name: 'Flamenco', level: 'Inicial', profesoraId: 'lucia',
+    short: 'Zapateo, braceo y mucha pasión andaluza para soltar todo.',
+    long: 'Descubre el compás, el zapateo y el braceo flamenco en un clima cálido y lleno de energía. Armamos una coreografía por mes para que veas tu progreso desde la primera clase.',
+    bring: ['Falda amplia', 'Zapatos con taco ancho', 'Ropa cómoda', 'Agua'],
+    img: 'vestidos-rojos.jpg', pos: '82% 45%', duo: false },
+  { id: 'urbana', name: 'Danza urbana', level: 'Inicial–intermedio', profesoraId: 'romi',
+    short: 'Hip hop, groove y freestyle para ganar flow y confianza.',
+    long: 'Una clase intensa y divertida donde trabajamos bases de hip hop, grooves y coreografías urbanas. Vas a ganar coordinación, resistencia y, sobre todo, actitud.',
+    bring: ['Ropa holgada', 'Championes limpios', 'Toalla', 'Agua'],
+    img: 'grupo-rojo.jpg', pos: '50% 45%', duo: false },
+  { id: 'modelaje', name: 'Academia de modelaje', level: 'Todos los niveles', profesoraId: 'steph',
+    short: 'Pasarela, postura y presencia frente a la cámara.',
+    long: 'Aprende a caminar en pasarela, posar para fotos y video, y proyectar seguridad. Incluye práctica de imagen personal y una sesión de fotos al cierre del módulo.',
+    bring: ['Tacos que te queden cómodos', 'Ropa ajustada de color liso', 'Pelo suelto'],
+    img: 'escena-piso.jpg', pos: '30% 60%', duo: true },
+  { id: 'reggaeton', name: 'Reggaetón Femme', level: 'Curso coreográfico', profesoraId: 'anto',
+    short: 'Perreo con técnica: isolations, actitud y coreo de cierre.',
+    long: 'Curso coreográfico de reggaetón con estilo femme: isolations, ondas, trabajo de cadera y mucha actitud. Cada mes armamos una coreo completa que filmamos al final.',
+    bring: ['Ropa cómoda o ajustada', 'Championes o medias', 'Rodilleras', 'Agua'],
+    img: 'hero-siluetas.jpg', pos: '52% 62%', duo: true },
+  { id: 'heels', name: 'On Heels', level: 'Curso coreográfico', profesoraId: 'flor',
+    short: 'Coreografía sobre tacos: sensualidad, control y mucha actitud.',
+    long: 'Baila sobre tacos con seguridad. Trabajamos fuerza, equilibrio, floorwork y una coreografía sensual que vas a querer repetir. Recomendado tener algo de experiencia previa en baile.',
+    bring: ['Tacos de 7 cm o más', 'Rodilleras', 'Ropa ajustada', 'Agua'],
+    img: 'escena-piso.jpg', pos: '88% 28%', duo: false },
+];

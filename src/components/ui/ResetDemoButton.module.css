@@ -1,0 +1,2 @@
+.btn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px dashed rgba(242,240,238,.35); background: transparent; font-size: 13px; font-weight: 600; color: var(--muted); }
+.btn:hover { border-color: var(--text); color: var(--text); }

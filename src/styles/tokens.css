@@ -1,0 +1,24 @@
+:root {
+  --bg: #0e0e10;
+  --surface: #1a1a1d;
+  --surface-2: #222226;
+  --text: #f2f0ee;
+  --red: #e0201e;
+  --red-dark: #ab0709;
+  --line: rgba(242, 240, 238, 0.08);
+  --line-2: rgba(242, 240, 238, 0.14);
+  --muted: rgba(242, 240, 238, 0.7);
+  --muted-2: rgba(242, 240, 238, 0.6);
+  --ok-bg: rgba(111, 207, 151, 0.14);
+  --ok: #9be3b8;
+  --pend-bg: rgba(242, 196, 107, 0.14);
+  --pend: #f2c46b;
+  --bad-bg: rgba(224, 32, 30, 0.18);
+  --bad: #ff8a86;
+  /* Tipografías: cambiar acá si se quiere otro set */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --maxw: 1320px;
+  --pad-x: clamp(20px, 5vw, 48px);
+}
