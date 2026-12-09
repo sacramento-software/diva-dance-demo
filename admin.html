@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Playfair+Display:ital,wght@1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E10;color:#F2F0EE;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#F2F0EE;text-decoration:none}
+a:hover{color:#E0201E}
+button,input,textarea,select{font-family:inherit;color:inherit}
+input::placeholder,textarea::placeholder{color:rgba(242,240,238,0.45)}
+select option{background:#1A1A1D}
+@keyframes ddPulse{0%,100%{opacity:.45}50%{opacity:.9}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;background:#0E0E10;">
+
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+  <aside style="width:264px;flex-shrink:0;height:100vh;position:sticky;top:0;background:#1A1A1D;border-right:1px solid rgba(242,240,238,0.06);display:flex;flex-direction:column;padding:22px 16px;overflow-y:auto;">
+    <a href="index.html" style="padding:0 8px 22px;"><img src="assets/logo.png" alt="Diva Dance" style="height:52px;width:auto;"></a>
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(242,240,238,0.5);padding:0 12px 10px;">Administración</div>
+    <nav style="display:flex;flex-direction:column;gap:2px;">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
+        <button onClick="{{ n.go }}" style="height:44px;padding:0 14px;border-radius:12px;border:none;background:{{ n.bg }};color:{{ n.color }};font-size:15px;font-weight:600;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
+          <span>{{ n.label }}</span>
+          <sc-if value="{{ n.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#F2F0EE;color:#AB0709;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">{{ n.count }}</span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+    <div style="margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:12px;">
+      <span style="width:40px;height:40px;border-radius:50%;background:#AB0709;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">DD</span>
+      <div style="min-width:0;flex:1;"><div style="font-size:14px;font-weight:700;">Dirección</div><div style="font-size:12px;color:rgba(242,240,238,0.6);">Diva Dance</div></div>
+      <a href="login.html" style="font-size:12px;color:rgba(242,240,238,0.7);min-height:44px;display:flex;align-items:center;">Salir</a>
+    </div>
+  </aside>
+</sc-if>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;">
+  <header style="position:sticky;top:0;z-index:30;height:68px;display:flex;align-items:center;gap:12px;padding:0 clamp(14px,3vw,32px);background:rgba(14,14,16,0.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(242,240,238,0.06);">
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><img src="assets/logo.png" alt="Diva Dance" style="height:34px;width:auto;"></sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;color:rgba(242,240,238,0.65);">Panel <span style="color:#F2F0EE;font-weight:600;">Administradora</span></div></sc-if>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:rgba(242,240,238,0.55);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Ver como</span></sc-if>
+      <div style="display:flex;padding:3px;border-radius:12px;background:#1A1A1D;border:1px solid rgba(242,240,238,0.1);gap:2px;">
+        <span style="height:40px;padding:0 12px;border-radius:9px;display:flex;align-items:center;font-size:13px;font-weight:700;background:#E0201E;">Admin</span>
+        <a href="profesora.html" style="height:40px;padding:0 12px;border-radius:9px;display:flex;align-items:center;font-size:13px;font-weight:600;color:rgba(242,240,238,0.75);">Profe</a>
+        <a href="cliente.html" style="height:40px;padding:0 12px;border-radius:9px;display:flex;align-items:center;font-size:13px;font-weight:600;color:rgba(242,240,238,0.75);">Cliente</a>
+      </div>
+      <button onClick="{{ goNotif }}" aria-label="Enviar avisos" style="width:44px;height:44px;border-radius:12px;border:1px solid rgba(242,240,238,0.1);background:#1A1A1D;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+        <span style="width:16px;height:16px;border:2px solid #F2F0EE;border-radius:8px 8px 3px 3px;"></span>
+      </button>
+    </div>
+  </header>
+
+  <main style="flex:1;width:100%;max-width:1280px;margin:0 auto;padding:clamp(20px,3vw,36px) clamp(16px,3vw,36px) {{ mainPadBottom }};">
+    <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="width:260px;height:48px;border-radius:10px;background:#1A1A1D;animation:ddPulse 1.1s ease-in-out infinite;"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
+          <div style="height:110px;border-radius:16px;background:#1A1A1D;animation:ddPulse 1.1s ease-in-out infinite;"></div>
+          <div style="height:110px;border-radius:16px;background:#1A1A1D;animation:ddPulse 1.1s ease-in-out infinite;"></div>
+          <div style="height:110px;border-radius:16px;background:#1A1A1D;animation:ddPulse 1.1s ease-in-out infinite;"></div>
+        </div>
+        <div style="height:240px;border-radius:16px;background:#1A1A1D;animation:ddPulse 1.1s ease-in-out infinite;"></div>
+      </div>
+    </sc-if>
+
+    <!-- DASHBOARD -->
+    <sc-if value="{{ scr.dashboard }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <div>
+            <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Dashboard</h1>
+            <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(18px,2vw,22px);margin:6px 0 0;color:rgba(242,240,238,0.85);">Así viene diciembre en Diva Dance.</p>
+          </div>
+          <span style="font-size:13px;color:rgba(242,240,238,0.65);">Actualizado lunes 14/12 · 17:30</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,190px),1fr));gap:12px;">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="5">
+            <button onClick="{{ k.go }}" style="text-align:left;padding:18px;border-radius:16px;background:{{ k.bg }};border:none;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .2s;" style-hover="transform:translateY(-3px);">
+              <span style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8;">{{ k.label }}</span>
+              <span style="font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,4vw,52px);line-height:0.9;">{{ k.value }}</span>
+              <span style="font-size:13px;opacity:0.85;">{{ k.sub }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;">
+          <div style="border-radius:18px;background:#1A1A1D;padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;"><span style="font-size:16px;font-weight:700;">Ingresos por mes</span><span style="font-size:13px;color:rgba(242,240,238,0.6);">miles de $ UY</span></div>
+            <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:200px;">
+              <sc-for list="{{ revenue }}" as="r" hint-placeholder-count="6">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;">
+                  <span style="font-size:12px;font-weight:700;">{{ r.v }}</span>
+                  <div style="width:100%;height:{{ r.h }};border-radius:8px 8px 3px 3px;background:{{ r.bg }};"></div>
+                  <span style="font-size:12px;color:rgba(242,240,238,0.65);text-transform:uppercase;">{{ r.m }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="border-radius:18px;background:#1A1A1D;padding:20px;">
+            <div style="font-size:16px;font-weight:700;margin-bottom:16px;">Ocupación por ritmo</div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ occupancy }}" as="o" hint-placeholder-count="6">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;"><span>{{ o.name }}</span><span style="font-weight:700;">{{ o.pct }}</span></div>
+                  <div style="height:8px;border-radius:8px;background:rgba(242,240,238,0.08);overflow:hidden;"><div style="height:100%;width:{{ o.pct }};background:{{ o.bg }};border-radius:8px;"></div></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;">
+          <div style="border-radius:18px;background:#1A1A1D;padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:16px;font-weight:700;">Solicitudes de salón</span><button onClick="{{ goSalones }}" style="height:44px;border:none;background:transparent;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;">Ver calendario</button></div>
+            <sc-for list="{{ pending }}" as="p" hint-placeholder-count="3">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-top:1px solid rgba(242,240,238,0.07);">
+                <div style="flex:1;min-width:180px;"><div style="font-size:15px;font-weight:700;">{{ p.who }}</div><div style="font-size:13px;color:rgba(242,240,238,0.65);">{{ p.room }} · {{ p.when }} · {{ p.plan }}</div>
+                  <sc-if value="{{ p.conflict }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#FF8A86;margin-top:4px;font-weight:600;">Se superpone con {{ p.conflictWith }}</div></sc-if>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button onClick="{{ p.reject }}" style="height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(242,240,238,0.25);background:transparent;font-size:13px;font-weight:600;cursor:pointer;">Rechazar</button>
+                  <button onClick="{{ p.approve }}" style="height:40px;padding:0 14px;border-radius:10px;border:none;background:#E0201E;font-size:13px;font-weight:700;cursor:pointer;">Aprobar</button>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ noPending }}" hint-placeholder-val="{{ false }}"><div style="padding:24px 0;text-align:center;font-size:14px;color:rgba(242,240,238,0.65);border-top:1px solid rgba(242,240,238,0.07);">No hay solicitudes pendientes. Todo al día.</div></sc-if>
+          </div>
+          <div style="border-radius:18px;background:#1A1A1D;padding:20px;">
+            <div style="font-size:16px;font-weight:700;margin-bottom:8px;">Actividad reciente</div>
+            <sc-for list="{{ activity }}" as="a" hint-placeholder-count="5">
+              <div style="display:flex;gap:12px;padding:11px 0;border-top:1px solid rgba(242,240,238,0.07);">
+                <span style="width:8px;height:8px;border-radius:50%;background:{{ a.dot }};margin-top:7px;flex-shrink:0;"></span>
+                <div style="flex:1;font-size:14px;line-height:1.4;">{{ a.text }}</div>
+                <span style="font-size:12px;color:rgba(242,240,238,0.55);white-space:nowrap;">{{ a.time }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- CLASES Y RITMOS -->
+    <sc-if value="{{ scr.clases }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Clases y ritmos</h1>
+          <button onClick="{{ newAction }}" style="height:48px;padding:0 20px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">+ {{ newLabel }}</button>
+        </div>
+        <div style="display:flex;padding:4px;border-radius:14px;background:#1A1A1D;gap:4px;align-self:flex-start;max-width:100%;overflow-x:auto;">
+          <sc-for list="{{ clsTabs }}" as="t" hint-placeholder-count="3">
+            <button onClick="{{ t.select }}" style="height:44px;padding:0 16px;border-radius:10px;border:none;background:{{ t.bg }};font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;">{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasConflicts }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius:14px;background:rgba(224,32,30,0.14);border:1px solid rgba(224,32,30,0.5);padding:14px 16px;display:flex;flex-direction:column;gap:4px;">
+            <div style="font-size:14px;font-weight:700;">Conflictos de salón detectados ({{ conflictCount }})</div>
+            <sc-for list="{{ conflicts }}" as="cf" hint-placeholder-count="1"><div style="font-size:13px;line-height:1.45;">{{ cf.text }}</div></sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ clsTab.ritmos }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;">
+            <sc-for list="{{ ritmos }}" as="r" hint-placeholder-count="6">
+              <div style="border-radius:16px;background:#1A1A1D;overflow:hidden;display:flex;flex-direction:column;">
+                <div style="position:relative;height:130px;">
+                  <img src="{{ r.img }}" alt="{{ r.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ r.pos }};">
+                  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,16,0) 30%,rgba(14,14,16,0.9));"></div>
+                  <div style="position:absolute;left:14px;bottom:10px;font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;">{{ r.name }}</div>
+                </div>
+                <div style="padding:14px;display:flex;flex-direction:column;gap:10px;flex:1;">
+                  <span style="align-self:flex-start;padding:4px 10px;border-radius:999px;background:rgba(242,240,238,0.08);font-size:12px;font-weight:600;">{{ r.level }}</span>
+                  <p style="margin:0;font-size:14px;line-height:1.45;color:rgba(242,240,238,0.78);">{{ r.desc }}</p>
+                  <div style="display:flex;gap:8px;margin-top:auto;">
+                    <button onClick="{{ r.edit }}" style="flex:1;height:44px;border-radius:10px;border:1px solid rgba(242,240,238,0.25);background:transparent;font-size:14px;font-weight:600;cursor:pointer;">Editar</button>
+                    <button onClick="{{ r.remove }}" style="height:44px;padding:0 14px;border-radius:10px;border:none;background:rgba(242,240,238,0.06);font-size:14px;font-weight:600;cursor:pointer;">Eliminar</button>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ clsTab.clases }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius:18px;background:#1A1A1D;padding:4px 16px;">
+            <sc-for list="{{ classRows }}" as="c" hint-placeholder-count="7">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 0;border-bottom:1px solid rgba(242,240,238,0.07);">
+                <div style="width:110px;"><div style="font-size:14px;font-weight:700;">{{ c.day }}</div><div style="font-size:13px;color:rgba(242,240,238,0.65);">{{ c.time }}</div></div>
+                <div style="flex:1;min-width:160px;"><div style="font-size:15px;font-weight:700;">{{ c.name }}</div><div style="font-size:13px;color:rgba(242,240,238,0.65);">{{ c.teacher }}</div></div>
+                <span style="padding:5px 10px;border-radius:999px;background:{{ c.roomBg }};font-size:12px;font-weight:700;">{{ c.room }}</span>
+                <span style="font-size:13px;color:rgba(242,240,238,0.75);width:70px;">Cupo {{ c.cupo }}</span>
+                <button onClick="{{ c.remove }}" style="height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(242,240,238,0.2);background:transparent;font-size:13px;font-weight:600;cursor:pointer;">Quitar</button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ clsTab.grilla }}" hint-placeholder-val="{{ false }}">
+          <div style="overflow-x:auto;border-radius:18px;background:#1A1A1D;padding:14px;">
+            <div style="display:grid;grid-template-columns:90px repeat(6,minmax(120px,1fr));gap:6px;min-width:820px;">
+              <div></div>
+              <sc-for list="{{ dayHeads }}" as="h" hint-placeholder-count="6"><div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(242,240,238,0.65);padding:6px 4px;">{{ h }}</div></sc-for>
+              <sc-for list="{{ grid }}" as="row" hint-placeholder-count="4">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1;padding:10px 4px;">{{ row.room }}</div>
+                <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="6">
+                  <div style="min-height:96px;border-radius:10px;background:#0E0E10;border:1px solid {{ cell.border }};padding:6px;display:flex;flex-direction:column;gap:4px;">
+                    <sc-for list="{{ cell.items }}" as="it" hint-placeholder-count="1">
+                      <div style="padding:5px 7px;border-radius:7px;background:{{ it.bg }};border:{{ it.border }};font-size:11px;line-height:1.3;"><b>{{ it.time }}</b><br>{{ it.label }}</div>
+                    </sc-for>
+                    <sc-if value="{{ cell.conflict }}" hint-placeholder-val="{{ false }}"><div style="font-size:11px;font-weight:700;color:#FF8A86;margin-top:auto;">Conflicto</div></sc-if>
+                  </div>
+                </sc-for>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:16px;margin-top:12px;font-size:12px;color:rgba(242,240,238,0.7);flex-wrap:wrap;">
+              <span style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;background:#AB0709;"></span>Clase</span>
+              <span style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;border:1px solid rgba(242,240,238,0.5);"></span>Alquiler</span>
+              <span style="display:flex;align-items:center;gap:6px;"><span style="width:12px;height:12px;border-radius:3px;border:1px dashed #F2C46B;"></span>Alquiler pendiente</span>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- PROFESORAS -->
+    <sc-if value="{{ scr.profes }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <div>
+            <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Profesoras</h1>
+            <div style="font-size:14px;color:rgba(242,240,238,0.7);margin-top:6px;">Horas dictadas en diciembre · valor hora $900</div>
+          </div>
+          <button onClick="{{ openNewProfe }}" style="height:48px;padding:0 20px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">+ Nueva profesora</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;">
+          <sc-for list="{{ teachers }}" as="t" hint-placeholder-count="6">
+            <div style="border-radius:16px;background:#1A1A1D;padding:18px;display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span style="width:52px;height:52px;border-radius:50%;background:repeating-linear-gradient(135deg,#0E0E10 0 6px,#26262a 6px 12px);display:flex;align-items:center;justify-content:center;font-weight:700;border:2px solid #AB0709;">{{ t.initials }}</span>
+                <div style="flex:1;"><div style="font-size:16px;font-weight:700;">{{ t.name }}</div><div style="font-size:13px;color:rgba(242,240,238,0.65);">{{ t.ritmo }}</div></div>
+              </div>
+              <div style="font-size:13px;color:rgba(242,240,238,0.8);line-height:1.5;">{{ t.slots }}</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div style="padding:10px 12px;border-radius:12px;background:#0E0E10;"><div style="font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;">{{ t.hours }} h</div><div style="font-size:12px;color:rgba(242,240,238,0.6);">Dictadas</div></div>
+                <div style="padding:10px 12px;border-radius:12px;background:#0E0E10;"><div style="font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;">{{ t.pay }}</div><div style="font-size:12px;color:rgba(242,240,238,0.6);">A liquidar</div></div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button onClick="{{ t.assign }}" style="flex:1;height:44px;border-radius:10px;border:1px solid rgba(242,240,238,0.25);background:transparent;font-size:14px;font-weight:600;cursor:pointer;">Asignar clase</button>
+                <button onClick="{{ t.liquidar }}" style="flex:1;height:44px;border-radius:10px;border:none;background:rgba(242,240,238,0.08);font-size:14px;font-weight:600;cursor:pointer;">Liquidar</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- CLIENTES -->
+    <sc-if value="{{ scr.clientes }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Clientes</h1>
+          <span style="font-size:14px;color:rgba(242,240,238,0.7);">{{ clientCount }}</span>
+        </div>
+        <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Buscar por nombre o plan…" style="height:52px;padding:0 16px;border-radius:14px;border:1px solid rgba(242,240,238,0.14);background:#1A1A1D;font-size:16px;max-width:520px;outline:none;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <sc-for list="{{ clientFilters }}" as="f" hint-placeholder-count="4">
+            <button onClick="{{ f.select }}" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid {{ f.border }};background:{{ f.bg }};font-size:14px;font-weight:600;cursor:pointer;">{{ f.label }}</button>
+          </sc-for>
+        </div>
+        <div style="border-radius:18px;background:#1A1A1D;padding:4px 16px;">
+          <sc-for list="{{ clients }}" as="c" hint-placeholder-count="8">
+            <button onClick="{{ c.open }}" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 0;border:none;border-bottom:1px solid rgba(242,240,238,0.07);background:transparent;cursor:pointer;">
+              <span style="width:44px;height:44px;border-radius:50%;background:repeating-linear-gradient(135deg,#0E0E10 0 6px,#26262a 6px 12px);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">{{ c.initials }}</span>
+              <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;font-weight:700;">{{ c.name }}</span><span style="display:block;font-size:12px;color:rgba(242,240,238,0.6);">{{ c.plan }} · {{ c.saldo }}</span></span>
+              <span style="padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:{{ c.stBg }};color:{{ c.stColor }};white-space:nowrap;">{{ c.status }}</span>
+            </button>
+          </sc-for>
+          <sc-if value="{{ noClients }}" hint-placeholder-val="{{ false }}"><div style="padding:32px 0;text-align:center;font-size:15px;color:rgba(242,240,238,0.7);">No hay clientes que coincidan con la búsqueda.</div></sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- PLANES Y PRECIOS -->
+    <sc-if value="{{ scr.planes }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Planes y precios</h1>
+          <button onClick="{{ savePrices }}" style="height:48px;padding:0 20px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">Guardar cambios</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;">
+          <sc-for list="{{ priceGroups }}" as="g" hint-placeholder-count="3">
+            <div style="border-radius:18px;background:#1A1A1D;padding:20px;display:flex;flex-direction:column;gap:6px;">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;margin-bottom:6px;">{{ g.title }}</div>
+              <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid rgba(242,240,238,0.07);">
+                  <div style="flex:1;"><div style="font-size:15px;font-weight:600;">{{ r.label }}</div><div style="font-size:12px;color:rgba(242,240,238,0.6);">{{ r.sub }}</div></div>
+                  <div style="display:flex;align-items:center;border-radius:10px;border:1px solid rgba(242,240,238,0.16);background:#0E0E10;padding-left:10px;">
+                    <span style="font-size:14px;color:rgba(242,240,238,0.6);">$</span>
+                    <input value="{{ r.value }}" onChange="{{ r.onChange }}" inputmode="numeric" style="width:84px;height:44px;border:none;background:transparent;font-size:16px;font-weight:700;text-align:right;padding-right:10px;outline:none;">
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border-radius:18px;background:#1A1A1D;padding:20px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;">Alquiler de salones</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <div style="display:flex;padding:4px;border-radius:12px;background:#0E0E10;gap:4px;">
+                <sc-for list="{{ prRoomTabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.select }}" style="height:40px;padding:0 12px;border-radius:9px;border:none;background:{{ t.bg }};font-size:13px;font-weight:600;cursor:pointer;">{{ t.label }}</button></sc-for>
+              </div>
+              <div style="display:flex;padding:4px;border-radius:12px;background:#0E0E10;gap:4px;">
+                <sc-for list="{{ prDurTabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.select }}" style="height:40px;padding:0 12px;border-radius:9px;border:none;background:{{ t.bg }};font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">{{ t.label }}</button></sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <div style="display:grid;grid-template-columns:minmax(150px,1.4fr) repeat(3,minmax(100px,1fr));gap:8px;min-width:480px;align-items:center;">
+              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(242,240,238,0.6);">Plan</span>
+              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:rgba(242,240,238,0.6);">1 día/sem</span>
+              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:rgba(242,240,238,0.6);">2 días/sem</span>
+              <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:rgba(242,240,238,0.6);">3 días/sem</span>
+              <sc-for list="{{ rentRows }}" as="r" hint-placeholder-count="3">
+                <div><div style="font-size:15px;font-weight:600;">{{ r.label }}</div><div style="font-size:12px;color:rgba(242,240,238,0.6);">{{ r.sub }}</div></div>
+                <sc-for list="{{ r.cells }}" as="cl" hint-placeholder-count="3">
+                  <input value="{{ cl.value }}" onChange="{{ cl.onChange }}" inputmode="numeric" style="height:44px;border-radius:10px;border:1px solid rgba(242,240,238,0.16);background:#0E0E10;font-size:16px;font-weight:700;padding:0 10px;min-width:0;outline:none;">
+                </sc-for>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- SALONES -->
+    <sc-if value="{{ scr.salones }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Salones</h1>
+          <button onClick="{{ fakeSave }}" style="height:48px;padding:0 20px;border-radius:12px;border:1px solid rgba(242,240,238,0.3);background:transparent;font-size:15px;font-weight:700;cursor:pointer;">+ Nuevo salón</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;">
+          <sc-for list="{{ roomCards }}" as="r" hint-placeholder-count="4">
+            <div style="border-radius:16px;background:#1A1A1D;overflow:hidden;">
+              <div style="height:110px;background:repeating-linear-gradient(135deg,#1A1A1D 0 10px,#222226 10px 20px);display:flex;align-items:flex-end;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:rgba(242,240,238,0.55);">fotos · {{ r.name }}</div>
+              <div style="padding:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;">
+                <div><div style="font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;">{{ r.name }}</div><div style="font-size:12px;color:rgba(242,240,238,0.65);">{{ r.cap }} personas · 12 equipos</div></div>
+                <button onClick="{{ fakeSave }}" style="height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(242,240,238,0.25);background:transparent;font-size:13px;font-weight:600;cursor:pointer;">Editar</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border-radius:18px;background:#1A1A1D;padding:18px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;">Ocupación · {{ occDayLabel }}</div>
+            <div style="display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));gap:4px;">
+              <sc-for list="{{ occDayTabs }}" as="d" hint-placeholder-count="6"><button onClick="{{ d.select }}" style="height:44px;border-radius:9px;border:none;background:{{ d.bg }};font-size:13px;font-weight:600;cursor:pointer;">{{ d.label }}</button></sc-for>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <div style="min-width:760px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:grid;grid-template-columns:90px 1fr;">
+                <span></span>
+                <div style="display:grid;grid-template-columns:repeat(13,1fr);">
+                  <sc-for list="{{ hours }}" as="h" hint-placeholder-count="13"><span style="font-size:11px;color:rgba(242,240,238,0.55);">{{ h }}</span></sc-for>
+                </div>
+              </div>
+              <sc-for list="{{ timeline }}" as="row" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:90px 1fr;align-items:center;">
+                  <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;">{{ row.room }}</span>
+                  <div style="position:relative;height:54px;border-radius:10px;background:repeating-linear-gradient(90deg,#0E0E10 0 calc(100% / 13 - 1px),rgba(242,240,238,0.06) calc(100% / 13 - 1px) calc(100% / 13));">
+                    <sc-for list="{{ row.blocks }}" as="b" hint-placeholder-count="1">
+                      <div style="position:absolute;top:4px;bottom:4px;left:{{ b.left }};width:{{ b.width }};border-radius:8px;background:{{ b.bg }};border:{{ b.border }};padding:4px 8px;font-size:11px;line-height:1.25;overflow:hidden;"><b>{{ b.time }}</b><br>{{ b.label }}</div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="border-radius:18px;background:#1A1A1D;padding:18px;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;margin-bottom:8px;">Solicitudes de reserva</div>
+          <sc-for list="{{ allRentals }}" as="p" hint-placeholder-count="5">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-top:1px solid rgba(242,240,238,0.07);">
+              <div style="flex:1;min-width:200px;"><div style="font-size:15px;font-weight:700;">{{ p.who }}</div><div style="font-size:13px;color:rgba(242,240,238,0.65);">{{ p.room }} · {{ p.when }} · {{ p.plan }}</div>
+                <sc-if value="{{ p.conflict }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#FF8A86;margin-top:4px;font-weight:600;">Se superpone con {{ p.conflictWith }}</div></sc-if>
+              </div>
+              <span style="padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:{{ p.stBg }};color:{{ p.stColor }};">{{ p.stLabel }}</span>
+              <sc-if value="{{ p.isPending }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;gap:6px;">
+                  <button onClick="{{ p.reject }}" style="height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(242,240,238,0.25);background:transparent;font-size:13px;font-weight:600;cursor:pointer;">Rechazar</button>
+                  <button onClick="{{ p.approve }}" style="height:40px;padding:0 14px;border-radius:10px;border:none;background:#E0201E;font-size:13px;font-weight:700;cursor:pointer;">Aprobar</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- PROMOCIONES -->
+    <sc-if value="{{ scr.promos }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Promociones</h1>
+          <button onClick="{{ openNewPromo }}" style="height:48px;padding:0 20px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">+ Nueva promo</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;">
+          <sc-for list="{{ promos }}" as="p" hint-placeholder-count="3">
+            <div style="border-radius:16px;background:#1A1A1D;padding:18px;display:flex;flex-direction:column;gap:12px;border:1px solid {{ p.border }};">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:0.85;color:{{ p.bigColor }};">{{ p.big }}</div>
+                <button onClick="{{ p.toggle }}" aria-label="Visible en la home" style="width:56px;height:32px;border-radius:999px;border:none;background:{{ p.trackBg }};cursor:pointer;display:flex;align-items:center;justify-content:{{ p.knob }};padding:3px;"><span style="width:26px;height:26px;border-radius:50%;background:#F2F0EE;"></span></button>
+              </div>
+              <div style="font-size:16px;font-weight:700;">{{ p.title }}</div>
+              <div style="font-size:13px;color:rgba(242,240,238,0.7);line-height:1.45;">{{ p.text }}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(242,240,238,0.07);font-size:13px;">
+                <span>Vigencia: {{ p.range }}</span>
+                <span style="font-weight:700;color:{{ p.visColor }};">{{ p.visLabel }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- NOTIFICACIONES -->
+    <sc-if value="{{ scr.notif }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Enviar avisos</h1>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start;">
+          <div style="border-radius:18px;background:#1A1A1D;padding:20px;display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);margin-bottom:8px;">Destinatarias</div>
+              <div style="display:flex;padding:4px;border-radius:12px;background:#0E0E10;gap:4px;">
+                <sc-for list="{{ audTabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.select }}" style="flex:1;height:44px;border-radius:9px;border:none;background:{{ t.bg }};font-size:14px;font-weight:600;cursor:pointer;">{{ t.label }}</button></sc-for>
+              </div>
+            </div>
+            <sc-if value="{{ audRitmo }}" hint-placeholder-val="{{ false }}">
+              <select value="{{ nRitmo }}" onChange="{{ setNRitmo }}" style="height:48px;padding:0 14px;border-radius:12px;background:#0E0E10;border:1px solid rgba(242,240,238,0.16);font-size:15px;">
+                <option>Ballet para adultos</option><option>Flamenco</option><option>Danza urbana</option><option>Academia de modelaje</option><option>Reggaetón Femme</option><option>On Heels</option>
+              </select>
+            </sc-if>
+            <sc-if value="{{ audPersona }}" hint-placeholder-val="{{ false }}">
+              <select value="{{ nPersona }}" onChange="{{ setNPersona }}" style="height:48px;padding:0 14px;border-radius:12px;background:#0E0E10;border:1px solid rgba(242,240,238,0.16);font-size:15px;">
+                <sc-for list="{{ clientNames }}" as="cn" hint-placeholder-count="5"><option>{{ cn }}</option></sc-for>
+              </select>
+            </sc-if>
+            <div>
+              <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);margin-bottom:8px;">Canales</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <sc-for list="{{ channels }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.toggle }}" style="height:44px;padding:0 16px;border-radius:999px;border:1px solid {{ c.border }};background:{{ c.bg }};font-size:14px;font-weight:600;cursor:pointer;">{{ c.label }}</button></sc-for>
+              </div>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Título
+              <input value="{{ nTitle }}" onChange="{{ setNTitle }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Mensaje
+              <textarea value="{{ nText }}" onChange="{{ setNText }}" style="min-height:110px;padding:12px 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;line-height:1.5;resize:vertical;"></textarea>
+            </label>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <span style="font-size:13px;color:rgba(242,240,238,0.7);">Llega a {{ reach }}</span>
+              <button onClick="{{ sendNotif }}" style="height:52px;padding:0 26px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">Enviar aviso</button>
+            </div>
+          </div>
+          <div style="border-radius:18px;background:#1A1A1D;padding:20px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);margin-bottom:6px;">Enviados</div>
+            <sc-for list="{{ sent }}" as="s" hint-placeholder-count="3">
+              <div style="padding:12px 0;border-top:1px solid rgba(242,240,238,0.07);">
+                <div style="display:flex;justify-content:space-between;gap:10px;"><span style="font-size:15px;font-weight:700;">{{ s.title }}</span><span style="font-size:12px;color:rgba(242,240,238,0.55);white-space:nowrap;">{{ s.time }}</span></div>
+                <div style="font-size:13px;color:rgba(242,240,238,0.65);margin-top:3px;">{{ s.to }} · {{ s.ch }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- CONFIG -->
+    <sc-if value="{{ scr.config }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+          <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Configuración</h1>
+          <button onClick="{{ fakeSave }}" style="height:48px;padding:0 20px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">Guardar</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start;">
+          <div style="border-radius:18px;background:#1A1A1D;padding:20px;display:flex;flex-direction:column;gap:12px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;">Datos de la academia</div>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Nombre<input defaultValue="Diva Dance" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Dirección<input defaultValue="Av. Brasil 2741, Pocitos, Montevideo" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">WhatsApp<input defaultValue="099 123 456" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Instagram<input defaultValue="@divadance.uy" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+          </div>
+          <div style="border-radius:18px;background:#1A1A1D;padding:20px;display:flex;flex-direction:column;gap:4px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;margin-bottom:8px;">Políticas</div>
+            <sc-for list="{{ policies }}" as="p" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(242,240,238,0.07);">
+                <div style="flex:1;"><div style="font-size:15px;font-weight:600;">{{ p.label }}</div><div style="font-size:12px;color:rgba(242,240,238,0.6);">{{ p.sub }}</div></div>
+                <div style="display:flex;align-items:center;gap:6px;"><input defaultValue="{{ p.value }}" style="width:64px;height:44px;border-radius:10px;border:1px solid rgba(242,240,238,0.16);background:#0E0E10;font-size:16px;font-weight:700;text-align:center;"><span style="font-size:13px;color:rgba(242,240,238,0.7);width:36px;">{{ p.unit }}</span></div>
+              </div>
+            </sc-for>
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(242,240,238,0.07);">
+              <div style="flex:1;"><div style="font-size:15px;font-weight:600;">Lista de espera automática</div><div style="font-size:12px;color:rgba(242,240,238,0.6);">Asigna el lugar liberado a la primera de la lista</div></div>
+              <button onClick="{{ toggleAuto }}" style="width:56px;height:32px;border-radius:999px;border:none;background:{{ autoTrack }};cursor:pointer;display:flex;align-items:center;justify-content:{{ autoKnob }};padding:3px;"><span style="width:26px;height:26px;border-radius:50%;background:#F2F0EE;"></span></button>
+            </div>
+          </div>
+          <div style="border-radius:18px;background:#1A1A1D;padding:20px;display:flex;flex-direction:column;gap:12px;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;">Mi perfil</div>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Nombre<input defaultValue="Dirección Diva Dance" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Email<input defaultValue="hola@divadance.com.uy" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Nueva contraseña<input type="password" placeholder="••••••••" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+  <nav style="position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1A1A1D;border-top:1px solid rgba(242,240,238,0.08);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));">
+    <sc-for list="{{ bottomNav }}" as="n" hint-placeholder-count="5">
+      <button onClick="{{ n.go }}" style="height:56px;border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;">
+        <span style="width:44px;height:6px;border-radius:6px;background:{{ n.pill }};"></span>
+        <span style="font-size:12px;font-weight:{{ n.weight }};color:{{ n.color }};">{{ n.label }}</span>
+      </button>
+    </sc-for>
+  </nav>
+</sc-if>
+
+<sc-if value="{{ moreOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeMore }}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,0.6);display:flex;align-items:flex-end;">
+    <div onClick="{{ stop }}" style="width:100%;background:#1A1A1D;border-radius:20px 20px 0 0;padding:16px 16px 28px;display:flex;flex-direction:column;gap:4px;">
+      <div style="width:40px;height:4px;border-radius:4px;background:rgba(242,240,238,0.25);align-self:center;margin-bottom:12px;"></div>
+      <sc-for list="{{ moreItems }}" as="m" hint-placeholder-count="5">
+        <button onClick="{{ m.go }}" style="height:56px;padding:0 16px;border-radius:12px;border:none;background:{{ m.bg }};font-size:17px;font-weight:600;text-align:left;cursor:pointer;">{{ m.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<!-- MODALS -->
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:70;background:rgba(0,0,0,0.72);display:flex;justify-content:center;align-items:{{ sheetAlign }};padding:{{ sheetPad }};">
+    <div onClick="{{ stop }}" role="dialog" style="width:100%;max-width:560px;max-height:{{ sheetMaxH }};overflow:auto;background:#1A1A1D;border-radius:{{ sheetRadius }};padding:24px 22px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:0.95;">{{ modalTitle }}</div>
+        <button onClick="{{ closeModal }}" aria-label="Cerrar" style="width:44px;height:44px;border-radius:50%;border:none;background:rgba(242,240,238,0.08);font-size:16px;cursor:pointer;flex-shrink:0;">✕</button>
+      </div>
+
+      <sc-if value="{{ m.clase }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;grid-column:1 / -1;">Ritmo
+            <select value="{{ f.ritmo }}" onChange="{{ f.setRitmo }}" style="height:48px;padding:0 12px;border-radius:12px;background:#0E0E10;border:1px solid rgba(242,240,238,0.16);font-size:15px;"><sc-for list="{{ ritmoNames }}" as="rn" hint-placeholder-count="6"><option>{{ rn }}</option></sc-for></select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Día
+            <select value="{{ f.day }}" onChange="{{ f.setDay }}" style="height:48px;padding:0 12px;border-radius:12px;background:#0E0E10;border:1px solid rgba(242,240,238,0.16);font-size:15px;"><option value="0">Lunes</option><option value="1">Martes</option><option value="2">Miércoles</option><option value="3">Jueves</option><option value="4">Viernes</option><option value="5">Sábado</option></select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Salón
+            <select value="{{ f.room }}" onChange="{{ f.setRoom }}" style="height:48px;padding:0 12px;border-radius:12px;background:#0E0E10;border:1px solid rgba(242,240,238,0.16);font-size:15px;"><option value="0">Salón 1</option><option value="1">Salón 2</option><option value="2">Salón 3</option><option value="3">Salón 4</option></select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Inicio
+            <input value="{{ f.start }}" onChange="{{ f.setStart }}" placeholder="19:00" style="height:48px;padding:0 12px;border-radius:12px;background:#0E0E10;border:1px solid rgba(242,240,238,0.16);font-size:15px;">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Fin
+            <input value="{{ f.end }}" onChange="{{ f.setEnd }}" placeholder="20:00" style="height:48px;padding:0 12px;border-radius:12px;background:#0E0E10;border:1px solid rgba(242,240,238,0.16);font-size:15px;">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Cupo
+            <input value="{{ f.cupo }}" onChange="{{ f.setCupo }}" inputmode="numeric" style="height:48px;padding:0 12px;border-radius:12px;background:#0E0E10;border:1px solid rgba(242,240,238,0.16);font-size:15px;">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Profesora
+            <select value="{{ f.teacher }}" onChange="{{ f.setTeacher }}" style="height:48px;padding:0 12px;border-radius:12px;background:#0E0E10;border:1px solid rgba(242,240,238,0.16);font-size:15px;"><sc-for list="{{ teacherNames }}" as="tn" hint-placeholder-count="6"><option>{{ tn }}</option></sc-for></select>
+          </label>
+        </div>
+        <sc-if value="{{ f.hasConflict }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:12px 14px;border-radius:12px;background:rgba(224,32,30,0.14);border:1px solid rgba(224,32,30,0.5);font-size:13px;line-height:1.45;">{{ f.conflictText }}</div>
+        </sc-if>
+        <button onClick="{{ f.save }}" style="height:52px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">Guardar clase</button>
+      </sc-if>
+
+      <sc-if value="{{ m.ritmo }}" hint-placeholder-val="{{ false }}">
+        <div style="height:120px;border-radius:12px;border:1px dashed rgba(242,240,238,0.25);background:repeating-linear-gradient(135deg,#0E0E10 0 10px,#17171a 10px 20px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:rgba(242,240,238,0.6);">arrastrá la foto del ritmo</div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Nombre<input defaultValue="{{ md.name }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Nivel<input defaultValue="{{ md.level }}" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Descripción<textarea defaultValue="{{ md.desc }}" style="min-height:90px;padding:12px 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;resize:vertical;"></textarea></label>
+        <button onClick="{{ saveAndClose }}" style="height:52px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">Guardar ritmo</button>
+      </sc-if>
+
+      <sc-if value="{{ m.profe }}" hint-placeholder-val="{{ false }}">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Nombre y apellido<input placeholder="Ej. Lucía Piñeyro" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Email<input placeholder="profe@email.com" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Valor hora ($ UY)<input defaultValue="900" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+        <button onClick="{{ saveAndClose }}" style="height:52px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">Crear profesora</button>
+      </sc-if>
+
+      <sc-if value="{{ m.promo }}" hint-placeholder-val="{{ false }}">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Título<input value="{{ pf.title }}" onChange="{{ pf.setTitle }}" placeholder="Ej. 20% en tu primer mes" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Destacado (corto)<input value="{{ pf.big }}" onChange="{{ pf.setBig }}" placeholder="20%" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Desde<input defaultValue="15/12/2026" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Hasta<input defaultValue="31/01/2027" style="height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;"></label>
+        </div>
+        <button onClick="{{ pf.save }}" style="height:52px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">Publicar en la home</button>
+      </sc-if>
+
+      <sc-if value="{{ m.cliente }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="width:56px;height:56px;border-radius:50%;background:repeating-linear-gradient(135deg,#0E0E10 0 6px,#26262a 6px 12px);display:flex;align-items:center;justify-content:center;font-weight:700;border:2px solid #AB0709;">{{ cl.initials }}</span>
+          <div style="flex:1;"><div style="font-size:14px;color:rgba(242,240,238,0.7);">{{ cl.phone }} · alumna desde {{ cl.since }}</div></div>
+          <span style="padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:{{ cl.stBg }};color:{{ cl.stColor }};">{{ cl.status }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <div style="padding:12px;border-radius:12px;background:#0E0E10;"><div style="font-size:12px;color:rgba(242,240,238,0.6);">Plan</div><div style="font-size:14px;font-weight:700;margin-top:2px;">{{ cl.plan }}</div></div>
+          <div style="padding:12px;border-radius:12px;background:#0E0E10;"><div style="font-size:12px;color:rgba(242,240,238,0.6);">Saldo</div><div style="font-size:14px;font-weight:700;margin-top:2px;">{{ cl.saldo }}</div></div>
+          <div style="padding:12px;border-radius:12px;background:#0E0E10;"><div style="font-size:12px;color:rgba(242,240,238,0.6);">Asistencias</div><div style="font-size:14px;font-weight:700;margin-top:2px;">{{ cl.att }} este año</div></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);margin-bottom:4px;">Pagos</div>
+          <sc-for list="{{ cl.pays }}" as="p" hint-placeholder-count="3">
+            <div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid rgba(242,240,238,0.07);font-size:14px;"><span>{{ p.date }} · {{ p.concept }}</span><span style="font-weight:700;white-space:nowrap;">{{ p.amount }}</span></div>
+          </sc-for>
+        </div>
+        <div style="border-radius:14px;background:#0E0E10;padding:14px;display:flex;flex-direction:column;gap:10px;">
+          <div style="font-size:14px;font-weight:700;">Registrar pago manual</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input value="{{ mp.amount }}" onChange="{{ mp.setAmount }}" placeholder="Monto" inputmode="numeric" style="height:48px;padding:0 12px;border-radius:12px;border:1px solid rgba(242,240,238,0.16);background:#1A1A1D;font-size:15px;min-width:0;">
+            <select value="{{ mp.method }}" onChange="{{ mp.setMethod }}" style="height:48px;padding:0 12px;border-radius:12px;border:1px solid rgba(242,240,238,0.16);background:#1A1A1D;font-size:15px;min-width:0;"><option>Efectivo</option><option>Transferencia</option><option>Mercado Pago</option></select>
+          </div>
+          <button onClick="{{ mp.save }}" style="height:48px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">Registrar pago</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position:fixed;left:50%;bottom:{{ toastBottom }};transform:translateX(-50%);z-index:90;max-width:calc(100% - 32px);padding:14px 18px;border-radius:14px;background:#F2F0EE;color:#0E0E10;font-size:14px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,0.5);display:flex;align-items:center;gap:10px;">
+    <span style="width:8px;height:8px;border-radius:50%;background:#E0201E;flex-shrink:0;"></span>{{ toast }}
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const IMG1 = 'assets/hero-siluetas.jpg', IMG2 = 'assets/escena-piso.jpg', IMG3 = 'assets/vestidos-rojos.jpg', IMG4 = 'assets/grupo-rojo.jpg';
+const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const DS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const ROOMS = [{ name: 'Salón 1', cap: 10 }, { name: 'Salón 2', cap: 12 }, { name: 'Salón 3', cap: 15 }, { name: 'Salón 4', cap: 40 }];
+const RITMOS = [
+  { name: 'Ballet para adultos', level: 'Todos los niveles', desc: 'Técnica clásica, postura y elegancia desde cero.', img: IMG3, pos: '18% 55%' },
+  { name: 'Flamenco', level: 'Inicial', desc: 'Zapateo, braceo y compás flamenco.', img: IMG3, pos: '82% 45%' },
+  { name: 'Danza urbana', level: 'Inicial–intermedio', desc: 'Hip hop, groove y freestyle.', img: IMG4, pos: '50% 45%' },
+  { name: 'Academia de modelaje', level: 'Todos los niveles', desc: 'Pasarela, postura y presencia frente a cámara.', img: IMG2, pos: '30% 60%' },
+  { name: 'Reggaetón Femme', level: 'Curso coreográfico', desc: 'Isolations, actitud y coreo mensual.', img: IMG1, pos: '52% 62%' },
+  { name: 'On Heels', level: 'Curso coreográfico', desc: 'Coreografía sobre tacos con floorwork.', img: IMG2, pos: '88% 28%' },
+];
+const TEACHERS = [
+  { name: 'Sofía Barbarich', ritmo: 'Ballet para adultos', hours: 10 }, { name: 'Lucía Piñeyro', ritmo: 'Flamenco', hours: 4 },
+  { name: 'Romi Diana', ritmo: 'Danza urbana', hours: 6 }, { name: 'Stephanie Salazar', ritmo: 'Academia de modelaje', hours: 8 },
+  { name: 'Antonela Ramos', ritmo: 'Reggaetón Femme', hours: 6 }, { name: 'Florencia Terragni', ritmo: 'On Heels', hours: 6 },
+];
+const CLASSES0 = [
+  { id: 1, name: 'Ballet para adultos', teacher: 'Sofía Barbarich', d: 0, s: '19:00', e: '20:00', room: 2, cupo: 12 },
+  { id: 2, name: 'Flamenco', teacher: 'Lucía Piñeyro', d: 0, s: '19:00', e: '20:00', room: 1, cupo: 10 },
+  { id: 3, name: 'Danza urbana', teacher: 'Romi Diana', d: 1, s: '20:00', e: '21:30', room: 3, cupo: 20 },
+  { id: 4, name: 'Ballet para adultos', teacher: 'Sofía Barbarich', d: 3, s: '18:00', e: '20:00', room: 2, cupo: 12 },
+  { id: 5, name: 'Reggaetón Femme', teacher: 'Antonela Ramos', d: 4, s: '19:00', e: '20:30', room: 3, cupo: 15 },
+  { id: 6, name: 'Academia de modelaje', teacher: 'Stephanie Salazar', d: 5, s: '11:00', e: '13:00', room: 3, cupo: 10 },
+  { id: 7, name: 'On Heels', teacher: 'Florencia Terragni', d: 5, s: '19:30', e: '21:00', room: 2, cupo: 12 },
+];
+const RENTALS0 = [
+  { id: 1, who: 'Martina Silva', room: 1, d: 0, s: '19:30', e: '20:30', plan: 'Uso puntual', status: 'pendiente' },
+  { id: 2, who: 'Valentina Pereira', room: 1, d: 5, s: '15:00', e: '16:30', plan: 'Uso puntual', status: 'pendiente' },
+  { id: 3, who: 'Agustina Martínez', room: 2, d: 4, s: '17:00', e: '18:00', plan: 'Plan 3 meses', status: 'pendiente' },
+  { id: 4, who: 'Estudio Pilates Lu', room: 0, d: 2, s: '12:00', e: '14:00', plan: 'Plan Emprendedor', status: 'confirmada' },
+  { id: 5, who: 'Valentina Pereira', room: 0, d: 3, s: '10:00', e: '11:00', plan: 'Plan 3 meses', status: 'confirmada' },
+  { id: 6, who: 'Crew Urbana MVD', room: 3, d: 2, s: '19:00', e: '21:00', plan: 'Plan 6 meses', status: 'confirmada' },
+];
+const CLIENTS0 = [
+  ['Valentina Pereira', 'Plan 2x semana', '3 clases', 'Al día', '099 482 117', 'mar 2025', 64],
+  ['Camila Rodríguez', 'Cuponera 8', '5 clases', 'Al día', '098 221 904', 'ago 2024', 71],
+  ['Lucía Fernández', 'Plan 1x semana', '0 clases', 'Morosa', '091 556 302', 'feb 2025', 22],
+  ['Florencia González', 'Plan 3x semana', '7 clases', 'Por vencer', '099 873 441', 'jun 2023', 120],
+  ['Agustina Martínez', 'Plan 2x semana', '2 clases', 'Al día', '094 310 778', 'oct 2025', 18],
+  ['Sofía López', 'Cuponera 4', '1 clase', 'Por vencer', '092 665 019', 'sep 2025', 9],
+  ['Micaela Silva', 'Plan 1x semana', '0 clases', 'Morosa', '097 144 862', 'abr 2025', 30],
+  ['Martina Sosa', 'Plan 2x semana', '4 clases', 'Al día', '099 902 336', 'ene 2024', 88],
+  ['Carolina Díaz', 'Cuponera 12', '9 clases', 'Al día', '098 457 120', 'nov 2025', 6],
+  ['Natalia Suárez', 'Plan 3x semana', '6 clases', 'Al día', '091 238 655', 'may 2024', 102],
+  ['Paula Castro', 'Plan 1x semana', '1 clase', 'Por vencer', '095 781 403', 'jul 2025', 20],
+  ['Josefina Núñez', 'Clase suelta', '0 clases', 'Al día', '099 316 247', 'dic 2026', 1],
+];
+const ST = { 'Al día': ['rgba(111,207,151,0.14)', '#9BE3B8'], 'Morosa': ['rgba(224,32,30,0.18)', '#FF8A86'], 'Por vencer': ['rgba(242,196,107,0.14)', '#F2C46B'] };
+const hm = x => { const [h, m] = String(x).split(':'); return +h * 60 + (+m || 0); };
+const fmt = n => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const initials = s => s.split(' ').map(w => w[0]).slice(0, 2).join('');
+const overlap = (a, b) => a.d === b.d && a.room === b.room && hm(a.s) < hm(b.e) && hm(b.s) < hm(a.e);
+const NAV = [['dashboard', 'Dashboard'], ['clases', 'Clases y ritmos'], ['profes', 'Profesoras'], ['clientes', 'Clientes'], ['planes', 'Planes y precios'], ['salones', 'Salones'], ['promos', 'Promociones'], ['notif', 'Notificaciones'], ['config', 'Configuración']];
+const BOTTOM = [['dashboard', 'Inicio'], ['clases', 'Clases'], ['clientes', 'Clientes'], ['salones', 'Salones'], ['more', 'Más']];
+const MORE = [['profes', 'Profesoras'], ['planes', 'Planes y precios'], ['promos', 'Promociones'], ['notif', 'Notificaciones'], ['config', 'Configuración']];
+const BASE = [['3 meses', 'Contrato trimestral', [1800, 3400, 4800]], ['6 meses', 'Contrato semestral', [1600, 3000, 4200]], ['Plan Emprendedor', '12 meses · L a V 12–17 h', [1450, 2700, 3800]]];
+const RMULT = [1, 1.15, 1.3, 2.2], DMULT = [1, 1.45, 1.9];
+
+class Component extends DCLogic {
+  state = {
+    w: typeof window !== 'undefined' ? window.innerWidth : 1280, screen: 'dashboard', loading: false, more: false,
+    classes: CLASSES0, rentals: RENTALS0, ritmos: RITMOS, clsTab: 'ritmos',
+    clients: CLIENTS0.map(([name, plan, saldo, status, phone, since, att]) => ({ name, plan, saldo, status, phone, since, att, pays: [{ date: '01 dic', concept: plan, amount: status === 'Morosa' ? 'Pendiente' : fmt(2590) }, { date: '01 nov', concept: plan, amount: fmt(2590) }] })),
+    q: '', cf: 'todas',
+    prices: { m1: 1490, m2: 2590, m3: 3490, c4: 1790, c8: 3290, c12: 4590, s1: 590, s2: 900 }, rent: {}, prRoom: 0, prDur: 0,
+    promos: [
+      { big: '2x1', title: 'En tu primera clase de On Heels', text: 'Vení con una amiga y pagan una sola clase.', range: '01/12 – 31/12', visible: true },
+      { big: '10%', title: 'Pagando el semestre completo', text: 'Aplica a cualquier plan mensual abonado por adelantado.', range: '01/12 – 31/12', visible: true },
+      { big: 'Gift', title: 'Gift card de Navidad', text: 'Cuponera de 4 clases con tarjeta digital.', range: '10/12 – 24/12', visible: true },
+      { big: '15%', title: 'Vuelta a clases 2027', text: 'Descuento en la matrícula de marzo.', range: '15/02 – 15/03', visible: false },
+    ],
+    occDay: 0, aud: 'todas', nRitmo: 'Flamenco', nPersona: 'Valentina Pereira', ch: { inapp: true, email: false, wa: true },
+    nTitle: 'Se suspende Flamenco el lunes', nText: 'Hola Divas: el lunes 21/12 no hay clase de Flamenco. La recuperamos el miércoles 23/12 a las 19:00 en el Salón 2. ¡Gracias!',
+    sent: [{ title: 'Muestra de fin de año', to: 'Todas (128)', ch: 'In-app · Email', time: '12 dic' }, { title: 'Cambio de salón Heels', to: 'On Heels (12)', ch: 'WhatsApp', time: '05 dic' }],
+    autoWait: true, modal: null, md: null, form: null, pf: { title: '', big: '' }, mp: { amount: '', method: 'Efectivo' }, toast: null,
+  };
+  componentDidMount() { this._r = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this._r); }
+  componentWillUnmount() { window.removeEventListener('resize', this._r); clearTimeout(this._t); clearTimeout(this._l); }
+  toast(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: null }), 2800); }
+  go(k) { if (k === 'more') { this.setState({ more: true }); return; } clearTimeout(this._l); this.setState({ screen: k, loading: true, more: false, modal: null }); if (typeof window !== 'undefined') window.scrollTo(0, 0); this._l = setTimeout(() => this.setState({ loading: false }), 420); }
+  setRental(id, status) { const r = this.state.rentals.find(x => x.id === id); this.setState(s => ({ rentals: s.rentals.map(x => x.id === id ? { ...x, status } : x) })); this.toast(status === 'confirmada' ? `Reserva de ${r.who} aprobada · le avisamos por WhatsApp` : `Reserva de ${r.who} rechazada`); }
+  conflictsFor(item, skipRentalId) {
+    const st = this.state, out = [];
+    st.classes.forEach(c => { if (c !== item && overlap(item, c)) out.push(`${c.name} (${c.s}–${c.e})`); });
+    st.rentals.forEach(r => { if (r.status !== 'rechazada' && r.id !== skipRentalId && r !== item && overlap(item, r)) out.push(`alquiler de ${r.who} (${r.s}–${r.e})`); });
+    return out;
+  }
+  renderVals() {
+    const st = this.state, isMobile = st.w < 900;
+    const scr = {}; NAV.forEach(([k]) => scr[k] = !st.loading && st.screen === k);
+    const pendingCount = st.rentals.filter(r => r.status === 'pendiente').length;
+    const nav = NAV.map(([k, l]) => ({ label: l, go: () => this.go(k), bg: st.screen === k ? '#E0201E' : 'transparent', color: st.screen === k ? '#F2F0EE' : 'rgba(242,240,238,0.78)', hasCount: k === 'salones' && pendingCount > 0, count: pendingCount }));
+    const inMore = MORE.some(([k]) => k === st.screen);
+    const bottomNav = BOTTOM.map(([k, l]) => { const a = st.screen === k || (k === 'more' && inMore); return { label: l, go: () => this.go(k), pill: a ? '#E0201E' : 'transparent', color: a ? '#F2F0EE' : 'rgba(242,240,238,0.65)', weight: a ? 700 : 500 }; });
+    const rentalView = r => { const cf = r.status === 'pendiente' ? this.conflictsFor(r, r.id) : []; return { ...r, room: ROOMS[r.room].name, when: `${DAYS[r.d]} ${r.s}–${r.e}`, conflict: cf.length > 0, conflictWith: cf.join(', '), isPending: r.status === 'pendiente',
+      stLabel: r.status === 'pendiente' ? 'Pendiente' : r.status === 'confirmada' ? 'Confirmada' : 'Rechazada', stBg: r.status === 'pendiente' ? 'rgba(242,196,107,0.14)' : r.status === 'confirmada' ? 'rgba(111,207,151,0.14)' : 'rgba(242,240,238,0.08)', stColor: r.status === 'pendiente' ? '#F2C46B' : r.status === 'confirmada' ? '#9BE3B8' : 'rgba(242,240,238,0.6)',
+      approve: () => this.setRental(r.id, 'confirmada'), reject: () => this.setRental(r.id, 'rechazada') }; };
+    const pending = st.rentals.filter(r => r.status === 'pendiente').map(rentalView);
+    const morosas = st.clients.filter(c => c.status === 'Morosa').length, porVencer = st.clients.filter(c => c.status === 'Por vencer').length;
+    const kpis = [
+      { label: 'Alumnas activas', value: '128', sub: '+6 respecto a noviembre', bg: '#AB0709', go: () => this.go('clientes') },
+      { label: 'Ingresos del mes', value: '$412.300', sub: '+6% vs. noviembre', bg: '#1A1A1D', go: () => this.go('planes') },
+      { label: 'Ocupación clases', value: '83%', sub: '2 clases completas', bg: '#1A1A1D', go: () => this.go('clases') },
+      { label: 'Reservas de salón', value: String(st.rentals.filter(r => r.status !== 'rechazada').length + 8), sub: `${pendingCount} pendientes de aprobación`, bg: '#1A1A1D', go: () => this.go('salones') },
+      { label: 'Planes por vencer', value: '11', sub: `próximos 7 días · ${morosas} morosas`, bg: '#1A1A1D', go: () => this.setState({ cf: 'Por vencer' }, () => this.go('clientes')) },
+    ];
+    const revData = [['jul', 318], ['ago', 334], ['sep', 352], ['oct', 371], ['nov', 389], ['dic', 412]];
+    const revenue = revData.map(([m, v], i) => ({ m, v, h: Math.round(v / 412 * 150) + 'px', bg: i === 5 ? '#E0201E' : 'rgba(242,240,238,0.18)' }));
+    const occupancy = [['On Heels', 100], ['Ballet (jue)', 100], ['Reggaetón Femme', 87], ['Flamenco', 80], ['Danza urbana', 70], ['Academia de modelaje', 50]].map(([name, p]) => ({ name, pct: p + '%', bg: p >= 100 ? '#E0201E' : p >= 80 ? '#AB0709' : 'rgba(242,240,238,0.45)' }));
+    const activity = [
+      { text: 'Valentina Pereira se anotó a Ballet para adultos (lun 19:00)', time: 'Hace 2 h', dot: '#E0201E' },
+      { text: 'Pago aprobado · Camila Rodríguez · Cuponera 8 · $3.290', time: 'Hace 3 h', dot: '#9BE3B8' },
+      { text: 'Nueva solicitud de Salón 2 · Martina Silva', time: 'Hace 5 h', dot: '#F2C46B' },
+      { text: 'On Heels del sábado quedó completa (12/12)', time: 'Ayer', dot: '#E0201E' },
+      { text: 'Lucía Fernández pasó a morosa (plan vencido 10/12)', time: 'Ayer', dot: '#FF8A86' },
+    ];
+    // clases
+    const clsTabs = [['ritmos', 'Ritmos'], ['clases', 'Clases'], ['grilla', 'Grilla semanal']].map(([k, l]) => ({ label: l, bg: st.clsTab === k ? '#E0201E' : 'transparent', select: () => this.setState({ clsTab: k }) }));
+    const ritmos = st.ritmos.map((r, i) => ({ ...r, edit: () => this.setState({ modal: 'ritmo', md: r }), remove: () => { this.setState(s => ({ ritmos: s.ritmos.filter((_, j) => j !== i) })); this.toast(`Ritmo “${r.name}” eliminado`); } }));
+    const conflicts = [];
+    const items = [...st.classes.map(c => ({ ...c, kind: 'clase' })), ...st.rentals.filter(r => r.status !== 'rechazada').map(r => ({ ...r, kind: 'alquiler' }))];
+    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) if (overlap(items[i], items[j])) {
+      const lab = x => x.kind === 'clase' ? x.name : `alquiler de ${x.who}${x.status === 'pendiente' ? ' (pendiente)' : ''}`;
+      conflicts.push({ text: `${ROOMS[items[i].room].name}, ${DAYS[items[i].d].toLowerCase()}: ${lab(items[i])} ${items[i].s}–${items[i].e} se superpone con ${lab(items[j])} ${items[j].s}–${items[j].e}.`, a: items[i], b: items[j] });
+    }
+    const classRows = [...st.classes].sort((a, b) => a.d - b.d || hm(a.s) - hm(b.s)).map(c => { const cf = this.conflictsFor(c).length > 0; return { name: c.name, teacher: c.teacher, day: DAYS[c.d], time: `${c.s}–${c.e}`, room: ROOMS[c.room].name, cupo: c.cupo, roomBg: cf ? 'rgba(224,32,30,0.35)' : 'rgba(242,240,238,0.08)', remove: () => { this.setState(s => ({ classes: s.classes.filter(x => x.id !== c.id) })); this.toast(`Clase quitada de la grilla`); } }; });
+    const grid = ROOMS.map((r, ri) => ({ room: r.name, cells: DS.map((_, d) => {
+      const its = items.filter(x => x.room === ri && x.d === d).sort((a, b) => hm(a.s) - hm(b.s));
+      const conflict = its.some((a, i) => its.some((b, j) => j > i && overlap(a, b)));
+      return { conflict, border: conflict ? '#E0201E' : 'rgba(242,240,238,0.05)', items: its.map(x => ({ time: `${x.s}–${x.e}`, label: x.kind === 'clase' ? x.name : x.who, bg: x.kind === 'clase' ? '#AB0709' : 'transparent', border: x.kind === 'clase' ? 'none' : x.status === 'pendiente' ? '1px dashed #F2C46B' : '1px solid rgba(242,240,238,0.5)' })) };
+    }) }));
+    const newAction = () => this.setState({ modal: st.clsTab === 'ritmos' ? 'ritmo' : 'clase', md: { name: '', level: '', desc: '' }, form: { ritmo: 'Flamenco', day: 2, room: 1, start: '19:00', end: '20:00', cupo: '10', teacher: 'Lucía Piñeyro' } });
+    // form clase
+    const fm = st.form || {};
+    const setF = k => e => this.setState(s => ({ form: { ...s.form, [k]: e.target.value } }));
+    const candidate = { d: +fm.day, room: +fm.room, s: fm.start, e: fm.end, name: fm.ritmo };
+    const fConf = st.modal === 'clase' ? this.conflictsFor(candidate) : [];
+    const f = { ...fm, day: String(fm.day), room: String(fm.room), setRitmo: setF('ritmo'), setDay: setF('day'), setRoom: setF('room'), setStart: setF('start'), setEnd: setF('end'), setCupo: setF('cupo'), setTeacher: setF('teacher'),
+      hasConflict: fConf.length > 0, conflictText: `Conflicto en ${ROOMS[+fm.room || 0].name}: se superpone con ${fConf.join(', ')}. Podés guardar igual o cambiar el salón/horario.`,
+      save: () => { const id = Date.now(); this.setState(s => ({ classes: [...s.classes, { id, name: fm.ritmo, teacher: fm.teacher, d: +fm.day, s: fm.start, e: fm.end, room: +fm.room, cupo: +fm.cupo || 10 }], modal: null, clsTab: 'grilla' })); this.toast(fConf.length ? 'Clase guardada con conflicto de salón' : 'Clase creada y publicada en la agenda'); } };
+    // profes
+    const teachers = TEACHERS.map(t => ({ ...t, initials: initials(t.name), pay: fmt(t.hours * 900), slots: st.classes.filter(c => c.teacher === t.name).map(c => `${DS[c.d]} ${c.s}–${c.e} · ${ROOMS[c.room].name}`).join(' / ') || 'Sin clases asignadas',
+      assign: () => this.setState({ modal: 'clase', clsTab: 'clases', form: { ritmo: t.ritmo, day: 2, room: 0, start: '18:00', end: '19:00', cupo: '10', teacher: t.name } }), liquidar: () => this.toast(`Liquidación de ${t.name}: ${t.hours} h · ${fmt(t.hours * 900)}`) }));
+    // clientes
+    const q = st.q.trim().toLowerCase();
+    const filtered = st.clients.map((c, i) => ({ c, i })).filter(({ c }) => (!q || c.name.toLowerCase().includes(q) || c.plan.toLowerCase().includes(q)) && (st.cf === 'todas' || c.status === st.cf));
+    const clients = filtered.map(({ c, i }) => ({ ...c, initials: initials(c.name), stBg: ST[c.status][0], stColor: ST[c.status][1], open: () => this.setState({ modal: 'cliente', md: i, mp: { amount: '', method: 'Efectivo' } }) }));
+    const clientFilters = [['todas', `Todas (${st.clients.length})`], ['Al día', 'Al día'], ['Morosa', `Morosas (${morosas})`], ['Por vencer', `Por vencer (${porVencer})`]].map(([k, l]) => ({ label: l, bg: st.cf === k ? '#E0201E' : 'transparent', border: st.cf === k ? '#E0201E' : 'rgba(242,240,238,0.25)', select: () => this.setState({ cf: k }) }));
+    const cObj = st.modal === 'cliente' ? st.clients[st.md] : null;
+    const cl = cObj ? { ...cObj, initials: initials(cObj.name), stBg: ST[cObj.status][0], stColor: ST[cObj.status][1] } : {};
+    const mp = { ...st.mp, setAmount: e => this.setState({ mp: { ...st.mp, amount: e.target.value } }), setMethod: e => this.setState({ mp: { ...st.mp, method: e.target.value } }),
+      save: () => { const amt = parseInt(String(st.mp.amount).replace(/\D/g, ''), 10); if (!amt) { this.toast('Ingresá un monto'); return; }
+        this.setState(s => ({ clients: s.clients.map((c, i) => i === s.md ? { ...c, status: 'Al día', pays: [{ date: '14 dic', concept: `Pago manual · ${s.mp.method}`, amount: fmt(amt) }, ...c.pays] } : c), mp: { amount: '', method: 'Efectivo' } })); this.toast(`Pago de ${fmt(amt)} registrado · ${cObj.name} al día`); } };
+    // precios
+    const P = st.prices; const setP = k => e => this.setState(s => ({ prices: { ...s.prices, [k]: e.target.value.replace(/\D/g, '') } }));
+    const priceGroups = [
+      { title: 'Planes mensuales', rows: [['m1', '1 clase por semana', '4 clases/mes'], ['m2', '2 clases por semana', '8 clases/mes'], ['m3', '3 clases por semana', '12 clases/mes']] },
+      { title: 'Cuponeras', rows: [['c4', '4 clases', 'Vigencia 45 días'], ['c8', '8 clases', 'Vigencia 60 días'], ['c12', '12 clases', 'Vigencia 90 días']] },
+      { title: 'Clase suelta', rows: [['s1', 'Clase regular', '60–90 min'], ['s2', 'Clase de curso', 'Heels / Reggaetón / Modelaje']] },
+    ].map(g => ({ title: g.title, rows: g.rows.map(([k, label, sub]) => ({ label, sub, value: P[k], onChange: setP(k) })) }));
+    const rentRows = BASE.map(([label, sub, v], ri) => ({ label, sub, cells: v.map((b, ci) => { const key = `${st.prRoom}-${st.prDur}-${ri}-${ci}`; const def = Math.round(b * RMULT[st.prRoom] * DMULT[st.prDur] / 50) * 50; return { value: st.rent[key] ?? def, onChange: e => this.setState(s => ({ rent: { ...s.rent, [key]: e.target.value.replace(/\D/g, '') } })) }; }) }));
+    // salones timeline
+    const hours = []; for (let h = 9; h <= 21; h++) hours.push(`${h}:00`);
+    const T0 = 9 * 60, TS = 13 * 60;
+    const timeline = ROOMS.map((r, ri) => ({ room: r.name, blocks: items.filter(x => x.room === ri && x.d === st.occDay).map(x => ({ left: ((hm(x.s) - T0) / TS * 100) + '%', width: ((hm(x.e) - hm(x.s)) / TS * 100) + '%', time: `${x.s}–${x.e}`, label: x.kind === 'clase' ? x.name : x.who,
+      bg: x.kind === 'clase' ? '#AB0709' : 'rgba(242,240,238,0.08)', border: x.kind === 'clase' ? 'none' : x.status === 'pendiente' ? '1px dashed #F2C46B' : '1px solid rgba(242,240,238,0.5)' })) }));
+    // promos
+    const promos = st.promos.map((p, i) => ({ ...p, border: p.visible ? 'rgba(224,32,30,0.5)' : 'rgba(242,240,238,0.06)', bigColor: p.visible ? '#E0201E' : 'rgba(242,240,238,0.4)', trackBg: p.visible ? '#E0201E' : 'rgba(242,240,238,0.2)', knob: p.visible ? 'flex-end' : 'flex-start', visLabel: p.visible ? 'Visible en la home' : 'Oculta', visColor: p.visible ? '#F2F0EE' : 'rgba(242,240,238,0.55)',
+      toggle: () => { this.setState(s => ({ promos: s.promos.map((x, j) => j === i ? { ...x, visible: !x.visible } : x) })); this.toast(p.visible ? 'Promo oculta de la home' : 'Promo visible en la home'); } }));
+    const pf = { ...st.pf, setTitle: e => this.setState({ pf: { ...st.pf, title: e.target.value } }), setBig: e => this.setState({ pf: { ...st.pf, big: e.target.value } }),
+      save: () => { if (!st.pf.title) { this.toast('Agregá un título'); return; } this.setState(s => ({ promos: [{ big: s.pf.big || 'Promo', title: s.pf.title, text: 'Nueva promoción', range: '15/12 – 31/01', visible: true }, ...s.promos], modal: null, pf: { title: '', big: '' } })); this.toast('Promo publicada en la home'); } };
+    // notif
+    const reachN = st.aud === 'todas' ? 128 : st.aud === 'ritmo' ? 12 : 1;
+    const chLabels = [['inapp', 'In-app'], ['email', 'Email'], ['wa', 'WhatsApp']];
+    const chOn = chLabels.filter(([k]) => st.ch[k]).map(([, l]) => l);
+    const sendNotif = () => { if (!chOn.length) { this.toast('Elegí al menos un canal'); return; } const to = st.aud === 'todas' ? 'Todas (128)' : st.aud === 'ritmo' ? `${st.nRitmo} (12)` : st.nPersona; this.setState(s => ({ sent: [{ title: s.nTitle, to, ch: chOn.join(' · '), time: 'Ahora' }, ...s.sent] })); this.toast(`Aviso enviado a ${reachN === 1 ? st.nPersona : reachN + ' alumnas'} por ${chOn.join(', ')}`); };
+    const modalTitles = { clase: 'Nueva clase', ritmo: st.md && st.md.name ? 'Editar ritmo' : 'Nuevo ritmo', profe: 'Nueva profesora', promo: 'Nueva promo', cliente: cObj ? cObj.name : '' };
+    return {
+      isMobile, isDesktop: !isMobile, scr, nav, bottomNav, loading: st.loading, mainPadBottom: isMobile ? '110px' : '48px',
+      moreOpen: st.more && isMobile, closeMore: () => this.setState({ more: false }), moreItems: MORE.map(([k, l]) => ({ label: l, go: () => this.go(k), bg: st.screen === k ? '#E0201E' : 'transparent' })),
+      goNotif: () => this.go('notif'), goSalones: () => this.go('salones'),
+      kpis, revenue, occupancy, pending, noPending: pending.length === 0, activity,
+      clsTabs, clsTab: { ritmos: st.clsTab === 'ritmos', clases: st.clsTab === 'clases', grilla: st.clsTab === 'grilla' }, newLabel: st.clsTab === 'ritmos' ? 'Nuevo ritmo' : 'Nueva clase', newAction,
+      ritmos, classRows, grid, dayHeads: DAYS, conflicts, hasConflicts: conflicts.length > 0, conflictCount: conflicts.length,
+      teachers, openNewProfe: () => this.setState({ modal: 'profe' }),
+      q: st.q, setQ: e => this.setState({ q: e.target.value }), clients, noClients: clients.length === 0, clientFilters, clientCount: `${st.clients.length} clientas · ${morosas} morosas`,
+      priceGroups, rentRows, savePrices: () => this.toast('Precios actualizados · se reflejan en la web y el checkout'),
+      prRoomTabs: ROOMS.map((r, i) => ({ label: r.name, bg: i === st.prRoom ? '#E0201E' : 'transparent', select: () => this.setState({ prRoom: i }) })),
+      prDurTabs: ['1 h', '1 h 30', '2 h'].map((l, i) => ({ label: l, bg: i === st.prDur ? '#E0201E' : 'transparent', select: () => this.setState({ prDur: i }) })),
+      roomCards: ROOMS, occDayLabel: DAYS[st.occDay], occDayTabs: DS.map((l, i) => ({ label: l, bg: i === st.occDay ? '#E0201E' : '#0E0E10', select: () => this.setState({ occDay: i }) })), hours, timeline,
+      allRentals: st.rentals.map(rentalView),
+      promos, openNewPromo: () => this.setState({ modal: 'promo' }), pf,
+      audTabs: [['todas', 'Todas'], ['ritmo', 'Un ritmo'], ['persona', 'Una persona']].map(([k, l]) => ({ label: l, bg: st.aud === k ? '#E0201E' : 'transparent', select: () => this.setState({ aud: k }) })),
+      audRitmo: st.aud === 'ritmo', audPersona: st.aud === 'persona', nRitmo: st.nRitmo, setNRitmo: e => this.setState({ nRitmo: e.target.value }), nPersona: st.nPersona, setNPersona: e => this.setState({ nPersona: e.target.value }),
+      clientNames: st.clients.map(c => c.name),
+      channels: chLabels.map(([k, l]) => ({ label: l, bg: st.ch[k] ? '#E0201E' : 'transparent', border: st.ch[k] ? '#E0201E' : 'rgba(242,240,238,0.25)', toggle: () => this.setState(s => ({ ch: { ...s.ch, [k]: !s.ch[k] } })) })),
+      nTitle: st.nTitle, setNTitle: e => this.setState({ nTitle: e.target.value }), nText: st.nText, setNText: e => this.setState({ nText: e.target.value }),
+      reach: reachN === 1 ? st.nPersona : `${reachN} alumnas`, sendNotif, sent: st.sent,
+      policies: [{ label: 'Cancelación de clases', sub: 'Hasta cuántas horas antes', value: '2', unit: 'h' }, { label: 'Vencimiento de planes', sub: 'Días desde la compra', value: '30', unit: 'días' }, { label: 'Gracia para morosidad', sub: 'Días tras el vencimiento', value: '10', unit: 'días' }, { label: 'Pago de alquileres', sub: 'Del 1 al … de cada mes', value: '10', unit: 'día' }],
+      autoTrack: st.autoWait ? '#E0201E' : 'rgba(242,240,238,0.2)', autoKnob: st.autoWait ? 'flex-end' : 'flex-start', toggleAuto: () => this.setState({ autoWait: !st.autoWait }),
+      modalOpen: !!st.modal, modalTitle: modalTitles[st.modal] || '', m: { clase: st.modal === 'clase', ritmo: st.modal === 'ritmo', profe: st.modal === 'profe', promo: st.modal === 'promo', cliente: st.modal === 'cliente' },
+      md: st.modal === 'ritmo' ? (st.md || {}) : {}, f, ritmoNames: st.ritmos.map(r => r.name), teacherNames: TEACHERS.map(t => t.name), cl, mp,
+      closeModal: () => this.setState({ modal: null }), stop: e => e.stopPropagation(), saveAndClose: () => { this.setState({ modal: null }); this.toast('Cambios guardados'); },
+      sheetAlign: isMobile ? 'flex-end' : 'center', sheetRadius: isMobile ? '20px 20px 0 0' : '20px', sheetPad: isMobile ? '0' : '32px', sheetMaxH: isMobile ? '90vh' : 'calc(100vh - 64px)',
+      fakeSave: () => this.toast('Cambios guardados'),
+      toastOpen: !!st.toast, toast: st.toast, toastBottom: isMobile ? '96px' : '32px',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Playfair+Display:ital,wght@1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#0E0E10;color:#F2F0EE;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#F2F0EE;text-decoration:none}
+a:hover{color:#E0201E}
+button{font-family:inherit;color:inherit}
+</style>
+</helmet>
+
+<div style="background:#0E0E10;color:#F2F0EE;min-height:100vh;overflow-x:hidden;">
+
+<!-- HEADER -->
+<header style="position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(14,14,16,0.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(242,240,238,0.08);">
+  <div style="max-width:1320px;margin:0 auto;height:68px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;gap:24px;">
+    <a href="#inicio" aria-label="Diva Dance — inicio" style="display:flex;align-items:center;flex-shrink:0;"><img src="assets/logo.png" alt="Diva Dance" style="height:42px;width:auto;display:block;"></a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;gap:4px;margin-left:24px;flex:1;">
+        <a href="#clases" style="padding:12px 14px;font-size:14px;font-weight:500;border-radius:10px;transition:background .2s;" style-hover="background:rgba(242,240,238,0.06);color:#F2F0EE;">Clases</a>
+        <a href="#agenda" style="padding:12px 14px;font-size:14px;font-weight:500;border-radius:10px;transition:background .2s;" style-hover="background:rgba(242,240,238,0.06);color:#F2F0EE;">Agenda</a>
+        <a href="#planes" style="padding:12px 14px;font-size:14px;font-weight:500;border-radius:10px;transition:background .2s;" style-hover="background:rgba(242,240,238,0.06);color:#F2F0EE;">Planes</a>
+        <a href="#salones" style="padding:12px 14px;font-size:14px;font-weight:500;border-radius:10px;transition:background .2s;" style-hover="background:rgba(242,240,238,0.06);color:#F2F0EE;">Salones</a>
+        <a href="#nosotras" style="padding:12px 14px;font-size:14px;font-weight:500;border-radius:10px;transition:background .2s;" style-hover="background:rgba(242,240,238,0.06);color:#F2F0EE;">Nosotras</a>
+        <a href="#contacto" style="padding:12px 14px;font-size:14px;font-weight:500;border-radius:10px;transition:background .2s;" style-hover="background:rgba(242,240,238,0.06);color:#F2F0EE;">Contacto</a>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button onClick="{{ openLogin }}" style="height:44px;padding:0 20px;border-radius:12px;border:1px solid rgba(242,240,238,0.3);background:transparent;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;" style-hover="border-color:#F2F0EE;background:rgba(242,240,238,0.06);">Ingresar</button>
+        <a href="#agenda" style="height:44px;padding:0 20px;border-radius:12px;background:#E0201E;font-size:14px;font-weight:600;display:flex;align-items:center;transition:all .2s;" style-hover="background:#AB0709;color:#F2F0EE;">Reservá tu clase</a>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
+        <button onClick="{{ openLogin }}" style="height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(242,240,238,0.3);background:transparent;font-size:14px;font-weight:600;cursor:pointer;">Ingresar</button>
+        <button onClick="{{ openMenu }}" aria-label="Abrir menú" style="width:44px;height:44px;border-radius:12px;border:none;background:#E0201E;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;">
+          <span style="display:block;width:18px;height:2px;background:#F2F0EE;border-radius:2px;"></span>
+          <span style="display:block;width:18px;height:2px;background:#F2F0EE;border-radius:2px;"></span>
+          <span style="display:block;width:12px;height:2px;background:#F2F0EE;border-radius:2px;margin-left:6px;"></span>
+        </button>
+      </div>
+    </sc-if>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:60;background:#0E0E10;display:flex;flex-direction:column;padding:12px 20px 28px;">
+    <div style="height:56px;display:flex;align-items:center;justify-content:space-between;">
+      <img src="assets/logo.png" alt="Diva Dance" style="height:40px;width:auto;">
+      <button onClick="{{ closeMenu }}" aria-label="Cerrar menú" style="width:44px;height:44px;border-radius:12px;border:1px solid rgba(242,240,238,0.2);background:transparent;font-size:22px;cursor:pointer;">✕</button>
+    </div>
+    <nav style="display:flex;flex-direction:column;margin-top:32px;flex:1;">
+      <a href="#clases" onClick="{{ closeMenu }}" style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1.1;padding:4px 0;border-bottom:1px solid rgba(242,240,238,0.08);">Clases</a>
+      <a href="#agenda" onClick="{{ closeMenu }}" style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1.1;padding:4px 0;border-bottom:1px solid rgba(242,240,238,0.08);">Agenda</a>
+      <a href="#planes" onClick="{{ closeMenu }}" style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1.1;padding:4px 0;border-bottom:1px solid rgba(242,240,238,0.08);">Planes</a>
+      <a href="#salones" onClick="{{ closeMenu }}" style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1.1;padding:4px 0;border-bottom:1px solid rgba(242,240,238,0.08);">Salones</a>
+      <a href="#nosotras" onClick="{{ closeMenu }}" style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1.1;padding:4px 0;border-bottom:1px solid rgba(242,240,238,0.08);">Nosotras</a>
+      <a href="#contacto" onClick="{{ closeMenu }}" style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1.1;padding:4px 0;">Contacto</a>
+    </nav>
+    <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;margin:0 0 20px;">Sé tu propia Diva.</p>
+    <button onClick="{{ openLogin }}" style="height:56px;border-radius:14px;border:none;background:#E0201E;font-size:16px;font-weight:600;cursor:pointer;">Ingresar a mi cuenta</button>
+  </div>
+</sc-if>
+
+<!-- HERO -->
+<section id="inicio" style="position:relative;min-height:max(640px,min(100svh,920px));display:flex;align-items:flex-end;overflow:hidden;">
+  <sc-if value="{{ heroSiluetas }}" hint-placeholder-val="{{ true }}">
+    <img src="assets/hero-siluetas.jpg" alt="Tres bailarinas en silueta sobre fondo rojo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 40%;">
+  </sc-if>
+  <sc-if value="{{ heroEscena }}" hint-placeholder-val="{{ false }}">
+    <img src="assets/escena-piso.jpg" alt="Bailarina en el piso bajo luces rojas y violetas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;">
+  </sc-if>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,16,0.55) 0%,rgba(14,14,16,0) 28%,rgba(14,14,16,0.15) 52%,rgba(14,14,16,0.96) 100%);"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(171,7,9,0.6) 0%,rgba(171,7,9,0) 55%);mix-blend-mode:multiply;"></div>
+  <div style="position:relative;width:100%;max-width:1320px;margin:0 auto;padding:120px clamp(20px,5vw,48px) clamp(40px,7vw,88px);">
+    <div style="display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:20px;">
+      <span style="width:28px;height:2px;background:#E0201E;"></span>Academia de danza · Montevideo
+    </div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(84px,15vw,200px);line-height:0.84;margin:0;letter-spacing:0.005em;">Bailá.<br>Brillá.</h1>
+    <p style="font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:clamp(30px,4.4vw,56px);line-height:1.1;margin:14px 0 0;">Sé tu propia Diva.</p>
+    <p style="max-width:460px;font-size:clamp(16px,1.4vw,18px);line-height:1.55;margin:20px 0 32px;color:rgba(242,240,238,0.86);text-wrap:pretty;">Ballet, flamenco, urbano, heels y reggaetón femme para mujeres que quieren moverse con actitud. Vení como sos, salí brillando.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <a href="#clases" style="flex:1 1 180px;max-width:240px;height:56px;border-radius:14px;background:#E0201E;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:600;transition:all .25s;box-shadow:0 10px 30px rgba(224,32,30,0.35);" style-hover="background:#AB0709;color:#F2F0EE;transform:translateY(-2px);">Ver clases <span>→</span></a>
+      <a href="#salones" style="flex:1 1 180px;max-width:240px;height:56px;border-radius:14px;border:1px solid rgba(242,240,238,0.5);background:rgba(14,14,16,0.35);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;transition:all .25s;" style-hover="border-color:#F2F0EE;background:rgba(242,240,238,0.1);color:#F2F0EE;transform:translateY(-2px);">Alquilar un salón</a>
+    </div>
+  </div>
+</section>
+
+<!-- RITMOS STRIP -->
+<div style="background:#AB0709;overflow-x:auto;scrollbar-width:none;">
+  <div style="display:flex;align-items:center;gap:22px;padding:16px clamp(20px,5vw,48px);width:max-content;margin:0 auto;font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.6vw,34px);letter-spacing:0.02em;white-space:nowrap;">
+    <span>Ballet</span><span style="width:8px;height:8px;background:#F2F0EE;transform:rotate(45deg);"></span>
+    <span>Flamenco</span><span style="width:8px;height:8px;background:#F2F0EE;transform:rotate(45deg);"></span>
+    <span>Danza urbana</span><span style="width:8px;height:8px;background:#F2F0EE;transform:rotate(45deg);"></span>
+    <span>Modelaje</span><span style="width:8px;height:8px;background:#F2F0EE;transform:rotate(45deg);"></span>
+    <span>Reggaetón Femme</span><span style="width:8px;height:8px;background:#F2F0EE;transform:rotate(45deg);"></span>
+    <span>On Heels</span>
+  </div>
+</div>
+
+<!-- CLASES -->
+<section id="clases" style="scroll-margin-top:68px;padding:clamp(64px,9vw,120px) clamp(20px,5vw,48px);max-width:1320px;margin:0 auto;">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(28px,4vw,48px);">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:14px;"><span style="width:28px;height:2px;background:#E0201E;"></span>Nuestras clases</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(52px,8vw,104px);line-height:0.88;margin:0;">Seis ritmos,<br>una actitud.</h2>
+    </div>
+    <p style="max-width:380px;font-size:16px;line-height:1.55;color:rgba(242,240,238,0.75);margin:0;text-wrap:pretty;">Tocá cada ritmo para ver qué traer, quién lo dicta y cuántos lugares quedan esta semana.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(14px,1.6vw,20px);">
+    <sc-for list="{{ classes }}" as="c" hint-placeholder-count="6">
+      <article onClick="{{ c.open }}" style="cursor:pointer;background:#1A1A1D;border-radius:16px;overflow:hidden;border:1px solid rgba(242,240,238,0.06);transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;display:flex;flex-direction:column;" style-hover="transform:translateY(-6px);border-color:rgba(224,32,30,0.6);box-shadow:0 24px 48px rgba(171,7,9,0.25);">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;background:#0E0E10;">
+          <img src="{{ c.img }}" alt="{{ c.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ c.pos }};filter:{{ c.filter }};">
+          <div style="position:absolute;inset:0;background:#AB0709;mix-blend-mode:multiply;opacity:{{ c.tint }};"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,16,0) 40%,rgba(14,14,16,0.92) 100%);"></div>
+          <span style="position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;background:rgba(14,14,16,0.7);backdrop-filter:blur(6px);font-size:12px;font-weight:600;letter-spacing:0.04em;">{{ c.level }}</span>
+          <h3 style="position:absolute;left:18px;right:18px;bottom:12px;margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(36px,3.2vw,44px);line-height:0.92;">{{ c.name }}</h3>
+        </div>
+        <div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px;flex:1;">
+          <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(242,240,238,0.8);text-wrap:pretty;">{{ c.short }}</p>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="width:32px;height:32px;border-radius:50%;background:#AB0709;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">{{ c.initials }}</span>
+            <span style="font-size:14px;"><span style="color:rgba(242,240,238,0.6);">Profe</span> {{ c.teacher }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(242,240,238,0.08);padding-top:14px;margin-top:auto;">
+            <sc-for list="{{ c.slots }}" as="s" hint-placeholder-count="1">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;">
+                <span style="font-weight:600;">{{ s.label }}</span>
+                <span style="padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:{{ s.badge.bg }};border:{{ s.badge.border }};">{{ s.badge.short }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda" style="scroll-margin-top:68px;background:#1A1A1D;padding:clamp(64px,9vw,120px) 0;">
+  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,48px);">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:clamp(24px,3vw,40px);">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:14px;"><span style="width:28px;height:2px;background:#E0201E;"></span>Agenda semanal</div>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(52px,8vw,104px);line-height:0.88;margin:0;">Tu semana<br>en movimiento</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(242,240,238,0.75);">
+        <span style="width:8px;height:8px;border-radius:50%;background:#E0201E;"></span>Semana del 14 al 19 de diciembre
+      </div>
+    </div>
+
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 20px;">
+        <sc-for list="{{ days }}" as="d" hint-placeholder-count="6">
+          <button onClick="{{ d.select }}" style="min-height:60px;border-radius:12px;border:{{ d.tabBorder }};background:{{ d.tabBg }};cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .2s;">
+            <span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">{{ d.short }}</span>
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1;">{{ d.date }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;margin-bottom:12px;">{{ activeDay.label }}</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <sc-for list="{{ activeDay.items }}" as="it" hint-placeholder-count="2">
+          <button onClick="{{ it.open }}" style="text-align:left;display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:14px;border-radius:14px;background:#0E0E10;border:1px solid rgba(242,240,238,0.06);cursor:pointer;">
+            <div style="border-right:1px solid rgba(242,240,238,0.12);padding-right:10px;">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;">{{ it.start }}</div>
+              <div style="font-size:12px;color:rgba(242,240,238,0.6);margin-top:2px;">{{ it.durLabel }}</div>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:16px;font-weight:700;line-height:1.25;">{{ it.name }}</div>
+              <div style="font-size:13px;color:rgba(242,240,238,0.65);margin:3px 0 8px;">{{ it.teacher }} · {{ it.room }}</div>
+              <span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:{{ it.badge.bg }};border:{{ it.badge.border }};">{{ it.badge.text }}</span>
+            </div>
+          </button>
+        </sc-for>
+        <sc-if value="{{ activeDay.isEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:28px 20px;border-radius:14px;border:1px dashed rgba(242,240,238,0.2);text-align:center;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;">Día de descanso</div>
+            <p style="margin:6px 0 16px;font-size:14px;line-height:1.5;color:rgba(242,240,238,0.7);">No hay clases grupales los miércoles. Los salones están disponibles para alquilar.</p>
+            <a href="#salones" style="display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(242,240,238,0.4);font-size:14px;font-weight:600;">Ver salones</a>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;">
+        <sc-for list="{{ days }}" as="d" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 10px;border-bottom:2px solid {{ d.lineColor }};">
+              <span style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">{{ d.label }}</span>
+              <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;">{{ d.date }}</span>
+            </div>
+            <sc-for list="{{ d.items }}" as="it" hint-placeholder-count="1">
+              <button onClick="{{ it.open }}" style="text-align:left;padding:14px;border-radius:14px;background:#0E0E10;border:1px solid rgba(242,240,238,0.06);cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:all .25s;" style-hover="border-color:rgba(224,32,30,0.7);transform:translateY(-3px);">
+                <span style="font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;">{{ it.time }}</span>
+                <span style="font-size:15px;font-weight:700;line-height:1.25;">{{ it.name }}</span>
+                <span style="font-size:13px;color:rgba(242,240,238,0.65);line-height:1.35;">{{ it.teacher }}<br>{{ it.room }}</span>
+                <span style="margin-top:auto;align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:{{ it.badge.bg }};border:{{ it.badge.border }};">{{ it.badge.short }}</span>
+              </button>
+            </sc-for>
+            <sc-if value="{{ d.isEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:1;min-height:150px;border-radius:14px;border:1px dashed rgba(242,240,238,0.18);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;gap:6px;">
+                <span style="font-family:'Bebas Neue',sans-serif;font-size:24px;">Descanso</span>
+                <a href="#salones" style="font-size:13px;text-decoration:underline;color:rgba(242,240,238,0.75);">Salones libres →</a>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section id="planes" style="scroll-margin-top:68px;padding:clamp(64px,9vw,120px) clamp(20px,5vw,48px);max-width:1320px;margin:0 auto;">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(24px,3vw,40px);">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:14px;"><span style="width:28px;height:2px;background:#E0201E;"></span>Planes y precios</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(52px,8vw,104px);line-height:0.88;margin:0;">Elegí cómo<br>querés bailar</h2>
+    </div>
+    <div role="tablist" style="display:flex;padding:4px;border-radius:14px;background:#1A1A1D;gap:4px;">
+      <sc-for list="{{ planTabs }}" as="t" hint-placeholder-count="2">
+        <button role="tab" onClick="{{ t.select }}" style="height:44px;padding:0 22px;border-radius:10px;border:none;background:{{ t.bg }};font-size:15px;font-weight:600;cursor:pointer;transition:background .2s;">{{ t.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;">
+    <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+      <div style="position:relative;border-radius:16px;padding:28px 24px 24px;background:{{ p.bg }};border:1px solid {{ p.border }};display:flex;flex-direction:column;gap:18px;transition:transform .3s;" style-hover="transform:translateY(-4px);">
+        <sc-if value="{{ p.featured }}" hint-placeholder-val="{{ false }}">
+          <span style="position:absolute;top:-12px;right:20px;padding:6px 12px;border-radius:999px;background:#F2F0EE;color:#AB0709;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Más elegido</span>
+        </sc-if>
+        <div style="font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">{{ p.title }}</div>
+        <div style="display:flex;align-items:baseline;gap:8px;">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:72px;line-height:0.9;">{{ p.price }}</span>
+          <span style="font-size:15px;opacity:0.85;">{{ p.per }}</span>
+        </div>
+        <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ p.feats }}" as="f" hint-placeholder-count="3">
+            <li style="display:flex;gap:10px;align-items:center;font-size:15px;"><span style="width:6px;height:6px;background:#F2F0EE;transform:rotate(45deg);flex-shrink:0;"></span>{{ f }}</li>
+          </sc-for>
+        </ul>
+        <button onClick="{{ p.pick }}" style="margin-top:auto;height:52px;border-radius:12px;border:{{ p.btnBorder }};background:{{ p.btnBg }};color:{{ p.btnColor }};font-size:15px;font-weight:700;cursor:pointer;transition:opacity .2s;" style-hover="opacity:0.88;">Elegir plan</button>
+      </div>
+    </sc-for>
+  </div>
+  <div style="margin-top:16px;border-radius:16px;padding:22px 24px;border:1px solid rgba(242,240,238,0.14);display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;">
+    <div style="flex:1 1 260px;">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:26px;line-height:1.2;">¿Querés probar primero?</div>
+      <div style="font-size:15px;color:rgba(242,240,238,0.75);margin-top:4px;">Clase suelta en cualquier ritmo, sujeta a cupo.</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <span style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;">$590</span>
+      <button onClick="{{ pickSingle }}" style="height:52px;padding:0 22px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;" style-hover="background:#AB0709;">Reservar clase suelta</button>
+    </div>
+  </div>
+  <p style="font-size:13px;color:rgba(242,240,238,0.6);margin:16px 0 0;">Precios en pesos uruguayos. Pagás con Mercado Pago o transferencia.</p>
+</section>
+
+<!-- PROMOS -->
+<section style="background:#AB0709;padding:clamp(56px,7vw,96px) 0;">
+  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,48px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:28px;">
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(52px,8vw,104px);line-height:0.88;margin:0;">Promos<br>de diciembre</h2>
+    <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,2vw,26px);margin:0;max-width:340px;">Cerrá el año bailando con tus amigas.</p>
+  </div>
+  <div style="display:grid;grid-auto-flow:column;grid-auto-columns:min(84%,400px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(20px,5vw,48px) 8px;max-width:1320px;margin:0 auto;scrollbar-width:none;">
+    <sc-for list="{{ promos }}" as="pr" hint-placeholder-count="3">
+      <div style="scroll-snap-align:start;border-radius:16px;background:#0E0E10;padding:26px 24px;display:flex;flex-direction:column;gap:12px;min-height:240px;">
+        <span style="align-self:flex-start;padding:6px 12px;border-radius:999px;border:1px solid rgba(242,240,238,0.3);font-size:12px;font-weight:600;">{{ pr.until }}</span>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:88px;line-height:0.85;color:#E0201E;">{{ pr.big }}</div>
+        <div style="font-size:18px;font-weight:700;line-height:1.3;">{{ pr.title }}</div>
+        <div style="font-size:14px;line-height:1.5;color:rgba(242,240,238,0.72);margin-top:auto;">{{ pr.text }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- SALONES -->
+<section id="salones" style="scroll-margin-top:68px;padding:clamp(64px,9vw,120px) clamp(20px,5vw,48px);max-width:1320px;margin:0 auto;">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(24px,3vw,40px);">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:14px;"><span style="width:28px;height:2px;background:#E0201E;"></span>Alquiler de salones</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(52px,8vw,104px);line-height:0.88;margin:0;">Tu espacio<br>para crear</h2>
+    </div>
+    <p style="max-width:400px;font-size:16px;line-height:1.55;color:rgba(242,240,238,0.75);margin:0;text-wrap:pretty;">Cuatro salones equipados para ensayos, clases propias, sesiones de fotos y contenido. Elegí uno para ver sus tarifas.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;">
+    <sc-for list="{{ rooms }}" as="r" hint-placeholder-count="4">
+      <button onClick="{{ r.select }}" style="text-align:left;padding:0;border-radius:16px;overflow:hidden;background:#1A1A1D;border:2px solid {{ r.border }};cursor:pointer;transition:all .25s;" style-hover="transform:translateY(-4px);">
+        <div style="aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#1A1A1D 0 10px,#222226 10px 20px);display:flex;align-items:flex-end;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:rgba(242,240,238,0.55);">foto · {{ r.name }}</div>
+        <div style="padding:16px 18px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+          <div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:0.95;">{{ r.name }}</div>
+            <div style="font-size:14px;color:rgba(242,240,238,0.72);margin-top:4px;">{{ r.note }}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:0.9;color:{{ r.capColor }};">{{ r.cap }}</div>
+            <div style="font-size:12px;color:rgba(242,240,238,0.65);">personas</div>
+          </div>
+        </div>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:28px;">
+    <div style="font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.7);margin-bottom:12px;">Incluido en todos los salones</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <sc-for list="{{ amenities }}" as="a" hint-placeholder-count="12">
+        <span style="padding:9px 14px;border-radius:999px;background:#1A1A1D;border:1px solid rgba(242,240,238,0.08);font-size:14px;">{{ a }}</span>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="margin-top:36px;border-radius:20px;background:#1A1A1D;padding:clamp(20px,3vw,36px);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;">
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4vw,48px);line-height:0.95;">Tarifas · {{ roomName }}</div>
+        <div style="font-size:14px;color:rgba(242,240,238,0.7);margin-top:4px;">Valores mensuales en $ UY según duración del bloque y días por semana.</div>
+      </div>
+      <div role="tablist" style="display:flex;padding:4px;border-radius:14px;background:#0E0E10;gap:4px;">
+        <sc-for list="{{ durTabs }}" as="t" hint-placeholder-count="3">
+          <button role="tab" onClick="{{ t.select }}" style="height:44px;padding:0 18px;border-radius:10px;border:none;background:{{ t.bg }};font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;">{{ t.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));">
+      <div style="padding:10px 8px 12px 0;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(242,240,238,0.6);border-bottom:1px solid rgba(242,240,238,0.12);">Plan</div>
+      <div style="padding:10px 4px 12px;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:rgba(242,240,238,0.6);text-align:right;border-bottom:1px solid rgba(242,240,238,0.12);">1 día/sem</div>
+      <div style="padding:10px 4px 12px;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:rgba(242,240,238,0.6);text-align:right;border-bottom:1px solid rgba(242,240,238,0.12);">2 días/sem</div>
+      <div style="padding:10px 0 12px 4px;font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:rgba(242,240,238,0.6);text-align:right;border-bottom:1px solid rgba(242,240,238,0.12);">3 días/sem</div>
+      <sc-for list="{{ priceRows }}" as="row" hint-placeholder-count="3">
+        <div style="padding:16px 8px 16px 0;border-bottom:1px solid rgba(242,240,238,0.08);">
+          <div style="font-size:15px;font-weight:700;">{{ row.label }}</div>
+          <div style="font-size:12px;color:rgba(242,240,238,0.6);margin-top:2px;">{{ row.sub }}</div>
+        </div>
+        <div style="padding:16px 4px;border-bottom:1px solid rgba(242,240,238,0.08);text-align:right;font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.4vw,32px);line-height:1;">{{ row.p1 }}</div>
+        <div style="padding:16px 4px;border-bottom:1px solid rgba(242,240,238,0.08);text-align:right;font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.4vw,32px);line-height:1;">{{ row.p2 }}</div>
+        <div style="padding:16px 0 16px 4px;border-bottom:1px solid rgba(242,240,238,0.08);text-align:right;font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,2.4vw,32px);line-height:1;">{{ row.p3 }}</div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;">
+      <span style="font-size:13px;color:rgba(242,240,238,0.65);">Para reservar necesitás una cuenta. La reserva queda pendiente hasta que la academia la confirme.</span>
+      <button onClick="{{ reserveRoom }}" style="height:52px;padding:0 28px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;" style-hover="background:#AB0709;">Reservar {{ roomName }}</button>
+    </div>
+  </div>
+
+  <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;">
+    <div style="border-radius:20px;background:#AB0709;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:13px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;">12 meses · L a V · 12 a 17 h</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,6vw,80px);line-height:0.88;">Plan<br>Emprendedor</div>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;line-height:1.3;margin:0;">Un espacio fijo para hacer crecer tu proyecto.</p>
+      <p style="font-size:15px;line-height:1.55;margin:0;text-wrap:pretty;">Pensado para profes independientes, entrenadoras, coreógrafas, fotógrafas y creadoras de contenido que necesitan un salón estable en horario diurno, con la mejor tarifa del año.</p>
+    </div>
+    <div style="border-radius:20px;border:1px solid rgba(242,240,238,0.14);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:6px;">
+      <div style="font-size:13px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(242,240,238,0.7);margin-bottom:10px;">Condiciones generales</div>
+      <sc-for list="{{ conditions }}" as="cd" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:36px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid rgba(242,240,238,0.08);">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1;color:#E0201E;">{{ cd.n }}</span>
+          <span style="font-size:15px;line-height:1.45;">{{ cd.t }}</span>
+        </div>
+      </sc-for>
+      <button onClick="{{ reserveRoom }}" style="margin-top:16px;align-self:flex-start;height:52px;padding:0 28px;border-radius:12px;border:1px solid #F2F0EE;background:transparent;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;" style-hover="background:#F2F0EE;color:#0E0E10;">Reservar Plan Emprendedor</button>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTRAS + GALERIA -->
+<section id="nosotras" style="scroll-margin-top:68px;background:#1A1A1D;padding:clamp(64px,9vw,120px) 0;">
+  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,72px);align-items:center;">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:20px;"><span style="width:28px;height:2px;background:#E0201E;"></span>Sobre nosotras</div>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:clamp(30px,3.6vw,46px);line-height:1.15;margin:0 0 24px;text-wrap:balance;">“Un lugar para moverte, expresarte y sentirte poderosa.”</p>
+      <p style="font-size:16px;line-height:1.65;color:rgba(242,240,238,0.8);margin:0 0 14px;text-wrap:pretty;">Diva Dance es una academia hecha por y para mujeres. Creemos que el baile es mucho más que técnica: es confianza, comunidad y la libertad de ocupar tu espacio.</p>
+      <p style="font-size:16px;line-height:1.65;color:rgba(242,240,238,0.8);margin:0;text-wrap:pretty;">Grupos reducidos, profes que acompañan y salones pensados para que te sientas en un escenario desde el primer día.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:10px;">
+      <img src="assets/hero-siluetas.jpg" alt="Bailarinas en silueta" style="width:100%;height:100%;object-fit:cover;object-position:12% 50%;border-radius:14px;grid-row:span 2;">
+      <img src="assets/vestidos-rojos.jpg" alt="Bailarinas con vestidos rojos" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:14px;">
+      <img src="assets/grupo-rojo.jpg" alt="Grupo de bailarinas sobre fondo rojo" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%;border-radius:14px;">
+    </div>
+  </div>
+  <div style="max-width:1320px;margin:clamp(48px,6vw,80px) auto 0;padding:0 clamp(20px,5vw,48px);">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,4vw,52px);line-height:1;margin-bottom:20px;">Nuestras profes</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:12px;">
+      <sc-for list="{{ teachers }}" as="t" hint-placeholder-count="6">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="aspect-ratio:1;border-radius:14px;background:repeating-linear-gradient(135deg,#0E0E10 0 10px,#17171a 10px 20px);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:44px;color:rgba(242,240,238,0.35);">{{ t.initials }}</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;">{{ t.name }}</div>
+            <div style="font-size:13px;color:rgba(242,240,238,0.65);">{{ t.ritmo }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="scroll-margin-top:68px;padding:clamp(64px,9vw,120px) clamp(20px,5vw,48px);max-width:1320px;margin:0 auto;">
+  <div style="display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:14px;"><span style="width:28px;height:2px;background:#E0201E;"></span>Ubicación y contacto</div>
+  <h2 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(52px,8vw,104px);line-height:0.88;margin:0 0 clamp(24px,3vw,40px);">Vení a<br>conocernos</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;">
+    <div style="min-height:340px;border-radius:20px;background:repeating-linear-gradient(135deg,#1A1A1D 0 10px,#222226 10px 20px);position:relative;display:flex;align-items:flex-end;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:rgba(242,240,238,0.55);">
+      mapa · Google Maps embebido
+      <span style="position:absolute;top:50%;left:50%;width:22px;height:22px;background:#E0201E;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);box-shadow:0 0 0 8px rgba(224,32,30,0.25);"></span>
+    </div>
+    <div style="border-radius:20px;background:#1A1A1D;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:20px;">
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);">Dirección</div>
+        <div style="font-size:18px;font-weight:600;margin-top:4px;">Av. Brasil 2741, Pocitos · Montevideo</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);">Horario de recepción</div>
+        <div style="font-size:16px;line-height:1.5;margin-top:4px;">Lunes a viernes 10:00 – 22:00<br>Sábados 10:00 – 21:30</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);">Escribinos</div>
+        <div style="font-size:16px;line-height:1.5;margin-top:4px;">hola@divadance.com.uy · 099 123 456</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;">
+        <a href="#contacto" onClick="{{ openWhatsApp }}" style="flex:1 1 160px;height:52px;border-radius:12px;background:#E0201E;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;" style-hover="background:#AB0709;color:#F2F0EE;">WhatsApp</a>
+        <a href="#contacto" onClick="{{ openInstagram }}" style="flex:1 1 160px;height:52px;border-radius:12px;border:1px solid rgba(242,240,238,0.4);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;" style-hover="border-color:#F2F0EE;color:#F2F0EE;">@divadance.uy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#000;border-top:4px solid #AB0709;padding:clamp(48px,6vw,80px) clamp(20px,5vw,48px) 100px;">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px;">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <img src="assets/logo.png" alt="Diva Dance" style="width:150px;height:auto;">
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:0;">Sé tu propia Diva.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);margin-bottom:6px;">Academia</div>
+      <a href="#clases" style="padding:8px 0;font-size:15px;">Clases</a>
+      <a href="#agenda" style="padding:8px 0;font-size:15px;">Agenda</a>
+      <a href="#planes" style="padding:8px 0;font-size:15px;">Planes y precios</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);margin-bottom:6px;">Espacios</div>
+      <a href="#salones" style="padding:8px 0;font-size:15px;">Alquiler de salones</a>
+      <a href="#salones" style="padding:8px 0;font-size:15px;">Plan Emprendedor</a>
+      <a href="#nosotras" style="padding:8px 0;font-size:15px;">Sobre nosotras</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);margin-bottom:6px;">Contacto</div>
+      <span style="padding:8px 0;font-size:15px;">Av. Brasil 2741, Montevideo</span>
+      <span style="padding:8px 0;font-size:15px;">099 123 456</span>
+      <span style="padding:8px 0;font-size:15px;">@divadance.uy</span>
+    </div>
+  </div>
+  <div style="max-width:1320px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(242,240,238,0.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:rgba(242,240,238,0.6);">
+    <span>© 2026 Diva Dance · Uruguay</span>
+    <span>Política de cancelación · Términos</span>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<button onClick="{{ openWhatsApp }}" aria-label="Escribinos por WhatsApp" style="position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:35;height:56px;padding:0 20px 0 16px;border-radius:999px;border:none;background:#E0201E;box-shadow:0 12px 32px rgba(0,0,0,0.45);display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;cursor:pointer;transition:transform .25s;" style-hover="transform:scale(1.05);">
+  <span style="position:relative;width:24px;height:20px;border-radius:10px;border:2.5px solid #F2F0EE;"></span>
+  <span>WhatsApp</span>
+</button>
+
+<!-- CLASS DETAIL -->
+<sc-if value="{{ detailOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeDetail }}" style="position:fixed;inset:0;z-index:70;background:rgba(0,0,0,0.72);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:{{ sheet.align }};padding:{{ sheet.pad }};">
+    <div onClick="{{ stop }}" role="dialog" aria-label="{{ dc.name }}" style="width:100%;max-width:{{ sheet.maxW }};max-height:{{ sheet.maxH }};overflow:auto;background:#1A1A1D;border-radius:{{ sheet.radius }};display:grid;grid-template-columns:{{ sheet.cols }};">
+      <div style="position:relative;min-height:{{ sheet.imgH }};background:#0E0E10;">
+        <img src="{{ dc.img }}" alt="{{ dc.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ dc.pos }};filter:{{ dc.filter }};">
+        <div style="position:absolute;inset:0;background:#AB0709;mix-blend-mode:multiply;opacity:{{ dc.tint }};"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,16,0.1) 30%,rgba(14,14,16,0.9) 100%);"></div>
+        <button onClick="{{ closeDetail }}" aria-label="Cerrar" style="position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(14,14,16,0.7);font-size:18px;cursor:pointer;">✕</button>
+        <div style="position:absolute;left:22px;right:22px;bottom:18px;">
+          <span style="display:inline-block;padding:6px 12px;border-radius:999px;background:#E0201E;font-size:12px;font-weight:700;margin-bottom:10px;">{{ dc.level }}</span>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,5vw,64px);line-height:0.88;">{{ dc.name }}</div>
+        </div>
+      </div>
+      <div style="padding:24px 22px 28px;display:flex;flex-direction:column;gap:20px;">
+        <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(242,240,238,0.88);text-wrap:pretty;">{{ dc.long }}</p>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:#0E0E10;">
+          <span style="width:48px;height:48px;border-radius:50%;background:#AB0709;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">{{ dc.initials }}</span>
+          <div>
+            <div style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(242,240,238,0.6);font-weight:600;">Profesora</div>
+            <div style="font-size:16px;font-weight:700;">{{ dc.teacher }}</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);font-weight:700;margin-bottom:10px;">Horarios y cupos</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <sc-for list="{{ dc.slots }}" as="s" hint-placeholder-count="1">
+              <div style="padding:14px;border-radius:14px;border:1px solid rgba(242,240,238,0.1);">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <span style="font-size:15px;font-weight:700;">{{ s.long }}</span>
+                  <span style="padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:{{ s.badge.bg }};border:{{ s.badge.border }};">{{ s.badge.short }}</span>
+                </div>
+                <div style="font-size:13px;color:rgba(242,240,238,0.65);margin:4px 0 10px;">{{ s.room }} · {{ s.occ }}</div>
+                <div style="height:6px;border-radius:6px;background:rgba(242,240,238,0.1);overflow:hidden;"><div style="height:100%;width:{{ s.pct }};background:#E0201E;border-radius:6px;"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);font-weight:700;margin-bottom:10px;">Qué llevar</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <sc-for list="{{ dc.bring }}" as="b" hint-placeholder-count="4">
+              <span style="padding:8px 12px;border-radius:999px;background:#0E0E10;font-size:14px;">{{ b }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{ enroll }}" style="height:56px;border-radius:14px;border:none;background:#E0201E;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(224,32,30,0.3);" style-hover="background:#AB0709;">{{ dc.cta }}</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
+<!-- AUTH PROMPT -->
+<sc-if value="{{ authOpen }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeAuth }}" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,0.75);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:{{ sheet.align }};padding:{{ sheet.pad }};">
+    <div onClick="{{ stop }}" role="dialog" aria-label="Ingresá a tu cuenta" style="width:100%;max-width:440px;background:#1A1A1D;border-radius:{{ sheet.radius }};padding:28px 24px;display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center;">
+      <img src="assets/logo.png" alt="Diva Dance" style="height:64px;width:auto;margin-bottom:6px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:0.95;">{{ authTitle }}</div>
+      <p style="margin:0;font-size:15px;line-height:1.55;color:rgba(242,240,238,0.78);text-wrap:pretty;">{{ authText }}</p>
+      <button onClick="{{ goLogin }}" style="width:100%;height:54px;border-radius:14px;border:none;background:#E0201E;font-size:16px;font-weight:700;cursor:pointer;margin-top:6px;" style-hover="background:#AB0709;">Iniciar sesión</button>
+      <button onClick="{{ goRegister }}" style="width:100%;height:54px;border-radius:14px;border:1px solid rgba(242,240,238,0.35);background:transparent;font-size:16px;font-weight:700;cursor:pointer;">Crear cuenta</button>
+      <button onClick="{{ closeAuth }}" style="height:44px;border:none;background:transparent;font-size:14px;color:rgba(242,240,238,0.7);cursor:pointer;text-decoration:underline;">Seguir mirando</button>
+    </div>
+  </div>
+</sc-if>
+
+<!-- TOAST -->
+<sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:90;max-width:calc(100% - 32px);padding:14px 18px;border-radius:14px;background:#F2F0EE;color:#0E0E10;font-size:14px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,0.5);display:flex;align-items:center;gap:10px;">
+    <span style="width:8px;height:8px;border-radius:50%;background:#E0201E;flex-shrink:0;"></span>{{ toast }}
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroPhoto&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;siluetas&quot;,&quot;escena&quot;],&quot;default&quot;:&quot;siluetas&quot;,&quot;tsType&quot;:&quot;'siluetas'|'escena'&quot;,&quot;section&quot;:&quot;Imágenes&quot;},&quot;cardTreatment&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;mixto&quot;,&quot;duotono&quot;,&quot;color&quot;],&quot;default&quot;:&quot;mixto&quot;,&quot;tsType&quot;:&quot;'mixto'|'duotono'|'color'&quot;,&quot;section&quot;:&quot;Imágenes&quot;}}">
+const IMG1 = 'assets/hero-siluetas.jpg', IMG2 = 'assets/escena-piso.jpg', IMG3 = 'assets/vestidos-rojos.jpg', IMG4 = 'assets/grupo-rojo.jpg';
+const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const DSHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const DATES = [14, 15, 16, 17, 18, 19];
+const CLASSES = [
+  { id: 'ballet', name: 'Ballet para adultos', level: 'Todos los niveles', teacher: 'Sofía Barbarich',
+    short: 'Técnica clásica, postura y elegancia desde cero, a tu ritmo.',
+    long: 'Nunca es tarde para el ballet. Trabajamos barra, centro y diagonales con foco en postura, fuerza y expresión. Ideal si siempre quisiste hacer ballet o si querés retomarlo después de años.',
+    bring: ['Malla o ropa ajustada', 'Medias de ballet', 'Zapatillas de media punta', 'Pelo recogido', 'Agua'],
+    slots: [{ d: 0, t: '19:00–20:00', room: 'Salón 3', cupo: 12, taken: 8 }, { d: 3, t: '18:00–20:00', room: 'Salón 3', cupo: 12, taken: 12 }],
+    img: IMG3, pos: '18% 55%', duo: false },
+  { id: 'flamenco', name: 'Flamenco', level: 'Inicial', teacher: 'Lucía Piñeyro',
+    short: 'Zapateo, braceo y mucha pasión andaluza para soltar todo.',
+    long: 'Descubrí el compás, el zapateo y el braceo flamenco en un clima cálido y lleno de energía. Armamos una coreografía por mes para que veas tu progreso desde la primera clase.',
+    bring: ['Falda amplia', 'Zapatos con taco ancho', 'Ropa cómoda', 'Agua'],
+    slots: [{ d: 0, t: '19:00–20:00', room: 'Salón 2', cupo: 10, taken: 8 }],
+    img: IMG3, pos: '82% 45%', duo: false },
+  { id: 'urbana', name: 'Danza urbana', level: 'Inicial–intermedio', teacher: 'Romi Diana',
+    short: 'Hip hop, groove y freestyle para ganar flow y confianza.',
+    long: 'Una clase intensa y divertida donde trabajamos bases de hip hop, grooves y coreografías urbanas. Vas a ganar coordinación, resistencia y, sobre todo, actitud.',
+    bring: ['Ropa holgada', 'Championes limpios', 'Toalla', 'Agua'],
+    slots: [{ d: 1, t: '20:00–21:30', room: 'Salón 4', cupo: 20, taken: 14 }],
+    img: IMG4, pos: '50% 45%', duo: false },
+  { id: 'modelaje', name: 'Academia de modelaje', level: 'Todos los niveles', teacher: 'Stephanie Salazar',
+    short: 'Pasarela, postura y presencia frente a la cámara.',
+    long: 'Aprendé a caminar en pasarela, posar para fotos y video, y proyectar seguridad. Incluye práctica de imagen personal y una sesión de fotos al cierre del módulo.',
+    bring: ['Tacos que te queden cómodos', 'Ropa ajustada de color liso', 'Pelo suelto'],
+    slots: [{ d: 5, t: '11:00–13:00', room: 'Salón 4', cupo: 10, taken: 5 }],
+    img: IMG2, pos: '30% 60%', duo: true },
+  { id: 'reggaeton', name: 'Reggaetón Femme', level: 'Curso coreográfico', teacher: 'Antonela Ramos',
+    short: 'Perreo con técnica: isolations, actitud y coreo de cierre.',
+    long: 'Curso coreográfico de reggaetón con estilo femme: isolations, ondas, trabajo de cadera y mucha actitud. Cada mes armamos una coreo completa que filmamos al final.',
+    bring: ['Ropa cómoda o ajustada', 'Championes o medias', 'Rodilleras', 'Agua'],
+    slots: [{ d: 4, t: '19:00–20:30', room: 'Salón 4', cupo: 15, taken: 13 }],
+    img: IMG1, pos: '52% 62%', duo: true },
+  { id: 'heels', name: 'On Heels', level: 'Curso coreográfico', teacher: 'Florencia Terragni',
+    short: 'Coreografía sobre tacos: sensualidad, control y mucha actitud.',
+    long: 'Bailá sobre tacos con seguridad. Trabajamos fuerza, equilibrio, floorwork y una coreografía sensual que vas a querer repetir. Recomendado tener algo de experiencia previa en baile.',
+    bring: ['Tacos de 7 cm o más', 'Rodilleras', 'Ropa ajustada', 'Agua'],
+    slots: [{ d: 5, t: '19:30–21:00', room: 'Salón 3', cupo: 12, taken: 12 }],
+    img: IMG2, pos: '88% 28%', duo: false },
+];
+const PLANS = {
+  mensual: [
+    { title: '1 clase por semana', price: '$1.490', per: '/ mes', feats: ['4 clases al mes', 'Elegí cualquier ritmo', 'Reservá desde la app'] },
+    { title: '2 clases por semana', price: '$2.590', per: '/ mes', featured: true, feats: ['8 clases al mes', 'Combiná ritmos', 'Prioridad en lista de espera'] },
+    { title: '3 clases por semana', price: '$3.490', per: '/ mes', feats: ['12 clases al mes', 'Combiná ritmos', '10% en alquiler de salones'] },
+  ],
+  cuponera: [
+    { title: 'Cuponera 4 clases', price: '$1.790', per: '45 días', feats: ['4 clases en cualquier ritmo', 'Vigencia 45 días', 'Sin día fijo'] },
+    { title: 'Cuponera 8 clases', price: '$3.290', per: '60 días', featured: true, feats: ['8 clases en cualquier ritmo', 'Vigencia 60 días', 'Sin día fijo'] },
+    { title: 'Cuponera 12 clases', price: '$4.590', per: '90 días', feats: ['12 clases en cualquier ritmo', 'Vigencia 90 días', 'Sin día fijo'] },
+  ],
+};
+const PROMOS = [
+  { big: '2x1', title: 'En tu primera clase de On Heels', text: 'Vení con una amiga y pagan una sola clase. Válido para nuevas alumnas.', until: 'Hasta el 31/12' },
+  { big: '10%', title: 'Pagando el semestre completo', text: 'Aplica a cualquier plan mensual abonado por adelantado.', until: 'Todo diciembre' },
+  { big: 'Gift', title: 'Gift card de Navidad', text: 'Regalá una cuponera de 4 clases con tarjeta digital personalizada.', until: 'Hasta el 24/12' },
+];
+const ROOMS = [
+  { name: 'Salón 1', cap: 10, note: 'Íntimo, ideal para clases personalizadas', mult: 1 },
+  { name: 'Salón 2', cap: 12, note: 'Espejos completos y piso flotante', mult: 1.15 },
+  { name: 'Salón 3', cap: 15, note: 'Barras de ballet y luces LED', mult: 1.3 },
+  { name: 'Salón 4', cap: 40, note: 'El más grande: shows, muestras y talleres', mult: 2.2 },
+];
+const AMENITIES = ['Parlante Bluetooth', 'Luces LED', 'Smart TV', 'Proyector', 'Micrófono', 'Aro de luz', 'Soporte para celulares', 'Ventilador', 'Wi‑Fi', 'Living', 'Cocina', 'Baños'];
+const BASE = [{ label: '3 meses', sub: 'Contrato trimestral', v: [1800, 3400, 4800] }, { label: '6 meses', sub: 'Contrato semestral', v: [1600, 3000, 4200] }, { label: 'Plan Emprendedor', sub: '12 meses · L a V 12–17 h', v: [1450, 2700, 3800] }];
+const DURS = [{ label: '1 h', m: 1 }, { label: '1 h 30', m: 1.45 }, { label: '2 h', m: 1.9 }];
+const fmt = n => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const r50 = n => Math.round(n / 50) * 50;
+const initials = s => s.split(' ').map(w => w[0]).slice(0, 2).join('');
+const minutes = t => { const [a, b] = t.split('–'); const m = x => { const [h, mm] = x.split(':'); return +h * 60 + +mm; }; return m(b) - m(a); };
+function badge(s) {
+  const f = s.cupo - s.taken;
+  if (f <= 0) return { text: 'Completo · lista de espera', short: 'Completo', bg: 'transparent', border: '1px solid rgba(242,240,238,0.32)' };
+  if (f <= 2) return { text: `Últimos ${f} lugares`, short: `Últimos ${f}`, bg: '#AB0709', border: '1px solid #AB0709' };
+  return { text: `${f} lugares`, short: `${f} lugares`, bg: 'rgba(242,240,238,0.08)', border: '1px solid rgba(242,240,238,0.08)' };
+}
+
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1280, menu: false, detail: null, auth: null, day: 0, planMode: 'mensual', room: 0, dur: 0, toast: null };
+  componentDidMount() { this._r = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this._r); }
+  componentWillUnmount() { window.removeEventListener('resize', this._r); clearTimeout(this._t); }
+  toast(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: null }), 2800); }
+  look(c) {
+    const treat = this.props.cardTreatment ?? 'mixto';
+    const duo = treat === 'duotono' ? true : treat === 'color' ? false : c.duo;
+    return { filter: duo ? 'grayscale(1) contrast(1.25) brightness(1.05)' : 'none', tint: duo ? 0.9 : 0 };
+  }
+  renderVals() {
+    const s = this.state, isMobile = s.w < 768;
+    const open = id => () => this.setState({ detail: id, menu: false });
+    const classes = CLASSES.map(c => ({ ...c, ...this.look(c), initials: initials(c.teacher), open: open(c.id),
+      slots: c.slots.map(sl => ({ label: `${DSHORT[sl.d]} ${sl.t}`, badge: badge(sl) })) }));
+    const days = DAYS.map((label, i) => {
+      const items = [];
+      CLASSES.forEach(c => c.slots.forEach(sl => { if (sl.d === i) { const mn = minutes(sl.t); items.push({ name: c.name, teacher: c.teacher, room: sl.room, time: sl.t, start: sl.t.split('–')[0], durLabel: mn >= 120 ? `${mn / 60} h` : `${mn} min`, badge: badge(sl), open: open(c.id) }); } }));
+      items.sort((a, b) => a.start.localeCompare(b.start));
+      const active = i === s.day;
+      return { label, short: DSHORT[i], date: DATES[i], items, isEmpty: items.length === 0, select: () => this.setState({ day: i }),
+        tabBg: active ? '#E0201E' : '#0E0E10', tabBorder: active ? '1px solid #E0201E' : '1px solid rgba(242,240,238,0.1)', lineColor: items.length ? '#E0201E' : 'rgba(242,240,238,0.15)' };
+    });
+    const activeDay = { ...days[s.day], label: `${DAYS[s.day]} ${DATES[s.day]} de diciembre` };
+    const pickPlan = () => this.setState({ auth: 'plan' });
+    const plans = PLANS[s.planMode].map(p => ({ ...p, featured: !!p.featured, pick: pickPlan,
+      bg: p.featured ? '#AB0709' : '#1A1A1D', border: p.featured ? '#AB0709' : 'rgba(242,240,238,0.08)',
+      btnBg: p.featured ? '#F2F0EE' : '#E0201E', btnColor: p.featured ? '#AB0709' : '#F2F0EE', btnBorder: 'none' }));
+    const planTabs = [['mensual', 'Plan mensual'], ['cuponera', 'Cuponera']].map(([k, l]) => ({ label: l, bg: s.planMode === k ? '#E0201E' : 'transparent', select: () => this.setState({ planMode: k }) }));
+    const room = ROOMS[s.room], dm = DURS[s.dur].m;
+    const rooms = ROOMS.map((r, i) => ({ ...r, border: i === s.room ? '#E0201E' : 'transparent', capColor: i === s.room ? '#E0201E' : '#F2F0EE', select: () => this.setState({ room: i }) }));
+    const priceRows = BASE.map(b => { const v = b.v.map(x => fmt(r50(x * room.mult * dm))); return { label: b.label, sub: b.sub, p1: v[0], p2: v[1], p3: v[2] }; });
+    const durTabs = DURS.map((d, i) => ({ label: d.label, bg: i === s.dur ? '#E0201E' : 'transparent', select: () => this.setState({ dur: i }) }));
+    const teachers = CLASSES.map(c => ({ name: c.teacher, ritmo: c.name, initials: initials(c.teacher) }));
+    let dc = null;
+    if (s.detail) {
+      const c = CLASSES.find(x => x.id === s.detail);
+      const allFull = c.slots.every(sl => sl.cupo - sl.taken <= 0);
+      dc = { ...c, ...this.look(c), initials: initials(c.teacher), cta: allFull ? 'Sumarme a la lista de espera' : 'Anotarme',
+        slots: c.slots.map(sl => ({ long: `${DAYS[sl.d]} ${sl.t}`, room: sl.room, occ: `${sl.taken} de ${sl.cupo} ocupados`, pct: Math.round(sl.taken / sl.cupo * 100) + '%', badge: badge(sl) })) };
+    }
+    const sheet = isMobile
+      ? { align: 'flex-end', pad: '0', radius: '20px 20px 0 0', maxW: '100%', maxH: '92vh', cols: '1fr', imgH: '240px' }
+      : { align: 'center', pad: '32px', radius: '20px', maxW: '960px', maxH: 'calc(100vh - 64px)', cols: 'minmax(0,1fr) minmax(0,1.1fr)', imgH: '100%' };
+    const AUTH = {
+      login: ['Hola, Diva', 'Ingresá para ver tus clases, tu plan y tus reservas.'],
+      class: ['Ingresá para anotarte', 'Necesitás una cuenta y un plan o cuponera con saldo para reservar tu lugar.'],
+      plan: ['Creá tu cuenta', 'Registrate para comprar tu plan y pagarlo con Mercado Pago o transferencia.'],
+      room: ['Ingresá para reservar', 'Las reservas de salón requieren una cuenta. Te avisamos cuando la academia la confirme.'],
+    };
+    const a = AUTH[s.auth] || AUTH.login;
+    return {
+      isMobile, isDesktop: !isMobile,
+      heroSiluetas: (this.props.heroPhoto ?? 'siluetas') === 'siluetas', heroEscena: this.props.heroPhoto === 'escena',
+      menuOpen: s.menu && isMobile, openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      openLogin: () => this.setState({ auth: 'login', menu: false }),
+      classes, days, activeDay, plans, planTabs, pickSingle: pickPlan, promos: PROMOS,
+      rooms, roomName: room.name, priceRows, durTabs, amenities: AMENITIES,
+      conditions: [
+        { n: '01', t: 'Contrato de 12 meses, de lunes a viernes entre las 12:00 y las 17:00.' },
+        { n: '02', t: 'Pago por adelantado del 1 al 10 de cada mes.' },
+        { n: '03', t: 'Las horas no utilizadas no son recuperables.' },
+        { n: '04', t: 'No se permite subalquilar el salón a terceros.' },
+        { n: '05', t: 'Uso del equipamiento incluido según reglamento de la academia.' },
+      ],
+      reserveRoom: () => this.setState({ auth: 'room' }),
+      teachers,
+      detailOpen: !!dc, dc: dc || {}, closeDetail: () => this.setState({ detail: null }), stop: e => e.stopPropagation(),
+      enroll: () => this.setState({ detail: null, auth: 'class' }),
+      sheet, authOpen: !!s.auth, authTitle: a[0], authText: a[1], closeAuth: () => this.setState({ auth: null }),
+      goLogin: () => { window.location.href = 'login.html'; },
+      goRegister: () => { window.location.href = 'login.html'; },
+      openWhatsApp: e => { e && e.preventDefault && e.preventDefault(); this.toast('Abriría WhatsApp: 099 123 456'); },
+      openInstagram: e => { e && e.preventDefault && e.preventDefault(); this.toast('Abriría Instagram @divadance.uy'); },
+      toastOpen: !!s.toast, toast: s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

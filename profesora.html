@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;family=Playfair+Display:ital,wght@1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0E10;color:#F2F0EE;font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#F2F0EE;text-decoration:none}
+a:hover{color:#E0201E}
+button,input,textarea,select{font-family:inherit;color:inherit}
+input::placeholder,textarea::placeholder{color:rgba(242,240,238,0.45)}
+@keyframes ddPulse{0%,100%{opacity:.45}50%{opacity:.9}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;background:#0E0E10;">
+
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+  <aside style="width:264px;flex-shrink:0;height:100vh;position:sticky;top:0;background:#1A1A1D;border-right:1px solid rgba(242,240,238,0.06);display:flex;flex-direction:column;padding:22px 16px;">
+    <a href="index.html" style="padding:0 8px 22px;"><img src="assets/logo.png" alt="Diva Dance" style="height:52px;width:auto;"></a>
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(242,240,238,0.5);padding:0 12px 10px;">Profesora</div>
+    <nav style="display:flex;flex-direction:column;gap:4px;">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+        <button onClick="{{ n.go }}" style="height:46px;padding:0 14px;border-radius:12px;border:none;background:{{ n.bg }};color:{{ n.color }};font-size:15px;font-weight:600;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
+          <span>{{ n.label }}</span>
+          <sc-if value="{{ n.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#F2F0EE;color:#AB0709;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">{{ n.count }}</span></sc-if>
+        </button>
+      </sc-for>
+    </nav>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:#0E0E10;">
+      <span style="width:40px;height:40px;border-radius:50%;background:#AB0709;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">SB</span>
+      <div style="min-width:0;flex:1;"><div style="font-size:14px;font-weight:700;">Sofía Barbarich</div><div style="font-size:12px;color:rgba(242,240,238,0.6);">Ballet para adultos</div></div>
+      <a href="login.html" style="font-size:12px;color:rgba(242,240,238,0.7);min-height:44px;display:flex;align-items:center;">Salir</a>
+    </div>
+  </aside>
+</sc-if>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;">
+  <header style="position:sticky;top:0;z-index:30;height:68px;display:flex;align-items:center;gap:12px;padding:0 clamp(14px,3vw,32px);background:rgba(14,14,16,0.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(242,240,238,0.06);">
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><img src="assets/logo.png" alt="Diva Dance" style="height:34px;width:auto;"></sc-if>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;color:rgba(242,240,238,0.65);">Panel <span style="color:#F2F0EE;font-weight:600;">Profesora</span></div></sc-if>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:rgba(242,240,238,0.55);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Ver como</span></sc-if>
+      <div style="display:flex;padding:3px;border-radius:12px;background:#1A1A1D;border:1px solid rgba(242,240,238,0.1);gap:2px;">
+        <a href="admin.html" style="height:40px;padding:0 12px;border-radius:9px;display:flex;align-items:center;font-size:13px;font-weight:600;color:rgba(242,240,238,0.75);">Admin</a>
+        <span style="height:40px;padding:0 12px;border-radius:9px;display:flex;align-items:center;font-size:13px;font-weight:700;background:#E0201E;">Profe</span>
+        <a href="cliente.html" style="height:40px;padding:0 12px;border-radius:9px;display:flex;align-items:center;font-size:13px;font-weight:600;color:rgba(242,240,238,0.75);">Cliente</a>
+      </div>
+      <button onClick="{{ goNotif }}" aria-label="Notificaciones" style="position:relative;width:44px;height:44px;border-radius:12px;border:1px solid rgba(242,240,238,0.1);background:#1A1A1D;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+        <span style="width:16px;height:16px;border:2px solid #F2F0EE;border-radius:8px 8px 3px 3px;"></span>
+        <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:6px;right:6px;min-width:18px;height:18px;border-radius:999px;background:#E0201E;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;">{{ unread }}</span></sc-if>
+      </button>
+    </div>
+  </header>
+
+  <main style="flex:1;width:100%;max-width:1200px;margin:0 auto;padding:clamp(20px,3vw,36px) clamp(16px,3vw,36px) {{ mainPadBottom }};">
+    <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="width:220px;height:48px;border-radius:10px;background:#1A1A1D;animation:ddPulse 1.1s ease-in-out infinite;"></div>
+        <div style="height:120px;border-radius:16px;background:#1A1A1D;animation:ddPulse 1.1s ease-in-out infinite;"></div>
+        <div style="height:72px;border-radius:14px;background:#1A1A1D;animation:ddPulse 1.1s ease-in-out infinite;"></div>
+        <div style="height:72px;border-radius:14px;background:#1A1A1D;animation:ddPulse 1.1s ease-in-out infinite;"></div>
+      </div>
+    </sc-if>
+
+    <!-- SEMANA / MES -->
+    <sc-if value="{{ scr.semana }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;">
+          <div>
+            <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Hola, Sofía</h1>
+            <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,2vw,24px);margin:6px 0 0;color:rgba(242,240,238,0.85);">Tu escenario de esta semana.</p>
+          </div>
+          <div style="display:flex;padding:4px;border-radius:14px;background:#1A1A1D;gap:4px;">
+            <sc-for list="{{ viewTabs }}" as="t" hint-placeholder-count="2">
+              <button onClick="{{ t.select }}" style="height:44px;padding:0 20px;border-radius:10px;border:none;background:{{ t.bg }};font-size:14px;font-weight:600;cursor:pointer;">{{ t.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,180px),1fr));gap:12px;">
+          <div style="padding:18px;border-radius:16px;background:#1A1A1D;"><div style="font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:0.9;">3 h</div><div style="font-size:13px;color:rgba(242,240,238,0.7);margin-top:4px;">Esta semana</div></div>
+          <div style="padding:18px;border-radius:16px;background:#1A1A1D;"><div style="font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:0.9;">10 h</div><div style="font-size:13px;color:rgba(242,240,238,0.7);margin-top:4px;">Dictadas en diciembre</div></div>
+          <div style="padding:18px;border-radius:16px;background:#1A1A1D;"><div style="font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:0.9;">20</div><div style="font-size:13px;color:rgba(242,240,238,0.7);margin-top:4px;">Alumnas activas</div></div>
+          <div style="padding:18px;border-radius:16px;background:#AB0709;"><div style="font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:0.9;">83%</div><div style="font-size:13px;margin-top:4px;">Ocupación promedio</div></div>
+        </div>
+
+        <sc-if value="{{ isWeek }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:{{ weekCols }};gap:10px;">
+            <sc-for list="{{ week }}" as="d" hint-placeholder-count="6">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 8px;border-bottom:2px solid {{ d.line }};">
+                  <span style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">{{ d.label }}</span>
+                  <span style="font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;">{{ d.date }}</span>
+                </div>
+                <sc-for list="{{ d.items }}" as="c" hint-placeholder-count="1">
+                  <button onClick="{{ c.open }}" style="text-align:left;padding:16px;border-radius:14px;background:#AB0709;border:none;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .2s;" style-hover="transform:translateY(-3px);">
+                    <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;">{{ c.time }}</span>
+                    <span style="font-size:15px;font-weight:700;">{{ c.name }}</span>
+                    <span style="font-size:13px;">{{ c.room }} · {{ c.occ }}</span>
+                    <span style="height:6px;border-radius:6px;background:rgba(14,14,16,0.4);overflow:hidden;margin-top:4px;"><span style="display:block;height:100%;width:{{ c.pct }};background:#F2F0EE;"></span></span>
+                  </button>
+                </sc-for>
+                <sc-if value="{{ d.isEmpty }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:14px;border-radius:14px;border:1px dashed rgba(242,240,238,0.15);font-size:13px;color:rgba(242,240,238,0.55);text-align:center;">Libre</div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isMonth }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius:18px;background:#1A1A1D;padding:clamp(12px,2vw,24px);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;">Diciembre 2026</div>
+              <div style="font-size:13px;color:rgba(242,240,238,0.65);">8 clases · 10 h</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;">
+              <sc-for list="{{ weekHeads }}" as="h" hint-placeholder-count="7">
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(242,240,238,0.55);text-align:center;padding:6px 0;">{{ h }}</div>
+              </sc-for>
+              <sc-for list="{{ month }}" as="m" hint-placeholder-count="35">
+                <button onClick="{{ m.open }}" style="min-height:{{ cellH }};padding:6px;border-radius:10px;border:{{ m.border }};background:{{ m.bg }};cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;opacity:{{ m.op }};">
+                  <span style="font-size:13px;font-weight:700;">{{ m.n }}</span>
+                  <sc-if value="{{ m.has }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;line-height:1.2;padding:3px 6px;border-radius:6px;background:{{ m.chipBg }};max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ m.chip }}</span></sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- DETALLE CLASE -->
+    <sc-if value="{{ scr.clase }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <button onClick="{{ goSemana }}" style="align-self:flex-start;height:44px;padding:0 4px;border:none;background:transparent;font-size:14px;font-weight:600;cursor:pointer;color:rgba(242,240,238,0.75);">← Mi semana</button>
+        <div style="position:relative;border-radius:18px;overflow:hidden;">
+          <img src="assets/vestidos-rojos.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;">
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,16,0.95) 0%,rgba(14,14,16,0.6) 100%);"></div>
+          <div style="position:relative;padding:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;">
+            <div>
+              <div style="font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">{{ cls.when }}</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5vw,64px);line-height:0.9;margin-top:6px;">{{ cls.name }}</div>
+              <div style="font-size:14px;margin-top:6px;color:rgba(242,240,238,0.85);">{{ cls.room }}</div>
+            </div>
+            <div style="min-width:200px;">
+              <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;"><span>Cupo ocupado</span><span style="font-weight:700;">{{ cls.occ }}</span></div>
+              <div style="height:10px;border-radius:10px;background:rgba(242,240,238,0.15);overflow:hidden;"><div style="height:100%;width:{{ cls.pct }};background:#E0201E;"></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;">Asistencia</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="padding:8px 14px;border-radius:12px;background:#1A1A1D;font-size:14px;font-weight:700;">Presentes {{ presentLabel }}</span>
+            <button onClick="{{ markAllPresent }}" style="height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.25);background:transparent;font-size:14px;font-weight:600;cursor:pointer;">Marcar todas</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px;">
+          <sc-for list="{{ roster }}" as="a" hint-placeholder-count="8">
+            <button onClick="{{ a.toggle }}" style="text-align:left;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#1A1A1D;border:1px solid {{ a.border }};cursor:pointer;transition:border-color .2s;">
+              <span style="width:44px;height:44px;border-radius:50%;background:repeating-linear-gradient(135deg,#0E0E10 0 6px,#26262a 6px 12px);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">{{ a.initials }}</span>
+              <span style="flex:1;min-width:0;"><span style="display:block;font-size:15px;font-weight:700;">{{ a.name }}</span><span style="display:block;font-size:12px;color:rgba(242,240,238,0.6);">{{ a.plan }}</span></span>
+              <span style="width:32px;height:32px;border-radius:9px;border:2px solid {{ a.checkBorder }};background:{{ a.checkBg }};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0;">{{ a.check }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ hasWait }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius:16px;border:1px dashed rgba(242,240,238,0.2);padding:16px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);margin-bottom:8px;">Lista de espera</div>
+            <sc-for list="{{ waitlist }}" as="w" hint-placeholder-count="2">
+              <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:15px;"><span>{{ w.pos }}. {{ w.name }}</span><span style="color:rgba(242,240,238,0.6);font-size:13px;">{{ w.since }}</span></div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <button onClick="{{ saveAttendance }}" style="align-self:flex-start;height:52px;padding:0 28px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;" style-hover="background:#AB0709;">Guardar asistencia</button>
+      </div>
+    </sc-if>
+
+    <!-- ALUMNAS -->
+    <sc-if value="{{ scr.alumnas }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Mis alumnas</h1>
+        <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Buscar por nombre…" style="height:52px;padding:0 16px;border-radius:14px;border:1px solid rgba(242,240,238,0.14);background:#1A1A1D;font-size:16px;max-width:480px;outline:none;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <sc-for list="{{ stuFilters }}" as="f" hint-placeholder-count="3">
+            <button onClick="{{ f.select }}" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid {{ f.border }};background:{{ f.bg }};font-size:14px;font-weight:600;cursor:pointer;">{{ f.label }}</button>
+          </sc-for>
+        </div>
+        <div style="border-radius:18px;background:#1A1A1D;padding:4px 16px;">
+          <sc-for list="{{ students }}" as="s" hint-placeholder-count="8">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(242,240,238,0.07);">
+              <span style="width:44px;height:44px;border-radius:50%;background:repeating-linear-gradient(135deg,#0E0E10 0 6px,#26262a 6px 12px);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">{{ s.initials }}</span>
+              <div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:700;">{{ s.name }}</div><div style="font-size:12px;color:rgba(242,240,238,0.6);">{{ s.days }} · {{ s.plan }}</div></div>
+              <div style="text-align:right;"><div style="font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;">{{ s.att }}</div><div style="font-size:11px;color:rgba(242,240,238,0.6);">asistencia</div></div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noStudents }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:32px 0;text-align:center;font-size:15px;color:rgba(242,240,238,0.7);">No encontramos alumnas con “{{ q }}”.</div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- NOTIF -->
+    <sc-if value="{{ scr.notif }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+          <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Notificaciones</h1>
+          <button onClick="{{ markAll }}" style="height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(242,240,238,0.25);background:transparent;font-size:14px;font-weight:600;cursor:pointer;">Marcar todo como leído</button>
+        </div>
+        <sc-for list="{{ notifs }}" as="nt" hint-placeholder-count="5">
+          <div style="display:flex;gap:14px;padding:16px;border-radius:14px;background:{{ nt.bg }};">
+            <span style="width:10px;height:10px;border-radius:50%;background:{{ nt.dot }};margin-top:6px;flex-shrink:0;"></span>
+            <div style="flex:1;"><div style="font-size:15px;font-weight:700;">{{ nt.title }}</div><div style="font-size:14px;color:rgba(242,240,238,0.75);margin-top:3px;line-height:1.45;">{{ nt.text }}</div></div>
+            <span style="font-size:12px;color:rgba(242,240,238,0.55);white-space:nowrap;">{{ nt.time }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- PERFIL -->
+    <sc-if value="{{ scr.perfil }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,72px);line-height:0.9;margin:0;">Mi perfil</h1>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;align-items:start;">
+          <div style="border-radius:18px;background:#1A1A1D;padding:20px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div style="width:84px;height:84px;border-radius:50%;background:repeating-linear-gradient(135deg,#0E0E10 0 8px,#222226 8px 16px);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:32px;border:2px solid #E0201E;">SB</div>
+              <button onClick="{{ fakeSave }}" style="height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(242,240,238,0.3);background:transparent;font-size:14px;font-weight:600;cursor:pointer;">Cambiar foto</button>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;">Bio pública
+              <textarea value="{{ bio }}" onChange="{{ setBio }}" style="min-height:120px;padding:12px 14px;border-radius:12px;border:1px solid rgba(242,240,238,0.14);background:#0E0E10;font-size:15px;line-height:1.5;resize:vertical;"></textarea>
+            </label>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:8px;">Especialidades</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <sc-for list="{{ specs }}" as="sp" hint-placeholder-count="6">
+                  <button onClick="{{ sp.toggle }}" style="height:40px;padding:0 14px;border-radius:999px;border:1px solid {{ sp.border }};background:{{ sp.bg }};font-size:14px;font-weight:600;cursor:pointer;">{{ sp.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+            <button onClick="{{ fakeSave }}" style="height:52px;border-radius:12px;border:none;background:#E0201E;font-size:15px;font-weight:700;cursor:pointer;">Guardar y publicar</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(242,240,238,0.6);">Así te ven en la web</div>
+            <div style="border-radius:18px;overflow:hidden;background:#1A1A1D;border:1px solid rgba(242,240,238,0.08);">
+              <div style="aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#0E0E10 0 10px,#17171a 10px 20px);display:flex;align-items:flex-end;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:rgba(242,240,238,0.55);">foto · Sofía Barbarich</div>
+              <div style="padding:18px;display:flex;flex-direction:column;gap:10px;">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:0.95;">Sofía Barbarich</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <sc-for list="{{ activeSpecs }}" as="a" hint-placeholder-count="2"><span style="padding:5px 10px;border-radius:999px;background:#AB0709;font-size:12px;font-weight:600;">{{ a }}</span></sc-for>
+                </div>
+                <p style="margin:0;font-size:14px;line-height:1.55;color:rgba(242,240,238,0.8);">{{ bio }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+  <nav style="position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1A1A1D;border-top:1px solid rgba(242,240,238,0.08);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));">
+    <sc-for list="{{ bottomNav }}" as="n" hint-placeholder-count="4">
+      <button onClick="{{ n.go }}" style="height:56px;border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;">
+        <span style="width:44px;height:6px;border-radius:6px;background:{{ n.pill }};"></span>
+        <span style="font-size:12px;font-weight:{{ n.weight }};color:{{ n.color }};">{{ n.label }}</span>
+      </button>
+    </sc-for>
+  </nav>
+</sc-if>
+
+<sc-if value="{{ toastOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position:fixed;left:50%;bottom:{{ toastBottom }};transform:translateX(-50%);z-index:90;max-width:calc(100% - 32px);padding:14px 18px;border-radius:14px;background:#F2F0EE;color:#0E0E10;font-size:14px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,0.5);display:flex;align-items:center;gap:10px;">
+    <span style="width:8px;height:8px;border-radius:50%;background:#E0201E;flex-shrink:0;"></span>{{ toast }}
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const NAMES = ['Valentina Pereira', 'Camila Rodríguez', 'Lucía Fernández', 'Florencia González', 'Agustina Martínez', 'Sofía López', 'Micaela Silva', 'Martina Sosa', 'Carolina Díaz', 'Natalia Suárez', 'Paula Castro', 'Josefina Núñez', 'Romina Acosta', 'Victoria Méndez', 'Daniela Ramírez', 'Belén Cabrera', 'Ximena Olivera', 'Rocío Bentancor', 'Andrea Viera', 'Mercedes Píriz'];
+const PLANS = ['Plan 2x semana', 'Cuponera 8', 'Plan 1x semana', 'Plan 3x semana', 'Clase suelta'];
+const initials = s => s.split(' ').map(w => w[0]).join('');
+const CLASSES = {
+  lun: { name: 'Ballet para adultos', when: 'Lunes 14 dic · 19:00–20:00', time: '19:00–20:00', room: 'Salón 3', cupo: 12, roster: NAMES.slice(0, 8), wait: [] },
+  jue: { name: 'Ballet para adultos', when: 'Jueves 17 dic · 18:00–20:00', time: '18:00–20:00', room: 'Salón 3', cupo: 12, roster: [NAMES[0], ...NAMES.slice(8, 19)], wait: [{ name: 'Mercedes Píriz', since: 'desde el 12/12' }, { name: 'Valentina Pereira', since: 'desde hoy' }] },
+};
+const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const DATES = [14, 15, 16, 17, 18, 19];
+const NAV = [['semana', 'Mi semana / Mi mes'], ['alumnas', 'Mis alumnas'], ['notif', 'Notificaciones'], ['perfil', 'Mi perfil']];
+const BOTTOM = [['semana', 'Semana'], ['alumnas', 'Alumnas'], ['notif', 'Avisos'], ['perfil', 'Perfil']];
+const SPECS = ['Ballet clásico', 'Ballet para adultos', 'Contemporáneo', 'Barre', 'Elongación', 'Jazz'];
+
+class Component extends DCLogic {
+  state = {
+    w: typeof window !== 'undefined' ? window.innerWidth : 1280, screen: 'semana', loading: false, view: 'semana', cls: 'lun',
+    present: { lun: Object.fromEntries(NAMES.slice(0, 8).map((n, i) => [n, i < 5])), jue: {} },
+    q: '', filter: 'todas', bio: 'Bailarina formada en la Escuela Nacional de Danza. Hace más de 10 años que enseño ballet a adultas que se animan a empezar (o volver) sin miedo.',
+    specs: { 'Ballet clásico': true, 'Ballet para adultos': true, 'Elongación': true },
+    notifs: [
+      { title: 'Nueva inscripción a Ballet del lunes', text: 'Valentina Pereira se anotó a tu clase de hoy 19:00.', time: 'Hace 2 h', read: false },
+      { title: 'Ballet del jueves está completa', text: '12 de 12 lugares. Hay 2 alumnas en lista de espera.', time: 'Ayer', read: false },
+      { title: 'Cargá la asistencia del jueves 10/12', text: 'Te falta registrar quién vino a la clase del jueves pasado.', time: '11 dic', read: false },
+      { title: 'Liquidación de noviembre disponible', text: '12 h dictadas. Ya podés verla en recepción.', time: '05 dic', read: true },
+    ],
+    toast: null,
+  };
+  componentDidMount() { this._r = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this._r); }
+  componentWillUnmount() { window.removeEventListener('resize', this._r); clearTimeout(this._t); clearTimeout(this._l); }
+  toast(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: null }), 2600); }
+  go(screen, extra) { clearTimeout(this._l); this.setState({ screen, loading: true, ...(extra || {}) }); if (typeof window !== 'undefined') window.scrollTo(0, 0); this._l = setTimeout(() => this.setState({ loading: false }), 400); }
+  renderVals() {
+    const st = this.state, isMobile = st.w < 900;
+    const scr = {}; ['semana', 'clase', 'alumnas', 'notif', 'perfil'].forEach(k => scr[k] = !st.loading && st.screen === k);
+    const active = st.screen === 'clase' ? 'semana' : st.screen;
+    const nav = NAV.map(([k, l]) => ({ label: l, go: () => this.go(k), bg: active === k ? '#E0201E' : 'transparent', color: active === k ? '#F2F0EE' : 'rgba(242,240,238,0.78)', hasCount: k === 'notif' && st.notifs.some(n => !n.read), count: st.notifs.filter(n => !n.read).length }));
+    const bottomNav = BOTTOM.map(([k, l]) => ({ label: l, go: () => this.go(k), pill: active === k ? '#E0201E' : 'transparent', color: active === k ? '#F2F0EE' : 'rgba(242,240,238,0.65)', weight: active === k ? 700 : 500 }));
+    const open = k => () => this.go('clase', { cls: k });
+    const item = k => { const c = CLASSES[k]; const n = c.roster.length; return { name: c.name, time: c.time, room: c.room, occ: `${n}/${c.cupo}`, pct: Math.round(n / c.cupo * 100) + '%', open: open(k) }; };
+    const week = DAYS.map((label, i) => { const items = i === 0 ? [item('lun')] : i === 3 ? [item('jue')] : []; return { label: isMobile ? label.slice(0, 3) : label, date: DATES[i], items, isEmpty: !items.length, line: items.length ? '#E0201E' : 'rgba(242,240,238,0.12)' }; });
+    const weekShown = isMobile ? week.filter(d => d.items.length) : week;
+    // month: Dec 2026 starts Tuesday
+    const month = []; for (let i = 0; i < 1; i++) month.push({ n: '', has: false, bg: 'transparent', border: '1px solid transparent', op: 1, open: () => {} });
+    for (let d = 1; d <= 31; d++) {
+      const dow = (d + 0) % 7; // 0 = Mon when offset 1: Dec1 Tue → index1
+      const wd = (d) % 7; // d=1 → Tue(1); Mon when wd==0
+      const isMon = wd === 0, isThu = wd === 3, off = d === 24 || d === 31, past = d < 14;
+      const has = isMon || isThu;
+      month.push({ n: d, has, chip: off && has ? 'Sin clase' : isMon ? '19:00 Ballet' : '18:00 Ballet', chipBg: off ? 'rgba(242,240,238,0.12)' : '#AB0709',
+        bg: d === 14 ? 'rgba(224,32,30,0.15)' : '#0E0E10', border: d === 14 ? '1px solid #E0201E' : '1px solid rgba(242,240,238,0.05)', op: past ? 0.55 : 1,
+        open: has && !off ? open(isMon ? 'lun' : 'jue') : () => {} });
+    }
+    while (month.length % 7) month.push({ n: '', has: false, bg: 'transparent', border: '1px solid transparent', op: 1, open: () => {} });
+    const c = CLASSES[st.cls]; const pres = st.present[st.cls] || {};
+    const roster = c.roster.map((n, i) => { const p = !!pres[n]; return { name: n, initials: initials(n), plan: PLANS[i % PLANS.length], check: p ? '✓' : '', checkBg: p ? '#E0201E' : 'transparent', checkBorder: p ? '#E0201E' : 'rgba(242,240,238,0.3)', border: p ? 'rgba(224,32,30,0.5)' : 'rgba(242,240,238,0.06)',
+      toggle: () => this.setState(s => ({ present: { ...s.present, [s.cls]: { ...s.present[s.cls], [n]: !p } } })) }; });
+    const presentCount = c.roster.filter(n => pres[n]).length;
+    const allStudents = NAMES.slice(0, 19).map((n, i) => ({ name: n, initials: initials(n), days: CLASSES.lun.roster.includes(n) && CLASSES.jue.roster.includes(n) ? 'Lun y Jue' : CLASSES.lun.roster.includes(n) ? 'Lunes' : 'Jueves', plan: PLANS[i % PLANS.length], att: `${[96, 88, 75, 100, 92, 67, 83, 90, 78, 85][i % 10]}%` }));
+    const q = st.q.trim().toLowerCase();
+    const students = allStudents.filter(s => (!q || s.name.toLowerCase().includes(q)) && (st.filter === 'todas' || (st.filter === 'lun' ? s.days !== 'Jueves' : s.days !== 'Lunes')));
+    const notifs = st.notifs.map(n => ({ ...n, bg: n.read ? '#1A1A1D' : 'rgba(171,7,9,0.22)', dot: n.read ? 'rgba(242,240,238,0.25)' : '#E0201E' }));
+    const unread = st.notifs.filter(n => !n.read).length;
+    return {
+      isMobile, isDesktop: !isMobile, scr, nav, bottomNav, loading: st.loading, mainPadBottom: isMobile ? '110px' : '48px',
+      viewTabs: [['semana', 'Semana'], ['mes', 'Mes']].map(([k, l]) => ({ label: l, bg: st.view === k ? '#E0201E' : 'transparent', select: () => this.setState({ view: k }) })),
+      isWeek: st.view === 'semana', isMonth: st.view === 'mes', week: weekShown, weekCols: isMobile ? '1fr' : 'repeat(6,minmax(0,1fr))',
+      weekHeads: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'], month, cellH: isMobile ? '64px' : '92px',
+      cls: { name: c.name, when: c.when, room: c.room, occ: `${c.roster.length} / ${c.cupo}`, pct: Math.round(c.roster.length / c.cupo * 100) + '%' },
+      roster, presentLabel: `${presentCount}/${c.roster.length}`, hasWait: c.wait.length > 0, waitlist: c.wait.map((w, i) => ({ ...w, pos: i + 1 })),
+      markAllPresent: () => this.setState(s => ({ present: { ...s.present, [s.cls]: Object.fromEntries(c.roster.map(n => [n, true])) } })),
+      saveAttendance: () => this.toast(`Asistencia guardada · ${presentCount} presentes`), goSemana: () => this.go('semana'),
+      q: st.q, setQ: e => this.setState({ q: e.target.value }), students, noStudents: students.length === 0,
+      stuFilters: [['todas', 'Todas'], ['lun', 'Lunes'], ['jue', 'Jueves']].map(([k, l]) => ({ label: l, bg: st.filter === k ? '#E0201E' : 'transparent', border: st.filter === k ? '#E0201E' : 'rgba(242,240,238,0.25)', select: () => this.setState({ filter: k }) })),
+      notifs, unread, hasUnread: unread > 0, goNotif: () => this.go('notif'), markAll: () => this.setState(s => ({ notifs: s.notifs.map(n => ({ ...n, read: true })) })),
+      bio: st.bio, setBio: e => this.setState({ bio: e.target.value }),
+      specs: SPECS.map(sp => ({ label: sp, bg: st.specs[sp] ? '#E0201E' : 'transparent', border: st.specs[sp] ? '#E0201E' : 'rgba(242,240,238,0.25)', toggle: () => this.setState(s => ({ specs: { ...s.specs, [sp]: !s.specs[sp] } })) })),
+      activeSpecs: SPECS.filter(sp => st.specs[sp]),
+      fakeSave: () => this.toast('Perfil actualizado en la web'),
+      toastOpen: !!st.toast, toast: st.toast, toastBottom: isMobile ? '96px' : '32px',
+    };
+  }
+}
+</script>
+</body>
+</html>
