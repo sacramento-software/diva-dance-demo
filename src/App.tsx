@@ -12,10 +12,16 @@ import { Salones } from './pages/Cliente/Salones';
 import { Historial } from './pages/Cliente/Historial';
 import { Notificaciones } from './pages/Cliente/Notificaciones';
 import { Perfil } from './pages/Cliente/Perfil';
+import { ProfesoraLayout } from './pages/Profesora/ProfesoraLayout';
+import { Semana } from './pages/Profesora/Semana';
+import { Clase as ProfeClase } from './pages/Profesora/Clase';
+import { Alumnas } from './pages/Profesora/Alumnas';
+import { Notificaciones as ProfeNotif } from './pages/Profesora/Notificaciones';
+import { Perfil as ProfePerfil } from './pages/Profesora/Perfil';
 import { Placeholder } from './pages/Panel/Placeholder';
 
-/** Paneles provisorios hasta las fases 3 y 4. */
-const stub = (role: 'profesora' | 'admin', panelLabel: string, name: string, ini: string, fase: number) => {
+/** Panel provisorio hasta la Fase 4. */
+const stub = (role: 'admin', panelLabel: string, name: string, ini: string, fase: number) => {
   const home = { to: `/${role}`, label: 'Inicio', end: true };
   return (
     <Route element={<PanelShell role={role} panelLabel={panelLabel} sidebarTitle={panelLabel} nav={[home]} bottom={[home]} user={{ initials: ini, name, sub: panelLabel }} />}>
@@ -41,7 +47,15 @@ export function App() {
             <Route path="perfil" element={<Perfil />} />
           </Route>
         </Route>
-        <Route path="/profesora" element={<RequireRole role="profesora" />}>{stub('profesora', 'Profesora', 'Sofía Barbarich', 'SB', 3)}</Route>
+        <Route path="/profesora" element={<RequireRole role="profesora" />}>
+          <Route element={<ProfesoraLayout />}>
+            <Route index element={<Semana />} />
+            <Route path="clase/:id" element={<ProfeClase />} />
+            <Route path="alumnas" element={<Alumnas />} />
+            <Route path="notificaciones" element={<ProfeNotif />} />
+            <Route path="perfil" element={<ProfePerfil />} />
+          </Route>
+        </Route>
         <Route path="/admin" element={<RequireRole role="admin" />}>{stub('admin', 'Administradora', 'Administradora', 'AD', 4)}</Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

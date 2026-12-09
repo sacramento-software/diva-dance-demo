@@ -12,6 +12,8 @@ export interface NavItem {
   short?: string;
   end?: boolean;
   count?: number;
+  /** otras rutas que también dejan activo este ítem (ej. detalle de clase) */
+  also?: string[];
 }
 interface Props {
   role: Role;
@@ -81,7 +83,7 @@ export function PanelShell({ role, panelLabel, sidebarTitle, nav, bottom, bottom
 
   const salir = () => { logout(); navigate('/login'); };
   const bottomActive = (b: NavItem) =>
-    (b.end ? pathname === b.to : pathname.startsWith(b.to)) || (bottomAlso[b.to] ?? []).some((p) => pathname.startsWith(p));
+    (b.end ? pathname === b.to : pathname.startsWith(b.to)) || [...(bottomAlso[b.to] ?? []), ...(b.also ?? [])].some((p) => pathname.startsWith(p));
 
   return (
     <div className={s.root}>
@@ -90,7 +92,7 @@ export function PanelShell({ role, panelLabel, sidebarTitle, nav, bottom, bottom
         <div className={s.asideTitle}>{sidebarTitle}</div>
         <nav className={s.nav}>
           {nav.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `${s.navItem} ${isActive ? s.navOn : ''}`}>
+            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `${s.navItem} ${isActive || (n.also ?? []).some((p) => pathname.startsWith(p)) ? s.navOn : ''}`}>
               <span>{n.label}</span>
               {!!n.count && <span className={s.count}>{n.count}</span>}
             </NavLink>
@@ -124,7 +126,7 @@ export function PanelShell({ role, panelLabel, sidebarTitle, nav, bottom, bottom
         <main className={s.main}>{loading ? <Skeleton /> : <Outlet />}</main>
       </div>
 
-      <nav className={s.bottom} aria-label="Navegación">
+      <nav className={s.bottom} aria-label="Navegación" style={{ gridTemplateColumns: `repeat(${bottom.length},1fr)` }}>
         {bottom.map((b) => {
           const on = bottomActive(b);
           return (
