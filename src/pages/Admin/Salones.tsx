@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { PageTitle } from '../../components/layout/PanelShell';
 import { Button, Tabs } from '../../components/ui';
 import { DAYS, DAYS_SHORT } from '../../config';
-import { RITMOS } from '../../data/ritmos';
 import { AMENITIES, SALAS } from '../../data/salas';
 import { hm } from '../../domain/schedule';
 import { useApp } from '../../store/app';
 import { useToast } from '../../store/toast';
 import { SolicitudRow } from './SolicitudRow';
+import { nombreRitmo } from './util';
 import s from './Admin.module.css';
 
 const T0 = 9 * 60; // la línea de tiempo va de 9:00 a 22:00
@@ -23,7 +23,7 @@ export function Salones() {
   const [dia, setDia] = useState(0);
 
   const bloques = (salaId: number): Bloque[] => [
-    ...clases.filter((c) => c.salaId === salaId && c.d === dia).map((c): Bloque => ({ start: c.start, end: c.end, label: RITMOS.find((r) => r.id === c.ritmoId)?.name ?? c.ritmoId, kind: 'clase' })),
+    ...clases.filter((c) => c.salaId === salaId && c.d === dia).map((c): Bloque => ({ start: c.start, end: c.end, label: nombreRitmo(c.ritmoId), kind: 'clase' })),
     ...alquileres.filter((a) => a.salaId === salaId && a.d === dia && a.status !== 'rechazada').map((a): Bloque => ({ start: a.start, end: a.end, label: a.who, kind: a.status === 'pendiente' ? 'pendiente' : 'confirmada' })),
   ];
 

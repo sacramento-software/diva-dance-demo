@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { seedProfesora } from '../data/profesora';
+import type { Notificacion } from '../types';
 
 type Data = ReturnType<typeof seedProfesora>;
 export const PROFESORA_KEY = 'diva-demo-profesora-v1';
@@ -11,6 +12,8 @@ interface ProfesoraState extends Data {
   setBio: (b: string) => void;
   toggleSpec: (s: string) => void;
   markAllRead: () => void;
+  /** Aviso del admin: entra como no leído al inicio de la lista. */
+  addNotif: (n: Notificacion) => void;
   reset: () => void;
 }
 
@@ -25,6 +28,7 @@ export const useProfesora = create<ProfesoraState>()(
       setBio: (bio) => set({ bio }),
       toggleSpec: (sp) => set((s) => ({ specs: s.specs.includes(sp) ? s.specs.filter((x) => x !== sp) : [...s.specs, sp] })),
       markAllRead: () => set((s) => ({ notifs: s.notifs.map((n) => ({ ...n, read: true })) })),
+      addNotif: (n) => set((s) => ({ notifs: [n, ...s.notifs] })),
       reset: () => set(seedProfesora()),
     }),
     { name: PROFESORA_KEY, version: 1 },

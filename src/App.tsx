@@ -22,6 +22,12 @@ import { Dashboard } from './pages/Admin/Dashboard';
 import { Planes } from './pages/Admin/Planes';
 import { Salones as AdminSalones } from './pages/Admin/Salones';
 import { Promociones } from './pages/Admin/Promociones';
+import { ClasesRitmos } from './pages/Admin/ClasesRitmos';
+import { Profesoras } from './pages/Admin/Profesoras';
+import { Clientes } from './pages/Admin/Clientes';
+import { Avisos } from './pages/Admin/Avisos';
+import { Config } from './pages/Admin/Config';
+import { Mas } from './pages/Admin/Mas';
 
 export function App() {
   return (
@@ -52,9 +58,15 @@ export function App() {
         <Route path="/admin" element={<RequireRole role="admin" />}>
           <Route element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
+            <Route path="clases" element={<ClasesRitmos />} />
+            <Route path="profesoras" element={<Profesoras />} />
+            <Route path="clientes" element={<Clientes />} />
             <Route path="planes" element={<Planes />} />
             <Route path="salones" element={<AdminSalones />} />
             <Route path="promociones" element={<Promociones />} />
+            <Route path="avisos" element={<Avisos />} />
+            <Route path="config" element={<Config />} />
+            <Route path="mas" element={<Mas />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
