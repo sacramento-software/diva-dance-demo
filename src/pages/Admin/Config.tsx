@@ -11,7 +11,7 @@ const POLITICAS: { key: Texto; label: string; sub: string; unit: string }[] = [
   { key: 'cancelH', label: 'Cancelación de clases', sub: 'Hasta cuántas horas antes', unit: 'h' },
   { key: 'vencDias', label: 'Vencimiento de planes', sub: 'Días desde la compra', unit: 'días' },
   { key: 'graciaDias', label: 'Gracia para morosidad', sub: 'Días tras el vencimiento', unit: 'días' },
-  { key: 'pagoHasta', label: 'Pago de alquileres', sub: 'Del 1 al … de cada mes', unit: 'día' },
+  { key: 'pagoHasta', label: 'Pago de alquileres', sub: 'Día límite de cada mes', unit: 'día' },
 ];
 
 /** Edita un borrador; "Guardar" lo escribe en el store. Las políticas deben ser números enteros positivos. */
