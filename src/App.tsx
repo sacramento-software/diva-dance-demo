@@ -1,5 +1,4 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-import { PanelShell } from './components/layout/PanelShell';
 import { RequireRole } from './components/layout/RequireRole';
 import { Toast } from './components/ui';
 import { Home } from './pages/Home/Home';
@@ -18,17 +17,11 @@ import { Clase as ProfeClase } from './pages/Profesora/Clase';
 import { Alumnas } from './pages/Profesora/Alumnas';
 import { Notificaciones as ProfeNotif } from './pages/Profesora/Notificaciones';
 import { Perfil as ProfePerfil } from './pages/Profesora/Perfil';
-import { Placeholder } from './pages/Panel/Placeholder';
-
-/** Panel provisorio hasta la Fase 4. */
-const stub = (role: 'admin', panelLabel: string, name: string, ini: string, fase: number) => {
-  const home = { to: `/${role}`, label: 'Inicio', end: true };
-  return (
-    <Route element={<PanelShell role={role} panelLabel={panelLabel} sidebarTitle={panelLabel} nav={[home]} bottom={[home]} user={{ initials: ini, name, sub: panelLabel }} />}>
-      <Route index element={<Placeholder title={panelLabel} fase={fase} />} />
-    </Route>
-  );
-};
+import { AdminLayout } from './pages/Admin/AdminLayout';
+import { Dashboard } from './pages/Admin/Dashboard';
+import { Planes } from './pages/Admin/Planes';
+import { Salones as AdminSalones } from './pages/Admin/Salones';
+import { Promociones } from './pages/Admin/Promociones';
 
 export function App() {
   return (
@@ -56,7 +49,14 @@ export function App() {
             <Route path="perfil" element={<ProfePerfil />} />
           </Route>
         </Route>
-        <Route path="/admin" element={<RequireRole role="admin" />}>{stub('admin', 'Administradora', 'Administradora', 'AD', 4)}</Route>
+        <Route path="/admin" element={<RequireRole role="admin" />}>
+          <Route element={<AdminLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="planes" element={<Planes />} />
+            <Route path="salones" element={<AdminSalones />} />
+            <Route path="promociones" element={<Promociones />} />
+          </Route>
+        </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <Toast />
