@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { Badge, Modal } from '../../components/ui';
 import { PageTitle } from '../../components/layout/PanelShell';
 import { DATES, DAYS_SHORT } from '../../config';
+import { ME } from '../../data/cliente';
 import { PROFESORAS, RITMOS } from '../../data/ritmos';
 import { SALAS } from '../../data/salas';
+import { reservasDe } from '../../domain/inscripciones';
 import { canCancel, durLabel } from '../../domain/schedule';
 import { useApp } from '../../store/app';
 import { useCliente } from '../../store/cliente';
@@ -17,7 +19,8 @@ export function Clases() {
   const nav = useNavigate();
   const toast = useToast((x) => x.show);
   const clases = useApp((x) => x.clases);
-  const { reservas, total, used, enroll, cancel, leaveWait } = useCliente();
+  const reservas = reservasDe(useApp((x) => x.inscripciones), ME.name);
+  const { total, used, enroll, cancel, leaveWait } = useCliente();
   const [day, setDay] = useState(0);
   const [dlg, setDlg] = useState<Dlg>(null);
 

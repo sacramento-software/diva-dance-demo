@@ -5,6 +5,7 @@ import { asset, DATES, DAYS } from '../../config';
 import { ME } from '../../data/cliente';
 import { RITMOS, PROFESORAS } from '../../data/ritmos';
 import { SALAS } from '../../data/salas';
+import { reservasDe } from '../../domain/inscripciones';
 import { minutesToStart } from '../../domain/schedule';
 import { useApp } from '../../store/app';
 import { useCliente } from '../../store/cliente';
@@ -14,7 +15,8 @@ export function Inicio() {
   const nav = useNavigate();
   const clases = useApp((x) => x.clases);
   const promos = useApp((x) => x.promos);
-  const { reservas, notifs, total, used, planName } = useCliente();
+  const reservas = reservasDe(useApp((x) => x.inscripciones), ME.name);
+  const { notifs, total, used, planName } = useCliente();
   const remaining = total - used;
 
   const next = reservas
