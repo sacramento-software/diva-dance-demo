@@ -191,3 +191,6 @@
 
 .roomImg { padding: 0; overflow: hidden; }
 .roomImg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.occMobile { display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 900px) { .occMobile { display: none; } }
+@media (max-width: 899px) { .occDesk { display: none; } }
