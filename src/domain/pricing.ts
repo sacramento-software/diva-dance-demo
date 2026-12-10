@@ -29,4 +29,10 @@ export function rentPrice(sala: Sala, dur: number, row: number, col: number, ove
 export const SPOT_BASE = 650;
 export const spotPrice = (sala: Sala, dur: number) => r50(SPOT_BASE * sala.mult * DURS[dur].m);
 
+/** Texto de un campo de monto → número entero, o null si está vacío (sin dígitos). */
+export function parseMonto(s: string): number | null {
+  const digits = s.replace(/\D/g, '');
+  return digits === '' ? null : parseInt(digits, 10);
+}
+
 export const DEFAULT_PRICES: Prices = { m1: 1490, m2: 2590, m3: 3490, c4: 1790, c8: 3290, c12: 4590, s1: 590, s2: 900 };
