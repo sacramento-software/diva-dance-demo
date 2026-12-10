@@ -25,15 +25,15 @@ describe('nueva clase', () => {
 
 describe('clientes', () => {
   const { clientes } = seedAdmin();
-  it('12 clientas: 2 morosas y 3 por vencer', () => {
+  it('12 clientas: 2 con pago pendiente y 3 por vencer', () => {
     expect(clientes).toHaveLength(12);
-    expect(contarEstado(clientes, 'Morosa')).toBe(2);
+    expect(contarEstado(clientes, 'Pago pendiente')).toBe(2);
     expect(contarEstado(clientes, 'Por vencer')).toBe(3);
   });
   it('busca por nombre o plan, sin distinguir mayúsculas, y combina con el filtro', () => {
     expect(filtrarClientes(clientes, 'valentina', 'todas')).toHaveLength(1);
     expect(filtrarClientes(clientes, 'CUPONERA', 'todas')).toHaveLength(3);
-    expect(filtrarClientes(clientes, 'plan', 'Morosa').map((c) => c.name)).toEqual(['Lucía Fernández', 'Micaela Silva']);
+    expect(filtrarClientes(clientes, 'plan', 'Pago pendiente').map((c) => c.name)).toEqual(['Lucía Fernández', 'Micaela Silva']);
     expect(filtrarClientes(clientes, 'zzz', 'todas')).toHaveLength(0);
   });
   it('un pago manual deja "Al día" y suma el pago al inicio, sin tocar la original', () => {
@@ -42,7 +42,7 @@ describe('clientes', () => {
     expect(pagada.status).toBe('Al día');
     expect(pagada.pays[0]).toEqual({ date: '14 dic', concept: 'Pago manual · Efectivo', amount: '$2.590' });
     expect(pagada.pays).toHaveLength(lucia.pays.length + 1);
-    expect(lucia.status).toBe('Morosa');
+    expect(lucia.status).toBe('Pago pendiente');
   });
 });
 

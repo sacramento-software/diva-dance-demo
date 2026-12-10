@@ -19,6 +19,7 @@ const TODAY = 14;
 export function Semana() {
   const nav = useNavigate();
   const [view, setView] = useState<'semana' | 'mes'>('semana');
+  const [sel, setSel] = useState(Math.max(0, DATES.findIndex((d) => d === TODAY))); // arranca en hoy
   const mias = useApp((x) => x.clases).filter((c) => c.profesoraId === PROFA.id);
   const horasMes = PROFESORAS.find((p) => p.id === PROFA.id)?.hours ?? 0;
   const open = (c: Clase) => nav(`/profesora/clase/${c.id}`);
@@ -52,7 +53,35 @@ export function Semana() {
       </div>
 
       {view === 'semana' && (
-        <div className={s.week}>
+        <div className={s.dayPicker}>
+          <div className={s.strip} role="tablist" aria-label="Días de la semana">
+            {DAYS.map((label, i) => {
+              const n = mias.filter((c) => c.d === i).length;
+              return (
+                <button key={label} role="tab" aria-selected={sel === i} className={`${s.stripDay} ${sel === i ? s.stripOn : ''}`} onClick={() => setSel(i)}>
+                  <span>{label.slice(0, 3)}</span>
+                  <b>{DATES[i]}</b>
+                  <i className={n ? s.dot : s.dotOff} />
+                </button>
+              );
+            })}
+          </div>
+          <div className={s.agenda}>
+            {mias.filter((c) => c.d === sel).map((c) => (
+              <button key={c.id} className={s.cls} onClick={() => open(c)}>
+                <span className={s.clsTime}>{c.start}–{c.end}</span>
+                <span className={s.clsName}>{RITMOS.find((r) => r.id === c.ritmoId)!.name}</span>
+                <span className={s.clsMeta}>{SALAS[c.salaId].name} · {c.taken}/{c.cupo}</span>
+                <span className={s.clsBar}><i style={{ width: `${Math.round((c.taken / c.cupo) * 100)}%` }} /></span>
+              </button>
+            ))}
+            {!mias.some((c) => c.d === sel) && <div className={s.free}>Sin clases este día</div>}
+          </div>
+        </div>
+      )}
+
+      {view === 'semana' && (
+        <div className={`${s.week} ${s.weekDesk}`}>
           {DAYS.map((label, i) => {
             const items = mias.filter((c) => c.d === i);
             return (

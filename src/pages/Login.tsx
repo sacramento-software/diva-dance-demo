@@ -25,7 +25,7 @@ export function Login() {
         <div className={s.shade} />
         <div className={s.heroText}>
           <img src={asset('logo.png')} alt="Diva Dance" className={s.logo} />
-          <p className={`serif ${s.tag}`}>Sé tu propia Diva.</p>
+          <p className={`serif ${s.tag}`}>Brilla a tu ritmo.</p>
         </div>
       </div>
       <div className={s.side}>

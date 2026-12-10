@@ -40,9 +40,11 @@
 @keyframes ddPulse { 0%,100% { opacity: .45; } 50% { opacity: .9; } }
 
 .bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--surface); border-top: 1px solid rgba(242,240,238,.08); display: grid; grid-template-columns: repeat(5,1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); }
-.bItem { height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
-.pill { width: 44px; height: 6px; border-radius: 6px; }
-.bLabel { font-size: 12px; }
+.bItem { height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.pill { width: 28px; height: 3px; border-radius: 3px; }
+.bIcon { position: relative; display: flex; }
+.bCount { position: absolute; top: -4px; right: -9px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--red); color: var(--text); font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; }
+.bLabel { font-size: 11px; }
 
 @media (min-width: 900px) {
   .aside { display: flex; }

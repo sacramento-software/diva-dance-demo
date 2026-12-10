@@ -108,7 +108,7 @@ export interface Notificacion {
   read: boolean;
 }
 
-export type ClienteEstado = 'Al día' | 'Morosa' | 'Por vencer';
+export type ClienteEstado = 'Al día' | 'Pago pendiente' | 'Por vencer';
 export interface Cliente {
   name: string;
   plan: string;

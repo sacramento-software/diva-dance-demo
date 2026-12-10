@@ -92,7 +92,7 @@ describe('panel admin', () => {
     expect(useAdmin.getState().ritmos.some((r) => r.id === 'flamenco')).toBe(false);
   });
 
-  it('un pago manual deja a la morosa "Al día"', () => {
+  it('un pago manual deja a la clienta con pago pendiente "Al día"', () => {
     useAdmin.getState().registrarPago('Lucía Fernández', 2590, 'Efectivo');
     const lucia = useAdmin.getState().clientes.find((c) => c.name === 'Lucía Fernández')!;
     expect(lucia.status).toBe('Al día');

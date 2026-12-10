@@ -25,7 +25,7 @@ export function Dashboard() {
     { label: 'Ingresos del mes', value: KPI_BASE.ingresos, sub: '+6% vs. noviembre', to: '/admin/planes' },
     { label: 'Ocupación clases', value: KPI_BASE.ocupacion, sub: `${completas} clases completas`, to: '/admin/clases' },
     { label: 'Reservas de salón', value: String(reservas), sub: `${pendientes.length} pendientes de aprobación`, to: '/admin/salones' },
-    { label: 'Planes por vencer', value: String(KPI_BASE.porVencer), sub: `próximos 7 días · ${contarEstado(clientes, 'Morosa')} morosas`, to: '/admin/clientes?estado=Por%20vencer' },
+    { label: 'Planes por vencer', value: String(KPI_BASE.porVencer), sub: `próximos 7 días · ${contarEstado(clientes, 'Pago pendiente')} con pago pendiente`, to: '/admin/clientes?estado=Por%20vencer' },
   ];
 
   return (

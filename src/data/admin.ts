@@ -67,11 +67,11 @@ type Fila = [name: string, plan: string, saldo: string, status: ClienteEstado, p
 const CLIENTES: Fila[] = [
   ['Valentina Pereira', 'Plan 2x semana', '3 clases', 'Al día', '099 482 117', 'mar 2025', 64],
   ['Camila Rodríguez', 'Cuponera 8', '5 clases', 'Al día', '098 221 904', 'ago 2024', 71],
-  ['Lucía Fernández', 'Plan 1x semana', '0 clases', 'Morosa', '091 556 302', 'feb 2025', 22],
+  ['Lucía Fernández', 'Plan 1x semana', '0 clases', 'Pago pendiente', '091 556 302', 'feb 2025', 22],
   ['Florencia González', 'Plan 3x semana', '7 clases', 'Por vencer', '099 873 441', 'jun 2023', 120],
   ['Agustina Martínez', 'Plan 2x semana', '2 clases', 'Al día', '094 310 778', 'oct 2025', 18],
   ['Sofía López', 'Cuponera 4', '1 clase', 'Por vencer', '092 665 019', 'sep 2025', 9],
-  ['Micaela Silva', 'Plan 1x semana', '0 clases', 'Morosa', '097 144 862', 'abr 2025', 30],
+  ['Micaela Silva', 'Plan 1x semana', '0 clases', 'Pago pendiente', '097 144 862', 'abr 2025', 30],
   ['Martina Sosa', 'Plan 2x semana', '4 clases', 'Al día', '099 902 336', 'ene 2024', 88],
   ['Carolina Díaz', 'Cuponera 12', '9 clases', 'Al día', '098 457 120', 'nov 2025', 6],
   ['Natalia Suárez', 'Plan 3x semana', '6 clases', 'Al día', '091 238 655', 'may 2024', 102],
@@ -81,7 +81,7 @@ const CLIENTES: Fila[] = [
 const clienteDe = ([name, plan, saldo, status, phone, since, att]: Fila): Cliente => ({
   name, plan, saldo, status, phone, since, att,
   pays: [
-    { date: '01 dic', concept: plan, amount: status === 'Morosa' ? 'Pendiente' : fmt(2590) },
+    { date: '01 dic', concept: plan, amount: status === 'Pago pendiente' ? 'Pendiente' : fmt(2590) },
     { date: '01 nov', concept: plan, amount: fmt(2590) },
   ],
 });
@@ -98,7 +98,7 @@ const ACTIVIDAD: Actividad[] = [
   { id: 'a2', text: 'Pago aprobado · Camila Rodríguez · Cuponera 8 · $3.290', time: 'Hace 3 h', tone: 'verde' },
   { id: 'a3', text: 'Nueva solicitud de Salón 2 · Martina Silva', time: 'Hace 5 h', tone: 'ambar' },
   { id: 'a4', text: 'On Heels del sábado quedó completa (12/12)', time: 'Ayer', tone: 'rojo' },
-  { id: 'a5', text: 'Lucía Fernández pasó a morosa (plan vencido 10/12)', time: 'Ayer', tone: 'rosa' },
+  { id: 'a5', text: 'Lucía Fernández pasó a pago pendiente (plan vencido 10/12)', time: 'Ayer', tone: 'rosa' },
 ];
 
 /** Ingresos por mes, en miles de $ UY (el último es el mes en curso). */

@@ -75,7 +75,7 @@ export function Footer() {
       <div className={`${s.inner} ${s.footGrid}`}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <img src={asset('logo.png')} alt="Diva Dance" style={{ width: 150 }} />
-          <p className="serif" style={{ fontSize: 20 }}>Sé tu propia Diva.</p>
+          <p className="serif" style={{ fontSize: 20 }}>Brilla a tu ritmo.</p>
         </div>
         {col('Academia', [['clases', 'Clases'], ['agenda', 'Agenda'], ['planes', 'Planes y precios']])}
         {col('Espacios', [['salones', 'Alquiler de salones'], ['salones', 'Plan Emprendedor'], ['nosotras', 'Sobre nosotras']])}
