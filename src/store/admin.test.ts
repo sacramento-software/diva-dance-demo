@@ -14,6 +14,9 @@ const { useAdmin } = await import('./admin');
 const { resetAll } = await import('./reset');
 const { useApp } = await import('./app');
 const { resolverAlquiler } = await import('./adminActions');
+const { crearClase, quitarClase, quitarRitmo, enviarAviso } = await import('./adminActions');
+const { useCliente } = await import('./cliente');
+const { useProfesora } = await import('./profesora');
 const { rentKey, rentPrice } = await import('../domain/pricing');
 const { SALAS } = await import('../data/salas');
 
@@ -57,6 +60,65 @@ describe('panel admin', () => {
     resetAll();
     expect(useApp.getState().prices.m1).toBe(1490);
     expect(rentPrice(SALAS[0], 0, 0, 0, useApp.getState().rent)).toBe(1800);
+  });
+
+  const claseForm = { ritmoId: 'flamenco', profesoraId: 'lucia', d: 2, salaId: 1, start: '18:00', end: '19:00', cupo: '10' };
+
+  it('crear una clase la publica en la agenda compartida; un formulario inválido no crea nada', () => {
+    const antes = useApp.getState().clases.length;
+    expect(crearClase({ ...claseForm, end: '17:00' })).toMatch(/posterior/);
+    expect(useApp.getState().clases).toHaveLength(antes);
+    expect(crearClase(claseForm)).toBeNull();
+    const nueva = useApp.getState().clases.at(-1)!;
+    expect(useApp.getState().clases).toHaveLength(antes + 1);
+    expect(nueva).toMatchObject({ ritmoId: 'flamenco', d: 2, salaId: 1, taken: 0, cupo: 10 });
+  });
+
+  it('quitar una clase en la que la clienta estaba anotada le devuelve el saldo', () => {
+    const { used } = useCliente.getState();
+    quitarClase('ballet-lun'); // Valentina la tiene confirmada
+    expect(useApp.getState().clases.some((c) => c.id === 'ballet-lun')).toBe(false);
+    expect(useCliente.getState().reservas.some((r) => r.claseId === 'ballet-lun')).toBe(false);
+    expect(useCliente.getState().used).toBe(used - 1);
+    quitarClase('heels-sab'); // estaba en lista de espera: no devuelve saldo
+    expect(useCliente.getState().used).toBe(used - 1);
+  });
+
+  it('un ritmo con clases en la agenda no se puede eliminar; sin clases sí', () => {
+    quitarRitmo('flamenco');
+    expect(useAdmin.getState().ritmos.some((r) => r.id === 'flamenco')).toBe(true);
+    useApp.getState().patch({ clases: useApp.getState().clases.filter((c) => c.ritmoId !== 'flamenco') });
+    quitarRitmo('flamenco');
+    expect(useAdmin.getState().ritmos.some((r) => r.id === 'flamenco')).toBe(false);
+  });
+
+  it('un pago manual deja a la morosa "Al día"', () => {
+    useAdmin.getState().registrarPago('Lucía Fernández', 2590, 'Efectivo');
+    const lucia = useAdmin.getState().clientes.find((c) => c.name === 'Lucía Fernández')!;
+    expect(lucia.status).toBe('Al día');
+    expect(lucia.pays[0].concept).toBe('Pago manual · Efectivo');
+  });
+
+  const aviso = { aud: 'todas' as const, ritmo: 'Flamenco', persona: 'Valentina Pereira', canales: { inapp: true, email: false, wa: false }, title: 'Hola Divas', text: 'Mensaje' };
+
+  it('un aviso a todas llega a la bandeja de la clienta y de la profesora y queda en Enviados', () => {
+    const c0 = useCliente.getState().notifs.length;
+    const p0 = useProfesora.getState().notifs.length;
+    expect(enviarAviso(aviso)).toBeNull();
+    expect(useCliente.getState().notifs[0]).toMatchObject({ title: 'Hola Divas', read: false });
+    expect(useProfesora.getState().notifs[0]).toMatchObject({ title: 'Hola Divas', read: false });
+    expect(useCliente.getState().notifs).toHaveLength(c0 + 1);
+    expect(useProfesora.getState().notifs).toHaveLength(p0 + 1);
+    expect(useAdmin.getState().enviados[0]).toMatchObject({ title: 'Hola Divas', to: 'Todas (128)', ch: 'In-app' });
+  });
+
+  it('un aviso sin canal no se envía; a una persona ajena no llega a ningún panel', () => {
+    expect(enviarAviso({ ...aviso, canales: { inapp: false, email: false, wa: false } })).toBe('Elige al menos un canal');
+    expect(useAdmin.getState().enviados).toHaveLength(2);
+    const c0 = useCliente.getState().notifs.length;
+    expect(enviarAviso({ ...aviso, aud: 'persona', persona: 'Camila Rodríguez' })).toBeNull();
+    expect(useCliente.getState().notifs).toHaveLength(c0);
+    expect(useAdmin.getState().enviados).toHaveLength(3);
   });
 
   it('resetAll() devuelve la actividad al inicio', () => {

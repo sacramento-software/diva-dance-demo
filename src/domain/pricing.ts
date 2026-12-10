@@ -29,6 +29,9 @@ export function rentPrice(sala: Sala, dur: number, row: number, col: number, ove
 export const SPOT_BASE = 650;
 export const spotPrice = (sala: Sala, dur: number) => r50(SPOT_BASE * sala.mult * DURS[dur].m);
 
+/** Liquidación de una profesora: horas dictadas × valor hora. */
+export const aLiquidar = (horas: number, valorHora: number) => horas * valorHora;
+
 /** Texto de un campo de monto → número entero, o null si está vacío (sin dígitos). */
 export function parseMonto(s: string): number | null {
   const digits = s.replace(/\D/g, '');

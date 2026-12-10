@@ -22,9 +22,30 @@ export function conflictosDe(slot: Slot, clases: Clase[], alquileres: AlquilerSa
   return out;
 }
 
+export interface Par {
+  a: Conflicto;
+  b: Conflicto;
+  salaId: number;
+  d: number;
+}
+const slotDe = (c: Conflicto): Slot => (c.kind === 'clase' ? c.clase : c.alquiler);
+
+/** Todos los pares de clases/alquileres (no rechazados) que se pisan entre sí. */
+export function paresEnConflicto(clases: Clase[], alquileres: AlquilerSala[]): Par[] {
+  const items: Conflicto[] = [
+    ...clases.map((clase): Conflicto => ({ kind: 'clase', clase })),
+    ...alquileres.filter((a) => a.status !== 'rechazada').map((alquiler): Conflicto => ({ kind: 'alquiler', alquiler })),
+  ];
+  const out: Par[] = [];
+  for (let i = 0; i < items.length; i++)
+    for (let j = i + 1; j < items.length; j++)
+      if (overlap(slotDe(items[i]), slotDe(items[j]))) out.push({ a: items[i], b: items[j], salaId: slotDe(items[i]).salaId, d: slotDe(items[i]).d });
+  return out;
+}
+
 /** Texto corto del conflicto, ej. "Flamenco (19:00–20:00)" o "alquiler de Ana (19:30–20:30)". */
 export function conflictoLabel(c: Conflicto, nombreRitmo: (ritmoId: string) => string): string {
   return c.kind === 'clase'
     ? `${nombreRitmo(c.clase.ritmoId)} (${c.clase.start}–${c.clase.end})`
-    : `alquiler de ${c.alquiler.who} (${c.alquiler.start}–${c.alquiler.end})`;
+    : `alquiler de ${c.alquiler.who}${c.alquiler.status === 'pendiente' ? ' pendiente' : ''} (${c.alquiler.start}–${c.alquiler.end})`;
 }

@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { seedCliente, ME } from '../data/cliente';
 import { canCancel } from '../domain/schedule';
-import type { AlquilerSala, Compra, Reserva } from '../types';
+import type { AlquilerSala, Compra, Notificacion, Reserva } from '../types';
 import { useApp } from './app';
 
 type Data = ReturnType<typeof seedCliente>;
@@ -20,6 +20,8 @@ interface ClienteState extends Data {
   /** Checkout aprobado: acredita `n` clases y registra el pago. */
   addCompra: (c: Compra, n: number, planName?: string) => void;
   markAllRead: () => void;
+  /** Aviso del admin: entra como no leído al inicio de la lista. */
+  addNotif: (n: Notificacion) => void;
   requestRoom: (a: Omit<AlquilerSala, 'id' | 'who' | 'status'>) => void;
   reset: () => void;
 }
@@ -64,6 +66,7 @@ export const useCliente = create<ClienteState>()(
           planName: c.status === 'Aprobado' && planName ? planName : s.planName,
         })),
       markAllRead: () => set((s) => ({ notifs: s.notifs.map((n) => ({ ...n, read: true })) })),
+      addNotif: (n) => set((s) => ({ notifs: [n, ...s.notifs] })),
       requestRoom: (a) => {
         const { alquileres, patch } = useApp.getState();
         const id = Math.max(0, ...alquileres.map((x) => x.id)) + 1;

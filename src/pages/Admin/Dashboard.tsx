@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { PageTitle } from '../../components/layout/PanelShell';
 import { DEMO_NOW } from '../../config';
 import { INGRESOS, KPI_BASE, OCUPACION, type Tono } from '../../data/admin';
+import { contarEstado } from '../../domain/clientes';
 import { useAdmin } from '../../store/admin';
 import { useApp } from '../../store/app';
 import { SolicitudRow } from './SolicitudRow';
@@ -14,16 +15,17 @@ export function Dashboard() {
   const clases = useApp((x) => x.clases);
   const alquileres = useApp((x) => x.alquileres);
   const actividad = useAdmin((x) => x.actividad);
+  const clientes = useAdmin((x) => x.clientes);
   const pendientes = alquileres.filter((a) => a.status === 'pendiente');
   const completas = clases.filter((c) => c.taken >= c.cupo).length;
   const reservas = alquileres.filter((a) => a.status !== 'rechazada').length + KPI_BASE.reservasPrevias;
 
   const kpis: { label: string; value: string; sub: string; to?: string; red?: boolean }[] = [
-    { label: 'Alumnas activas', value: String(KPI_BASE.alumnas), sub: '+6 respecto a noviembre', red: true },
+    { label: 'Alumnas activas', value: String(KPI_BASE.alumnas), sub: '+6 respecto a noviembre', to: '/admin/clientes', red: true },
     { label: 'Ingresos del mes', value: KPI_BASE.ingresos, sub: '+6% vs. noviembre', to: '/admin/planes' },
-    { label: 'Ocupación clases', value: KPI_BASE.ocupacion, sub: `${completas} clases completas` },
+    { label: 'Ocupación clases', value: KPI_BASE.ocupacion, sub: `${completas} clases completas`, to: '/admin/clases' },
     { label: 'Reservas de salón', value: String(reservas), sub: `${pendientes.length} pendientes de aprobación`, to: '/admin/salones' },
-    { label: 'Planes por vencer', value: String(KPI_BASE.porVencer), sub: `próximos 7 días · ${KPI_BASE.morosas} morosas` },
+    { label: 'Planes por vencer', value: String(KPI_BASE.porVencer), sub: `próximos 7 días · ${contarEstado(clientes, 'Morosa')} morosas`, to: '/admin/clientes?estado=Por%20vencer' },
   ];
 
   return (

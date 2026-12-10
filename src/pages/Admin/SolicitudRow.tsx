@@ -1,14 +1,13 @@
 import { Badge, Button } from '../../components/ui';
 import { DAYS } from '../../config';
-import { RITMOS } from '../../data/ritmos';
 import { SALAS } from '../../data/salas';
 import { conflictoLabel, conflictosDe } from '../../domain/conflicts';
 import { useApp } from '../../store/app';
 import { resolverAlquiler } from '../../store/adminActions';
 import type { AlquilerSala } from '../../types';
+import { nombreRitmo } from './util';
 import s from './Admin.module.css';
 
-const nombreRitmo = (id: string) => RITMOS.find((r) => r.id === id)?.name ?? id;
 const ESTADO = { pendiente: ['pend', 'Pendiente'], confirmada: ['ok', 'Confirmada'], rechazada: ['neutral', 'Rechazada'] } as const;
 
 /** Fila de solicitud de salón: quién, cuándo, conflictos (solo si está pendiente) y aprobar/rechazar. */
