@@ -1,9 +1,14 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// GitHub Pages sirve el sitio en https://<user>.github.io/<repo>/
-export default defineConfig({
-  base: '/diva-dance-demo/',
-  plugins: [react()],
-  test: { environment: 'node' },
+// La base se define por entorno (VITE_BASE) para servir el mismo build en:
+//  - GitHub Pages: https://<user>.github.io/<repo>/  -> VITE_BASE=/<repo>/ (lo fija el workflow)
+//  - Vercel / dominio propio / local: raíz        -> sin definir (por defecto '/')
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, '.', 'VITE_');
+  return {
+    base: env.VITE_BASE || '/',
+    plugins: [react()],
+    test: { environment: 'node' },
+  };
 });
