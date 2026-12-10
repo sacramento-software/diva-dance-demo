@@ -5,7 +5,7 @@ import { DAYS, DAYS_SHORT, asset } from '../../config';
 import { PROFESORAS } from '../../data/ritmos';
 import { SALAS } from '../../data/salas';
 import type { ClaseForm } from '../../domain/clases';
-import { conflictoLabel, conflictosDe, paresEnConflicto, type Conflicto } from '../../domain/conflicts';
+import { conflictosDe, paresEnConflicto } from '../../domain/conflicts';
 import { hm } from '../../domain/schedule';
 import { useAdmin } from '../../store/admin';
 import { quitarClase, quitarRitmo } from '../../store/adminActions';
@@ -52,7 +52,6 @@ export function ClasesRitmos() {
   const [ritmoModal, setRitmoModal] = useState<RitmoEdit | null>(null);
 
   const pares = paresEnConflicto(clases, alquileres);
-  const texto = (a: Conflicto) => conflictoLabel(a, nombreRitmo);
   const ordenadas = [...clases].sort((a, b) => a.d - b.d || hm(a.start) - hm(b.start));
   const nuevo = () => (tab === 'ritmos' ? setRitmoModal({ id: null, name: '', level: '', desc: '' }) : setClaseModal(CLASE_NUEVA));
 
@@ -63,15 +62,6 @@ export function ClasesRitmos() {
         <Button size="lg" onClick={nuevo}>+ {tab === 'ritmos' ? 'Nuevo ritmo' : 'Nueva clase'}</Button>
       </div>
       <Tabs tabs={TABS} value={tab} onChange={setTab} on="surface" />
-
-      {pares.length > 0 && (
-        <div className={s.alertBox}>
-          <b>Conflictos de salón detectados ({pares.length})</b>
-          {pares.map((p, i) => (
-            <div key={i}>{SALAS[p.salaId].name}, {DAYS[p.d].toLowerCase()}: {texto(p.a)} se superpone con {texto(p.b)}.</div>
-          ))}
-        </div>
-      )}
 
       {tab === 'ritmos' && (
         <div className={s.ritmoGrid}>

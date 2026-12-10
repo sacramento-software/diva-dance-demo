@@ -10,9 +10,9 @@ import { useToast } from '../../store/toast';
 import type { ClienteEstado } from '../../types';
 import s from './Admin.module.css';
 
-const TONO: Record<ClienteEstado, BadgeTone> = { 'Al día': 'ok', Morosa: 'bad', 'Por vencer': 'pend' };
+const TONO: Record<ClienteEstado, BadgeTone> = { 'Al día': 'ok', 'Pago pendiente': 'bad', 'Por vencer': 'pend' };
 const METODOS = ['Efectivo', 'Transferencia', 'Mercado Pago'];
-const FILTROS: FiltroCliente[] = ['todas', 'Al día', 'Morosa', 'Por vencer'];
+const FILTROS: FiltroCliente[] = ['todas', 'Al día', 'Pago pendiente', 'Por vencer'];
 
 function DetalleCliente({ name, onClose }: { name: string; onClose: () => void }) {
   const c = useAdmin((x) => x.clientes).find((x) => x.name === name);
@@ -73,15 +73,15 @@ export function Clientes() {
   const [filtro, setFiltro] = useState<FiltroCliente>(inicial);
   const [abierta, setAbierta] = useState<string | null>(null);
   const shown = filtrarClientes(clientes, q, filtro);
-  const morosas = contarEstado(clientes, 'Morosa');
+  const morosas = contarEstado(clientes, 'Pago pendiente');
   const label = (f: FiltroCliente) =>
-    f === 'todas' ? `Todas (${clientes.length})` : f === 'Morosa' ? `Morosas (${morosas})` : f === 'Por vencer' ? `Por vencer (${contarEstado(clientes, 'Por vencer')})` : f;
+    f === 'todas' ? `Todas (${clientes.length})` : f === 'Pago pendiente' ? `Pago pendiente (${morosas})` : f === 'Por vencer' ? `Por vencer (${contarEstado(clientes, 'Por vencer')})` : f;
 
   return (
     <div className={s.stack18}>
       <div className={s.head}>
         <PageTitle>Clientes</PageTitle>
-        <span className={s.updated}>{clientes.length} clientas · {morosas} morosas</span>
+        <span className={s.updated}>{clientes.length} clientas · {morosas} con pago pendiente</span>
       </div>
       <input className={s.search} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por nombre o plan…" />
       <div className={s.filters}>

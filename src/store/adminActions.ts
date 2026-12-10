@@ -5,7 +5,6 @@ import { RITMOS } from '../data/ritmos';
 import { SALAS } from '../data/salas';
 import { llegaA, validarAviso, alcanceLabel, canalesLabel, destinoLabel, type AvisoForm } from '../domain/avisos';
 import { validarClase, type ClaseForm } from '../domain/clases';
-import { conflictosDe } from '../domain/conflicts';
 import { reservasDe } from '../domain/inscripciones';
 import { useAdmin } from './admin';
 import { useApp } from './app';
@@ -31,18 +30,16 @@ export function resolverAlquiler(id: number, status: 'confirmada' | 'rechazada')
 }
 
 /**
- * Publica una clase en la agenda (estado compartido). Guarda aunque haya conflicto de salón
- * (se avisa). Devuelve el texto de error si el formulario no es válido, o null si se creó.
+ * Publica una clase en la agenda (estado compartido). Devuelve el texto de error si el formulario no es válido, o null si se creó.
  */
 export function crearClase(f: ClaseForm): string | null {
   const r = validarClase(f);
   if (!r.ok) return r.error;
   const app = useApp.getState();
   const id = `${f.ritmoId}-${f.d}-${Date.now()}`;
-  const conflicto = conflictosDe(r.clase, app.clases, app.alquileres).length > 0;
   app.patch({ clases: [...app.clases, { id, ...r.clase }] });
   useAdmin.getState().logActividad(`Nueva clase publicada: ${nombreRitmo(f.ritmoId)} · ${DAYS[f.d]} ${r.clase.start}`, 'rojo');
-  toast(conflicto ? 'Clase guardada con conflicto de salón' : 'Clase creada y publicada en la agenda');
+  toast('Clase creada y publicada en la agenda');
   return null;
 }
 

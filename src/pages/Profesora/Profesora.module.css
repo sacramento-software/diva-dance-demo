@@ -29,6 +29,30 @@
 .dayEmptyMobile { display: none; }
 @media (min-width: 900px) { .dayEmptyMobile { display: block; } }
 
+/* Mobile: tira de días + agenda del día elegido; en ≥900 px queda la grilla semanal */
+.dayPicker { display: flex; flex-direction: column; gap: 12px; }
+.strip { display: grid; grid-template-columns: repeat(6,1fr); gap: 6px; }
+.stripDay { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 0 8px; border-radius: 14px; border: none; background: var(--surface); color: var(--text); }
+.stripDay span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stripDay b { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1; }
+.stripOn { background: var(--red-dark); }
+.stripOn span { color: var(--text); }
+.dot, .dotOff { width: 6px; height: 6px; border-radius: 50%; margin-top: 2px; }
+.dot { background: var(--red); }
+.stripOn .dot { background: var(--text); }
+.dotOff { background: transparent; }
+.agenda { display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 900px) { .dayPicker { display: none; } }
+@media (max-width: 899px) { .weekDesk { display: none; } }
+
+/* Estadísticas: debajo del calendario y compactas en mobile */
+@media (max-width: 899px) {
+  .stats { order: 2; grid-template-columns: repeat(4,1fr); gap: 6px; }
+  .stat { padding: 10px 6px; border-radius: 12px; text-align: center; }
+  .stat b { font-size: 24px; }
+  .stat span { font-size: 10px; line-height: 1.2; }
+}
+
 .monthBox { border-radius: 18px; background: var(--surface); padding: clamp(12px,2vw,24px); }
 .monthHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .monthTitle { font-family: var(--font-display); font-size: 36px; line-height: 1; }

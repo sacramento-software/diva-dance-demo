@@ -31,7 +31,7 @@ export function Home() {
         <div className={s.heroBody}>
           <div className="eyebrow">Academia de danza · Montevideo</div>
           <h1 className={`display ${s.heroTitle}`}>Baila.<br />Brilla.</h1>
-          <p className={`serif ${s.heroTag}`}>Sé tu propia Diva.</p>
+          <p className={`serif ${s.heroTag}`}>Brilla a tu ritmo.</p>
           <p className={s.heroText}>Ballet, flamenco, urbano, heels y reggaetón femme para mujeres que quieren moverse con actitud. Ven como eres, sal brillando.</p>
           <div className={s.heroCtas}>
             <Button size="lg" onClick={goTo('clases')} className={s.heroBtn}>Ver clases <span>→</span></Button>

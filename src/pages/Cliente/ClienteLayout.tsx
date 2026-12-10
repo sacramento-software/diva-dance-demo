@@ -7,13 +7,13 @@ export function ClienteLayout() {
   const planName = useCliente((x) => x.planName);
   const unread = notifs.filter((n) => !n.read).length;
   const nav: NavItem[] = [
-    { to: '/cliente', label: 'Inicio', end: true },
-    { to: '/cliente/clases', label: 'Clases' },
-    { to: '/cliente/comprar', label: 'Comprar' },
-    { to: '/cliente/salones', label: 'Mis reservas de salón', short: 'Salones' },
+    { to: '/cliente', label: 'Inicio', end: true, icon: 'home' },
+    { to: '/cliente/clases', label: 'Clases', icon: 'calendar' },
+    { to: '/cliente/comprar', label: 'Comprar', icon: 'bag' },
+    { to: '/cliente/salones', label: 'Mis reservas de salón', short: 'Salones', icon: 'building' },
     { to: '/cliente/historial', label: 'Historial' },
     { to: '/cliente/notificaciones', label: 'Notificaciones', count: unread },
-    { to: '/cliente/perfil', label: 'Mi perfil', short: 'Perfil' },
+    { to: '/cliente/perfil', label: 'Mi perfil', short: 'Perfil', icon: 'user' },
   ];
   const pick = (...to: string[]) => to.map((t) => nav.find((n) => n.to === t)!);
   return (

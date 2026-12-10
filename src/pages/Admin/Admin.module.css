@@ -102,8 +102,6 @@
 .gap12 { gap: 12px; }
 .gap16 { gap: 16px; }
 .alert { padding: 12px 14px; border-radius: 12px; background: rgba(224,32,30,.14); border: 1px solid rgba(224,32,30,.5); font-size: 13px; line-height: 1.45; }
-.alertBox { border-radius: 14px; background: rgba(224,32,30,.14); border: 1px solid rgba(224,32,30,.5); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.45; }
-.alertBox b { font-size: 14px; }
 .field select, .field textarea, .select, .manual input, .manual select { padding: 0 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line-2); font-size: 15px; height: 48px; min-width: 0; }
 .field textarea { height: auto; min-height: 100px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
 .field select:focus, .field textarea:focus, .select:focus, .manual input:focus, .manual select:focus { outline: none; border-color: var(--red); }

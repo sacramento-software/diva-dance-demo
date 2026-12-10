@@ -43,7 +43,7 @@ export function Header({ onLogin }: { onLogin: () => void }) {
               <a key={id} href="#/" onClick={(e) => { e.preventDefault(); setMenu(false); setTimeout(() => scrollToId(id), 0); }}>{l}</a>
             ))}
           </nav>
-          <p className={`serif ${s.menuTag}`}>Sé tu propia Diva.</p>
+          <p className={`serif ${s.menuTag}`}>Brilla a tu ritmo.</p>
           <button className={s.menuCta} onClick={() => { setMenu(false); onLogin(); }}>Ingresar a mi cuenta</button>
         </div>
       )}

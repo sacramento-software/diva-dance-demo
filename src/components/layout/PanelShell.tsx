@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { asset } from '../../config';
 import { useApp } from '../../store/app';
 import type { Role } from '../../types';
+import { NavIcon, type IconName } from './NavIcon';
 import s from './PanelShell.module.css';
 
 export interface NavItem {
@@ -14,6 +15,8 @@ export interface NavItem {
   count?: number;
   /** otras rutas que también dejan activo este ítem (ej. detalle de clase) */
   also?: string[];
+  /** ícono del bottom nav mobile */
+  icon?: IconName;
 }
 interface Props {
   role: Role;
@@ -130,9 +133,10 @@ export function PanelShell({ role, panelLabel, sidebarTitle, nav, bottom, bottom
         {bottom.map((b) => {
           const on = bottomActive(b);
           return (
-            <NavLink key={b.to} to={b.to} end={b.end} className={s.bItem}>
+            <NavLink key={b.to} to={b.to} end={b.end} className={s.bItem} style={{ color: on ? 'var(--text)' : 'rgba(242,240,238,.65)' }}>
               <span className={s.pill} style={{ background: on ? 'var(--red)' : 'transparent' }} />
-              <span className={s.bLabel} style={{ fontWeight: on ? 700 : 500, color: on ? 'var(--text)' : 'rgba(242,240,238,.65)' }}>{b.short ?? b.label}</span>
+              {b.icon && <span className={s.bIcon} style={{ color: on ? 'var(--red)' : undefined }}><NavIcon name={b.icon} />{!!b.count && <span className={s.bCount}>{b.count}</span>}</span>}
+              <span className={s.bLabel} style={{ fontWeight: on ? 700 : 500 }}>{b.short ?? b.label}</span>
             </NavLink>
           );
         })}

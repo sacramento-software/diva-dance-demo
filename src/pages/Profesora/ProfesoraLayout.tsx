@@ -6,10 +6,10 @@ export function ProfesoraLayout() {
   const notifs = useProfesora((x) => x.notifs);
   const unread = notifs.filter((n) => !n.read).length;
   const nav: NavItem[] = [
-    { to: '/profesora', label: 'Mi semana / Mi mes', short: 'Semana', end: true, also: ['/profesora/clase'] },
-    { to: '/profesora/alumnas', label: 'Mis alumnas', short: 'Alumnas' },
-    { to: '/profesora/notificaciones', label: 'Notificaciones', short: 'Avisos', count: unread },
-    { to: '/profesora/perfil', label: 'Mi perfil', short: 'Perfil' },
+    { to: '/profesora', label: 'Mi semana / Mi mes', short: 'Semana', end: true, also: ['/profesora/clase'], icon: 'calendar' },
+    { to: '/profesora/alumnas', label: 'Mis alumnas', short: 'Alumnas', icon: 'users' },
+    { to: '/profesora/notificaciones', label: 'Notificaciones', short: 'Avisos', count: unread, icon: 'bell' },
+    { to: '/profesora/perfil', label: 'Mi perfil', short: 'Perfil', icon: 'user' },
   ];
   return (
     <PanelShell
