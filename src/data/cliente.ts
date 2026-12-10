@@ -1,4 +1,4 @@
-import type { Asistencia, Compra, Notificacion, Reserva } from '../types';
+import type { Asistencia, Compra, Notificacion } from '../types';
 
 /** Clienta de la demo (la que entra con "Entrar como Cliente"). */
 export const ME = {
@@ -17,11 +17,6 @@ export const seedCliente = () => ({
   total: 8,
   used: 5,
   planName: 'Plan mensual · 2 clases/semana',
-  reservas: [
-    { claseId: 'ballet-lun', estado: 'confirmada' },
-    { claseId: 'reggaeton-vie', estado: 'confirmada' },
-    { claseId: 'heels-sab', estado: 'espera' },
-  ] as Reserva[],
   compras: [
     { date: '01 dic', title: 'Plan mensual · 2 clases/semana', sub: 'Mercado Pago', amount: 2590, status: 'Aprobado' },
     { date: '01 nov', title: 'Plan mensual · 2 clases/semana', sub: 'Transferencia BROU', amount: 2590, status: 'Aprobado' },

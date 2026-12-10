@@ -27,7 +27,7 @@ button{font-family:inherit;color:inherit}
 <!-- HEADER -->
 <header style="position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(14,14,16,0.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(242,240,238,0.08);">
   <div style="max-width:1320px;margin:0 auto;height:68px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;gap:24px;">
-    <a href="#inicio" aria-label="Diva Dance — inicio" style="display:flex;align-items:center;flex-shrink:0;"><img src="assets/logo.png" alt="Diva Dance" style="height:42px;width:auto;display:block;"></a>
+    <a href="#inicio" aria-label="Diva Dance — inicio" style="display:flex;align-items:center;flex-shrink:0;"><img src="../public/assets/logo.png" alt="Diva Dance" style="height:42px;width:auto;display:block;"></a>
     <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
       <nav style="display:flex;gap:4px;margin-left:24px;flex:1;">
         <a href="#clases" style="padding:12px 14px;font-size:14px;font-weight:500;border-radius:10px;transition:background .2s;" style-hover="background:rgba(242,240,238,0.06);color:#F2F0EE;">Clases</a>
@@ -59,7 +59,7 @@ button{font-family:inherit;color:inherit}
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
   <div style="position:fixed;inset:0;z-index:60;background:#0E0E10;display:flex;flex-direction:column;padding:12px 20px 28px;">
     <div style="height:56px;display:flex;align-items:center;justify-content:space-between;">
-      <img src="assets/logo.png" alt="Diva Dance" style="height:40px;width:auto;">
+      <img src="../public/assets/logo.png" alt="Diva Dance" style="height:40px;width:auto;">
       <button onClick="{{ closeMenu }}" aria-label="Cerrar menú" style="width:44px;height:44px;border-radius:12px;border:1px solid rgba(242,240,238,0.2);background:transparent;font-size:22px;cursor:pointer;">✕</button>
     </div>
     <nav style="display:flex;flex-direction:column;margin-top:32px;flex:1;">
@@ -78,10 +78,10 @@ button{font-family:inherit;color:inherit}
 <!-- HERO -->
 <section id="inicio" style="position:relative;min-height:max(640px,min(100svh,920px));display:flex;align-items:flex-end;overflow:hidden;">
   <sc-if value="{{ heroSiluetas }}" hint-placeholder-val="{{ true }}">
-    <img src="assets/hero-siluetas.jpg" alt="Tres bailarinas en silueta sobre fondo rojo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 40%;">
+    <img src="../public/assets/hero-siluetas.jpg" alt="Tres bailarinas en silueta sobre fondo rojo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 40%;">
   </sc-if>
   <sc-if value="{{ heroEscena }}" hint-placeholder-val="{{ false }}">
-    <img src="assets/escena-piso.jpg" alt="Bailarina en el piso bajo luces rojas y violetas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;">
+    <img src="../public/assets/escena-piso.jpg" alt="Bailarina en el piso bajo luces rojas y violetas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;">
   </sc-if>
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,16,0.55) 0%,rgba(14,14,16,0) 28%,rgba(14,14,16,0.15) 52%,rgba(14,14,16,0.96) 100%);"></div>
   <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(171,7,9,0.6) 0%,rgba(171,7,9,0) 55%);mix-blend-mode:multiply;"></div>
@@ -390,9 +390,9 @@ button{font-family:inherit;color:inherit}
       <p style="font-size:16px;line-height:1.65;color:rgba(242,240,238,0.8);margin:0;text-wrap:pretty;">Grupos reducidos, profes que acompañan y salones pensados para que te sientas en un escenario desde el primer día.</p>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:10px;">
-      <img src="assets/hero-siluetas.jpg" alt="Bailarinas en silueta" style="width:100%;height:100%;object-fit:cover;object-position:12% 50%;border-radius:14px;grid-row:span 2;">
-      <img src="assets/vestidos-rojos.jpg" alt="Bailarinas con vestidos rojos" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:14px;">
-      <img src="assets/grupo-rojo.jpg" alt="Grupo de bailarinas sobre fondo rojo" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%;border-radius:14px;">
+      <img src="../public/assets/hero-siluetas.jpg" alt="Bailarinas en silueta" style="width:100%;height:100%;object-fit:cover;object-position:12% 50%;border-radius:14px;grid-row:span 2;">
+      <img src="../public/assets/vestidos-rojos.jpg" alt="Bailarinas con vestidos rojos" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:14px;">
+      <img src="../public/assets/grupo-rojo.jpg" alt="Grupo de bailarinas sobre fondo rojo" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%;border-radius:14px;">
     </div>
   </div>
   <div style="max-width:1320px;margin:clamp(48px,6vw,80px) auto 0;padding:0 clamp(20px,5vw,48px);">
@@ -445,7 +445,7 @@ button{font-family:inherit;color:inherit}
 <footer style="background:#000;border-top:4px solid #AB0709;padding:clamp(48px,6vw,80px) clamp(20px,5vw,48px) 100px;">
   <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px;">
     <div style="display:flex;flex-direction:column;gap:14px;">
-      <img src="assets/logo.png" alt="Diva Dance" style="width:150px;height:auto;">
+      <img src="../public/assets/logo.png" alt="Diva Dance" style="width:150px;height:auto;">
       <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:20px;margin:0;">Sé tu propia Diva.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;">
@@ -535,7 +535,7 @@ button{font-family:inherit;color:inherit}
 <sc-if value="{{ authOpen }}" hint-placeholder-val="{{ false }}">
   <div onClick="{{ closeAuth }}" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,0.75);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:{{ sheet.align }};padding:{{ sheet.pad }};">
     <div onClick="{{ stop }}" role="dialog" aria-label="Ingresá a tu cuenta" style="width:100%;max-width:440px;background:#1A1A1D;border-radius:{{ sheet.radius }};padding:28px 24px;display:flex;flex-direction:column;gap:14px;text-align:center;align-items:center;">
-      <img src="assets/logo.png" alt="Diva Dance" style="height:64px;width:auto;margin-bottom:6px;">
+      <img src="../public/assets/logo.png" alt="Diva Dance" style="height:64px;width:auto;margin-bottom:6px;">
       <div style="font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:0.95;">{{ authTitle }}</div>
       <p style="margin:0;font-size:15px;line-height:1.55;color:rgba(242,240,238,0.78);text-wrap:pretty;">{{ authText }}</p>
       <button onClick="{{ goLogin }}" style="width:100%;height:54px;border-radius:14px;border:none;background:#E0201E;font-size:16px;font-weight:700;cursor:pointer;margin-top:6px;" style-hover="background:#AB0709;">Iniciar sesión</button>
@@ -555,7 +555,7 @@ button{font-family:inherit;color:inherit}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;heroPhoto&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;siluetas&quot;,&quot;escena&quot;],&quot;default&quot;:&quot;siluetas&quot;,&quot;tsType&quot;:&quot;'siluetas'|'escena'&quot;,&quot;section&quot;:&quot;Imágenes&quot;},&quot;cardTreatment&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;mixto&quot;,&quot;duotono&quot;,&quot;color&quot;],&quot;default&quot;:&quot;mixto&quot;,&quot;tsType&quot;:&quot;'mixto'|'duotono'|'color'&quot;,&quot;section&quot;:&quot;Imágenes&quot;}}">
-const IMG1 = 'assets/hero-siluetas.jpg', IMG2 = 'assets/escena-piso.jpg', IMG3 = 'assets/vestidos-rojos.jpg', IMG4 = 'assets/grupo-rojo.jpg';
+const IMG1 = '../public/assets/hero-siluetas.jpg', IMG2 = '../public/assets/escena-piso.jpg', IMG3 = '../public/assets/vestidos-rojos.jpg', IMG4 = '../public/assets/grupo-rojo.jpg';
 const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 const DSHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 const DATES = [14, 15, 16, 17, 18, 19];

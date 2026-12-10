@@ -1,19 +1,21 @@
 import { useState } from 'react';
 import { PageTitle } from '../../components/layout/PanelShell';
 import { DAYS, DAYS_SHORT } from '../../config';
-import { ATT, NAMES, PLANS, PROFA, rosterOf } from '../../data/profesora';
+import { ATT, NAMES, PLANS, PROFA } from '../../data/profesora';
+import { deClase } from '../../domain/inscripciones';
 import { initials } from '../../domain/schedule';
 import { useApp } from '../../store/app';
 import s from './Profesora.module.css';
 
 export function Alumnas() {
   const mias = useApp((x) => x.clases).filter((c) => c.profesoraId === PROFA.id);
+  const inscripciones = useApp((x) => x.inscripciones);
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<number | 'todas'>('todas');
 
   const days = [...new Set(mias.map((c) => c.d))].sort();
   const students = NAMES.map((name, i) => {
-    const ds = days.filter((d) => mias.some((c) => c.d === d && rosterOf(c.id, c.taken).roster.includes(name)));
+    const ds = days.filter((d) => mias.some((c) => c.d === d && deClase(inscripciones, c.id).roster.includes(name)));
     return { name, ds, plan: PLANS[i % PLANS.length], att: ATT[i % ATT.length] };
   }).filter((x) => x.ds.length > 0);
   const nq = q.trim().toLowerCase();

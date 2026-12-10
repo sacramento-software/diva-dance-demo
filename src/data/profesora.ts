@@ -16,13 +16,6 @@ export const NAMES = ['Valentina Pereira', 'Camila Rodríguez', 'Lucía Fernánd
 export const PLANS = ['Plan 2x semana', 'Cuponera 8', 'Plan 1x semana', 'Plan 3x semana', 'Clase suelta'];
 export const ATT = [96, 88, 75, 100, 92, 67, 83, 90, 78, 85];
 
-/** Inscriptas y lista de espera por clase (por defecto: las primeras `taken` del padrón). */
-export const ROSTERS: Record<string, { roster: string[]; wait: { name: string; since: string }[] }> = {
-  'ballet-lun': { roster: NAMES.slice(0, 8), wait: [] },
-  'ballet-jue': { roster: [NAMES[0], ...NAMES.slice(8, 19)], wait: [{ name: 'Mercedes Píriz', since: 'desde el 12/12' }, { name: 'Valentina Pereira', since: 'desde hoy' }] },
-};
-export const rosterOf = (id: string, taken: number) => ROSTERS[id] ?? { roster: NAMES.slice(0, taken), wait: [] };
-
 export const seedProfesora = () => ({
   present: { 'ballet-lun': Object.fromEntries(NAMES.slice(0, 8).map((n, i) => [n, i < 5])) } as Record<string, Record<string, boolean>>,
   bio: PROFA.bio,

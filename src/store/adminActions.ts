@@ -6,6 +6,7 @@ import { SALAS } from '../data/salas';
 import { llegaA, validarAviso, alcanceLabel, canalesLabel, destinoLabel, type AvisoForm } from '../domain/avisos';
 import { validarClase, type ClaseForm } from '../domain/clases';
 import { conflictosDe } from '../domain/conflicts';
+import { reservasDe } from '../domain/inscripciones';
 import { useAdmin } from './admin';
 import { useApp } from './app';
 import { useCliente } from './cliente';
@@ -50,10 +51,11 @@ export function quitarClase(id: string) {
   const app = useApp.getState();
   const c = app.clases.find((x) => x.id === id);
   if (!c) return;
-  app.patch({ clases: app.clases.filter((x) => x.id !== id) });
-  const cl = useCliente.getState();
-  const r = cl.reservas.find((x) => x.claseId === id);
-  if (r) useCliente.setState({ reservas: cl.reservas.filter((x) => x.claseId !== id), used: r.estado === 'confirmada' ? cl.used - 1 : cl.used });
+  const estado = reservasDe(app.inscripciones, ME.name).find((r) => r.claseId === id)?.estado;
+  const inscripciones = { ...app.inscripciones };
+  delete inscripciones[id];
+  app.patch({ clases: app.clases.filter((x) => x.id !== id), inscripciones });
+  if (estado === 'confirmada') useCliente.setState((s) => ({ used: s.used - 1 }));
   useAdmin.getState().logActividad(`Clase quitada de la agenda: ${nombreRitmo(c.ritmoId)} · ${DAYS[c.d]} ${c.start}`, 'rosa');
   toast('Clase quitada de la grilla');
 }
@@ -74,8 +76,8 @@ export function quitarRitmo(id: string) {
 export function enviarAviso(f: AvisoForm): string | null {
   const error = validarAviso(f);
   if (error) return error;
-  const reservas = useCliente.getState().reservas;
-  const clases = useApp.getState().clases;
+  const { clases, inscripciones } = useApp.getState();
+  const reservas = reservasDe(inscripciones, ME.name);
   const ritmosCliente = reservas.flatMap((r) => clases.filter((c) => c.id === r.claseId).map((c) => nombreRitmo(c.ritmoId)));
   const llega = llegaA(f, { cliente: ME.name, ritmosCliente, ritmoProfesora: PROFA.ritmo });
   const notif = { id: `av${Date.now()}`, title: f.title.trim(), text: f.text.trim(), time: 'Ahora', read: false };

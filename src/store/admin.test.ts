@@ -78,7 +78,7 @@ describe('panel admin', () => {
     const { used } = useCliente.getState();
     quitarClase('ballet-lun'); // Valentina la tiene confirmada
     expect(useApp.getState().clases.some((c) => c.id === 'ballet-lun')).toBe(false);
-    expect(useCliente.getState().reservas.some((r) => r.claseId === 'ballet-lun')).toBe(false);
+    expect(useApp.getState().inscripciones['ballet-lun']).toBeUndefined();
     expect(useCliente.getState().used).toBe(used - 1);
     quitarClase('heels-sab'); // estaba en lista de espera: no devuelve saldo
     expect(useCliente.getState().used).toBe(used - 1);

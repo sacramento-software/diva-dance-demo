@@ -1,7 +1,8 @@
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { asset, DATES, DAYS } from '../../config';
 import { initials } from '../../domain/schedule';
-import { PLANS, rosterOf } from '../../data/profesora';
+import { PLANS } from '../../data/profesora';
+import { deClase } from '../../domain/inscripciones';
 import { RITMOS } from '../../data/ritmos';
 import { SALAS } from '../../data/salas';
 import { useApp } from '../../store/app';
@@ -14,11 +15,12 @@ export function Clase() {
   const nav = useNavigate();
   const toast = useToast((x) => x.show);
   const clase = useApp((x) => x.clases).find((c) => c.id === id);
+  const inscripciones = useApp((x) => x.inscripciones);
   const { present, togglePresent, markAllPresent } = useProfesora();
   if (!clase) return <Navigate to="/profesora" replace />;
 
   const ritmo = RITMOS.find((r) => r.id === clase.ritmoId)!;
-  const { roster, wait } = rosterOf(clase.id, clase.taken);
+  const { roster, wait } = deClase(inscripciones, clase.id);
   const pres = present[clase.id] ?? {};
   const count = roster.filter((n) => pres[n]).length;
   const pct = `${Math.round((clase.taken / clase.cupo) * 100)}%`;
