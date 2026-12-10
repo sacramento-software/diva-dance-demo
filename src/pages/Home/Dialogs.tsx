@@ -55,7 +55,7 @@ export function ClassDetail({ id, onClose, onEnroll }: { id: string | null; onCl
         <div className={s.detailBody}>
           <p style={{ fontSize: 16, lineHeight: 1.6, color: 'rgba(242,240,238,.88)', textWrap: 'pretty' }}>{r.long}</p>
           <div className={s.profeBox}>
-            <span className={s.avatarLg}>{initials(profe.name)}</span>
+            <span className={s.avatarLg}>{profe.img ? <img src={asset(profe.img)} alt="" /> : initials(profe.name)}</span>
             <div>
               <div style={{ fontSize: 12, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--muted-2)', fontWeight: 600 }}>Profesora</div>
               <div style={{ fontSize: 16, fontWeight: 700 }}>{profe.name}</div>
