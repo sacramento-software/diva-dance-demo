@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { asset } from '../../config';
+import { WhatsAppIcon } from '../../components/icons/WhatsAppIcon';
 import { useToast } from '../../store/toast';
 import { Button } from '../../components/ui';
 import { Header } from './Header';
@@ -57,7 +58,7 @@ export function Home() {
       <Footer />
 
       <button className={s.fab} onClick={whatsapp} aria-label="Escríbenos por WhatsApp">
-        <span className={s.fabIcon} />WhatsApp
+        <WhatsAppIcon size={26} />WhatsApp
       </button>
 
       <ClassDetail id={detail} onClose={() => setDetail(null)} onEnroll={() => { setDetail(null); setAuth('class'); }} />

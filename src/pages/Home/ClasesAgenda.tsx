@@ -38,7 +38,7 @@ export function ClasesSection({ onOpen }: { onOpen: (ritmoId: string) => void })
               <div className={s.cardBody}>
                 <p className={s.cardShort}>{r.short}</p>
                 <div className={s.profe}>
-                  <span className={s.avatar}>{initials(profe.name)}</span>
+                  <span className={s.avatar}>{profe.img ? <img src={asset(profe.img)} alt="" /> : initials(profe.name)}</span>
                   <span><span className={s.dim}>Profe</span> {profe.name}</span>
                 </div>
                 <div className={s.slots}>

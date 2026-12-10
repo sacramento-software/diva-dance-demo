@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { PageTitle } from '../../components/layout/PanelShell';
 import { Button, Tabs } from '../../components/ui';
-import { DAYS, DAYS_SHORT } from '../../config';
+import { asset, DAYS, DAYS_SHORT } from '../../config';
 import { AMENITIES, SALAS } from '../../data/salas';
 import { hm } from '../../domain/schedule';
 import { useApp } from '../../store/app';
@@ -37,7 +37,7 @@ export function Salones() {
       <div className={s.rooms}>
         {SALAS.map((r) => (
           <div key={r.id} className={s.room}>
-            <div className={s.roomImg}>fotos · {r.name}</div>
+            <div className={s.roomImg}>{r.img ? <img src={asset(r.img)} alt={r.name} /> : `fotos · ${r.name}`}</div>
             <div className={s.roomBody}>
               <div>
                 <div className={s.roomName}>{r.name}</div>

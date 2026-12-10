@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { asset } from '../../config';
 import { AMENITIES, RENT_CONDITIONS, SALAS } from '../../data/salas';
 import { DURS, RENT_BASE, fmt, rentPrice } from '../../domain/pricing';
 import { useApp } from '../../store/app';
@@ -22,7 +23,7 @@ export function SalonesSection({ onReserve }: { onReserve: () => void }) {
       <div className={s.rooms}>
         {SALAS.map((r) => (
           <button key={r.id} className={s.room} style={{ borderColor: r.id === sala ? 'var(--red)' : 'transparent' }} onClick={() => setSala(r.id)}>
-            <div className={s.roomPh}>foto · {r.name}</div>
+            <div className={s.roomPh}>{r.img ? <img src={asset(r.img)} alt={r.name} /> : `foto · ${r.name}`}</div>
             <div className={s.roomBody}>
               <div>
                 <div className="display" style={{ fontSize: 36, lineHeight: 0.95 }}>{r.name}</div>

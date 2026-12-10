@@ -2,6 +2,7 @@ import { asset } from '../../config';
 import { PROFESORAS, RITMOS } from '../../data/ritmos';
 import { initials } from '../../domain/schedule';
 import { Button, ResetDemoButton } from '../../components/ui';
+import { WhatsAppIcon } from '../../components/icons/WhatsAppIcon';
 import { goTo } from './util';
 import s from './Home.module.css';
 
@@ -26,7 +27,7 @@ export function NosotrasSection() {
         <div className={s.teachers}>
           {PROFESORAS.map((p) => (
             <div key={p.id} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div className={s.teacherPh}>{initials(p.name)}</div>
+              <div className={s.teacherPh}>{p.img ? <img src={asset(p.img)} alt={p.name} /> : initials(p.name)}</div>
               <div>
                 <div style={{ fontSize: 15, fontWeight: 700 }}>{p.name}</div>
                 <div style={{ fontSize: 13, color: 'var(--muted-2)' }}>{RITMOS.find((r) => r.id === p.ritmoId)!.name}</div>
@@ -53,7 +54,7 @@ export function ContactoSection({ onWhatsApp, onInstagram }: { onWhatsApp: () =>
           <div><div style={label}>Horario de recepción</div><div style={{ fontSize: 16, lineHeight: 1.5, marginTop: 4 }}>Lunes a viernes 10:00 – 22:00<br />Sábados 10:00 – 21:30</div></div>
           <div><div style={label}>Escríbenos</div><div style={{ fontSize: 16, lineHeight: 1.5, marginTop: 4 }}>hola@divadance.com.uy · 099 123 456</div></div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 'auto' }}>
-            <Button block onClick={onWhatsApp} style={{ flex: '1 1 160px' }}>WhatsApp</Button>
+            <Button block onClick={onWhatsApp} style={{ flex: '1 1 160px' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><WhatsAppIcon size={18} />WhatsApp</span></Button>
             <Button block variant="outline" onClick={onInstagram} style={{ flex: '1 1 160px' }}>@divadance.uy</Button>
           </div>
         </div>

@@ -1,12 +1,12 @@
 import type { Profesora, Ritmo } from '../types';
 
 export const PROFESORAS: Profesora[] = [
-  { id: 'sofia', name: 'Sofía Barbarich', ritmoId: 'ballet', hours: 10 },
-  { id: 'lucia', name: 'Lucía Piñeyro', ritmoId: 'flamenco', hours: 4 },
-  { id: 'romi', name: 'Romi Diana', ritmoId: 'urbana', hours: 6 },
-  { id: 'steph', name: 'Stephanie Salazar', ritmoId: 'modelaje', hours: 8 },
-  { id: 'anto', name: 'Antonela Ramos', ritmoId: 'reggaeton', hours: 6 },
-  { id: 'flor', name: 'Florencia Terragni', ritmoId: 'heels', hours: 6 },
+  { id: 'sofia', name: 'Sofía Barbarich', ritmoId: 'ballet', hours: 10, img: 'profesora-1.jpg' },
+  { id: 'lucia', name: 'Lucía Piñeyro', ritmoId: 'flamenco', hours: 4, img: 'profesora-2.jpg' },
+  { id: 'romi', name: 'Romi Diana', ritmoId: 'urbana', hours: 6, img: 'profesora-3.jpg' },
+  { id: 'steph', name: 'Stephanie Salazar', ritmoId: 'modelaje', hours: 8, img: 'profesora-4.jpg' },
+  { id: 'anto', name: 'Antonela Ramos', ritmoId: 'reggaeton', hours: 6, img: 'profesora-5.jpg' },
+  { id: 'flor', name: 'Florencia Terragni', ritmoId: 'heels', hours: 6, img: 'profesora-6.jpg' },
 ];
 
 export const RITMOS: Ritmo[] = [
@@ -31,7 +31,7 @@ export const RITMOS: Ritmo[] = [
     bring: ['Tacos que te queden cómodos', 'Ropa ajustada de color liso', 'Pelo suelto'],
     img: 'image-MAHdVaC1Fbw.png', pos: '50% 50%', duo: true },
   { id: 'reggaeton', name: 'Reggaetón Femme', level: 'Curso coreográfico', profesoraId: 'anto',
-    short: 'Perreo con técnica: isolations, actitud y coreo de cierre.',
+    short: 'Reggaetón con estilo femme: isolations, actitud y coreo de cierre.',
     long: 'Curso coreográfico de reggaetón con estilo femme: isolations, ondas, trabajo de cadera y mucha actitud. Cada mes armamos una coreo completa que filmamos al final.',
     bring: ['Ropa cómoda o ajustada', 'Championes o medias', 'Rodilleras', 'Agua'],
     img: 'hero-siluetas.jpg', pos: '52% 62%', duo: true },

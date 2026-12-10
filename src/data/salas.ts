@@ -1,10 +1,10 @@
 import type { Sala } from '../types';
 
 export const SALAS: Sala[] = [
-  { id: 0, name: 'Salón 1', cap: 10, note: 'Íntimo, ideal para clases personalizadas', mult: 1 },
-  { id: 1, name: 'Salón 2', cap: 12, note: 'Espejos completos y piso flotante', mult: 1.15 },
-  { id: 2, name: 'Salón 3', cap: 15, note: 'Barras de ballet y luces LED', mult: 1.3 },
-  { id: 3, name: 'Salón 4', cap: 40, note: 'El más grande: shows, muestras y talleres', mult: 2.2 },
+  { id: 0, name: 'Salón 1', img: 'estudio-violeta.png', cap: 10, note: 'Íntimo, ideal para clases personalizadas', mult: 1 },
+  { id: 1, name: 'Salón 2', img: 'estudio-azul.png', cap: 12, note: 'Espejos completos y piso flotante', mult: 1.15 },
+  { id: 2, name: 'Salón 3', img: 'estudio-rosa.png', cap: 15, note: 'Barras de ballet y luces LED', mult: 1.3 },
+  { id: 3, name: 'Salón 4', img: 'estudio-violeta.png', cap: 40, note: 'El más grande: shows, muestras y talleres', mult: 2.2 },
 ];
 
 export const AMENITIES = ['Parlante Bluetooth', 'Luces LED', 'Smart TV', 'Proyector', 'Micrófono', 'Aro de luz', 'Soporte para celulares', 'Ventilador', 'Wi‑Fi', 'Living', 'Cocina', 'Baños'];

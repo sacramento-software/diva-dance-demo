@@ -18,11 +18,15 @@ export interface Profesora {
   name: string;
   ritmoId: string;
   hours: number;
+  /** archivo de la foto dentro de public/assets */
+  img?: string;
 }
 
 export interface Sala {
   id: number;
   name: string;
+  /** archivo de la foto dentro de public/assets */
+  img?: string;
   cap: number;
   note: string;
   mult: number;
